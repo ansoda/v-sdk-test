@@ -8,19 +8,19 @@
 
 | 仓库 | 默认 Git 分支 | 用途与配置 |
 | --- | --- | --- |
-| `obfuscate` | `sdk-v2` | 固定使用 `custom15`，配置文件为 `cmd/singbox-v1.13-custom15/config.json` |
+| `obfuscate` | `sdk-v2` | 固定使用 `custom15-ios`，配置文件为 `cmd/singbox-v1.13-custom15-ios/config.json`（联调默认使用 `./build.sh plain --force`） |
 | `sing-box-v1.13-client` | `feat/v1.13-client-dev2` | Go 客户端源码基线 |
-| `libbox-sdk-ios` | `test20261217-1` | Swift SDK、Demo、隧道扩展与测试代码，本机和测试 Mac 使用同一目标分支 |
+| `libbox-sdk-ios` | `sdk-v2-test`（联调）<br/>`sdk-v2-test-obf`（混淆测试） | `sdk-v2-test` 用于原版 Swift SDK、`LibboxDemo`、隧道扩展与联调测试（本机和测试 Mac 使用同一目标分支）；`sdk-v2-test-obf` 保留 `LibboxDemo` 工程并接入 `StarCore.xcframework` + `StarNetBridge` 做混淆版测试（独立于 `iosSdkObf.sdkPushBranch` 纯交付树分支，不共用）。测试确认通过后，向 `sdk-v2` 的合并由用户主动发起，禁止自动合并 |
 
 用户只指定部分仓库、提交或产品配置时，仅覆盖点名的项；临时指定只对当次任务有效。只有用户明确要求更改长期默认值时，才更新本表。
 
 ## 防止用错源码与产物
 
 1. **逐仓核对工作区状态。** 对任务涉及的每个仓库，先核对仓库根目录、当前分支、目标分支指向的提交和未提交修改。当前分支不符时，只读分析可直接读取目标分支文件，不要在错误分支修改、构建或验收，也不要为对齐分支强制切换、重置或清理工作区。分支缺失时报告差异，不自动改用其他分支。
-2. **核对 `custom15` 生效配置与构建来源。** `custom15` 是 `obfuscate` 中的产品配置；换机器或重新检出后，须按 `extends` 继承链（如 `obfuscate resolve-config`）与本地 `git status/diff` 重新核对生效值，本机未提交的覆盖项不会随 Git 同步。使用 `scripts/build-profile.sh` 前，分别核对两处源码选择：
-   - **Go 客户端**：核对 `clientBaseBranch` 与上表基线是否一致。脚本优先选择 `clientBranch` 指定的变体分支（例如 `app/v1.13-custom15`）；即使两者暂时指向同一提交，也不能把变体分支当成默认开发分支。使用派生产物时，核对其来源与本轮目标提交。
-   - **Swift SDK**：导出源码时脚本优先使用 `iosSdkObf.sdkRef`，为空时回退到 `iosSdkObf.sdkBaseBranch`（当前配置为 `sdk-v2`）。若解析为 `sdk-v2`，不能据此认定已使用上表的 iOS 测试分支；须分别核对导出来源和测试工程的提交号。
-3. **区分产物形态并记录二进制指纹。** 实际输入与目标不符或来源无法确认时，暂停受影响操作并报告预期值与实际值。记录本轮分支、提交号、产品配置及本地差异；涉及二进制时另记实际 `.xcframework` 归档路径及 SHA-256（`plain` 联调包为 `Libbox.xcframework/ios-arm64/Libbox.framework/Libbox`，`obf` 混淆交付包为 `<objcPrefix>.xcframework/ios-arm64/<objcPrefix>.framework/<objcPrefix>`，例如 `custom15` 为 `StarCore.xcframework`）。不能仅凭分支或提交号合并不同产物的验收结果。
+2. **核对 `custom15-ios` 生效配置与构建来源。** `custom15-ios` 是 `obfuscate` 中的 iOS 产品配置；换机器或重新检出后，须按 `extends` 继承链（如 `obfuscate resolve-config`）与本地 `git status/diff` 重新核对生效值，本机未提交的覆盖项不会随 Git 同步。使用 `scripts/build-profile.sh` 前，分别核对两处源码选择：
+   - **Go 客户端**：核对 `clientBaseBranch` 与上表基线是否一致。脚本优先选择 `clientBranch` 指定的变体分支（例如 `app/v1.13-custom15-ios`）；即使两者暂时指向同一提交，也不能把变体分支当成默认开发分支。使用派生产物时，核对其来源与本轮目标提交。
+   - **Swift SDK**：导出源码时脚本优先使用 `iosSdkObf.sdkRef`，为空时回退到 `iosSdkObf.sdkBaseBranch`（当前配置为 `sdk-v2`）。若解析为 `sdk-v2`，不能据此认定已使用上表的 iOS 测试分支 `sdk-v2-test`；须分别核对导出来源、联调分支 `sdk-v2-test` 与混淆测试分支 `sdk-v2-test-obf` 的提交号。
+3. **区分产物形态并记录二进制指纹。** 实际输入与目标不符或来源无法确认时，暂停受影响操作并报告预期值与实际值。记录本轮分支、提交号、产品配置及本地差异；涉及二进制时另记实际 `.xcframework` 归档路径及 SHA-256（`plain` 联调包为 `Libbox.xcframework/ios-arm64/Libbox.framework/Libbox`，`obf` 混淆交付包为 `<objcPrefix>.xcframework/ios-arm64/<objcPrefix>.framework/<objcPrefix>`，例如 `custom15-ios` 为 `StarCore.xcframework`）。不能仅凭分支或提交号合并不同产物的验收结果。
 
 ## 操作授权分级与环境边界
 

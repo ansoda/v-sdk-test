@@ -1,6 +1,6 @@
 # libbox SDK 发布冒烟测试与验收基线（iOS）
 
-本页用于核对同一批次的 Swift SDK、`.xcframework`、`LibboxDemo` 和 Packet Tunnel 扩展，覆盖 **`plain` 联调版**（原版 `BoxLibrary` + `Libbox.xcframework`）与 **`obf` 混淆交付包**（例如 `custom15` 产出的 `StarNetBridge` + `StarCore.xcframework`）。开始前先读 [iOS 开发与测试环境安全规范](<./iOS 开发与测试环境安全规范.md>)。文档只说明测试方法，未记录本轮执行结果，也不授予构建、签名、设备或联网权限。
+本页用于核对同一批次的 Swift SDK、`.xcframework`、`LibboxDemo` 和 Packet Tunnel 扩展，覆盖 **`plain` 联调版**（原版 `BoxLibrary` + `Libbox.xcframework`，默认测试分支 `sdk-v2-test`）与 **`obf` 混淆交付包**（例如 `custom15-ios` 产出的 `StarNetBridge` + `StarCore.xcframework`，混淆 Demo 测试分支 `sdk-v2-test-obf`）。开始前先读 [iOS 开发与测试环境安全规范](<./iOS 开发与测试环境安全规范.md>)。文档只说明测试方法，未记录本轮执行结果，也不授予构建、签名、设备或联网权限。
 
 ## 验收分层与放行范围
 
@@ -14,7 +14,7 @@
 ## 测试前核对分支与产物
 
 - [ ] 依照[开发与远程测试流程](<./iOS 开发与远程测试流程.md>)注明本轮为快速调试或正式验收。核对远端实际提交及额外差异，快速调试记录不得直接作为正式放行证据。
-- [ ] 对照[默认测试分支与产品配置](<./iOS 开发与测试环境安全规范.md#默认测试分支与产品配置>)核对涉及仓库的分支、提交号、本地未提交差异及 `custom15` 经 `extends` 合并后的生效配置。用户明确指定的例外按本次范围单列。
+- [ ] 对照[默认测试分支与产品配置](<./iOS 开发与测试环境安全规范.md#默认测试分支与产品配置>)核对涉及仓库的分支、提交号、本地未提交差异及 `custom15-ios` 经 `extends` 合并后的生效配置。用户明确指定的例外按本次范围单列。
 - [ ] 核对 Go 客户端源码来源（含 `ClientAgentVersion` / 构建清单中的实际提交）、Swift SDK 实际导出来源，以及测试 Mac 上 Demo 对应的提交与归档 SHA-256。来源不明或与目标不符时，将受影响的验收项记为 `BLOCKED`。
 - [ ] 核对主 App 与扩展的版本、Bundle ID 和 App Group 配置是否匹配，不改测试机专属配置。无法确认已安装 Demo 对应本轮产物时，不能用该 Demo 的结果为本轮放行。
 - [ ] 对照安全规范的[操作授权分级](<./iOS 开发与测试环境安全规范.md#操作授权分级与环境边界>)分别确认构建、签名、安装、启动、联网、VPN 操作、App Attest 及物理切网的授权范围。先评估测试隧道对其他流量的影响；缺少授权的项单列，不影响独立离线检查。
@@ -42,11 +42,11 @@ bash Tests/run_swift_tests.sh --check-bindings
 | `run_swift_tests.sh` | Stage A 检查 Apple SDK 编译与扩展边界；Stage B 用模拟依赖执行 Swift 运行时用例。保留退出码、汇总及首个失败 | 真实 `Libbox.xcframework` 行为、真机 NE 生命周期 |
 | `--check-bindings` | 对照未混淆 arm64 `Libbox` 归档的关键符号与头文件做类型检查 | 无法确认归档包含了某次 Go 修复（需另核构建记录与 Go 提交），也不替代真机隧道与业务请求 |
 
-### 2. `obf` 混淆交付包核对（如 `custom15`）
+### 2. `obf` 混淆交付包核对（如 `custom15-ios`）
 
-`Tests/run_swift_tests.sh --check-bindings` 硬编码检查未混淆的 `Libbox` 归档与 `_Libbox*` 符号，**不适用于 `obf` 混淆产物**。验收 `obf` 交付包时改为核对以下证据：
+`Tests/run_swift_tests.sh --check-bindings` 硬编码检查未混淆的 `Libbox` 归档与 `_Libbox*` 符号，**不适用于 `obf` 混淆产物**。验收 `obf` 交付包时在保留 `LibboxDemo` 工程的混淆测试分支（默认 `sdk-v2-test-obf`，与 `iosSdkObf.sdkPushBranch` 纯交付树分支独立）之外，另核对以下离线证据：
 
-- **二进制归档指纹**：记录实际 `<objcPrefix>.xcframework/ios-arm64/<objcPrefix>.framework/<objcPrefix>`（`custom15` 为 `StarCore.xcframework`）的 SHA-256 及同批次构建记录中的 Go / Swift 提交号。
+- **二进制归档指纹**：记录实际 `<objcPrefix>.xcframework/ios-arm64/<objcPrefix>.framework/<objcPrefix>`（`custom15-ios` 为 `StarCore.xcframework`）的 SHA-256 及同批次构建记录中的 Go / Swift 提交号。
 - **Stage 2 类型检查与符号边界**：核对 `obfuscate` Stage 2 对混淆后 Swift SDK 执行的 Full、AppOnly、ExtensionOnly 三组 `swiftc -typecheck -warnings-as-errors` 通过结果及残余明文符号检查。
 - **交付包洁净度与文档一致性**：核对纯交付 Swift SDK ZIP 仅含 `<PkgName>/` 下的混淆 `*.swift`、`PrivacyInfo.xcprivacy` 与脱敏 `target-split.json`（不含原名映射表、盐值与 `INTEGRATION.md`）；若随批生成 `INTEGRATION.md`，核对其公开符号与 `mapping-ios-sdk.json` 一致。
 
@@ -66,9 +66,18 @@ bash Tests/run_swift_tests.sh --check-bindings
 | T7b | 需专项授权 | Wi-Fi ↔ 蜂窝物理切网（**默认跳过**，须按安全规范取得专项授权） | 获准切网后以新业务请求验证数据面恢复，并核对扩展状态与恢复清理。缺专项授权记 `BLOCKED`；锁屏唤醒、服务恢复或 Mock 事件不得抵扣本项 |
 | T8 | 发布必测 | 分别验证自动托管（`autoStart: true`）、延迟起池（`autoStart: false`）和纯自建（`.userLineOnly`）；仅在获准后执行 `removePermission()` 并重授重连 | 延迟模式在 `startPool()` 前零托管拉表、启动后恢复；纯自建全程零托管请求；删权限后可正常重新授权并建链 |
 
-### 当前 `LibboxDemo` 测试入口现状与缺口
+### 当前 `LibboxDemo` 测试入口现状与 `#if DEBUG` 命令行自动化方式
 
-核对 `libbox-sdk-ios`（`test20261217-1`）的 `LibboxDemo/ViewController.swift`，验收前先确认哪些能力已有现成入口、哪些必须通过专用测试入口补齐或单列 `BLOCKED`：
+为避免引入独立 XCUITest Target（需额外签发 `UITests.xctrunner` 描述文件并改动测试机专属 `project.pbxproj`），**验证 Swift SDK 稳定性默认采用 `LibboxDemo` 内置 `#if DEBUG` 启动参数驱动方式**（仅保留在测试分支，不改动 `BoxLibrary/`，Release 与 `obf` 交付包自动剔除）：
+
+- **驱动方式**：获真机测试授权后，通过 `xcrun devicectl device process launch --terminate-existing --console --device <DEV_ID> <BUNDLE_ID> -- --smoke <case> [参数]` 驱动真机直接调用真实 `BoxClient`、`Libbox.xcframework`/`StarCore.xcframework` 与 `BoxTunnel.appex`，并将结构化 `[SMOKE]` 结果与脱敏指标（出口仅记地区码与 8 位哈希，不落原始 IP）打印至控制台。
+- **可全自动覆盖的范围**：
+  - 核心冒烟：`t1-core`（既有授权态托管/直连/流量采样/HTTPS）、`t2-arm` + `devicectl process terminate` 真强杀 + `t2-reopen`（强杀重开与显式 `syncConnectionState()`）、`t3-wall-expiry`（墙钟到期 `-10`）、`t4-expiry-policy`（防白嫖限时全套策略）、`t6-races`（并发取消/立即重连/连续切线竞态）、`t8-deferred-pool`（`autoStart: false` 延迟起池与拉表探测）、`t8-user-line-only`（纯自建零托管请求）、`t-tun-diag`（纯 `.direct` 与托管代理 TUN 真实转发、出口切换、精确字节统计及 `sendHTTP`）。
+  - 稳定性压力测试：`stress-churn`（多轮高频连断热切与在飞取消）、`stress-concurrency`（32 路并发 + 并发下载 + 48 唯一子域 FakeIP/DNS 风暴 + 16 路代理并发）、`stress-bad-endpoints`（坏 `biEndpoints` 并发启停、`.userLine` 隔离与回退）、`stress-soak --duration <秒>`（中长时连续在线保活浸泡，建议 `900`～`1800` 秒，并周期采样 `BoxTunnel` PID），以及多轮强杀恢复循环。
+- **压测通过硬指标**：0 崩溃、0 次 `BoxTunnel` PID 意外重启（0 Jetsam）、扩展峰值内存 `< 38 MB`（距 50 MB Jetsam 红线留足余量）且压后/末段无单调爬升泄漏、状态机 100% 收敛、结束后无残留主 App 或扩展进程。
+- **仍需按需人工抽验的 OS 级边界**（低频发版前抽验即可，不为此强行接入 XCUITest）：T1/T8 全新删权后的系统 VPN 首次授权弹窗、T3 物理锁屏休眠跨截止点唤醒、T5 系统「设置 → VPN」手动开关、T7a 物理锁屏/反复退后台保活；T7b 物理切网按安全规范默认跳过。
+
+核对 `libbox-sdk-ios`（`sdk-v2-test`）的 `LibboxDemo/ViewController.swift`，交互式按钮入口现状与缺口如下：
 
 | 项目 | 当前 Demo 现状 | 验收处理 |
 | --- | --- | --- |
