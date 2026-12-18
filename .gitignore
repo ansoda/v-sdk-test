@@ -1,0 +1,3 @@
+# 仅这份测试 Mac 连接页纳入私有仓库，其他本机说明继续忽略。
+/docs/ios/*.local.md
+!/docs/ios/iOS 测试 Mac 连接信息.local.md
