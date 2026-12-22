@@ -1,0 +1,489 @@
+{
+  "cidr": "109.64.216.0/24",
+  "region_code": "ger-frankfurt-1",
+  "bandwidth_package_id": "bwp-zt001s1gkfqe",
+  "updated_at": "2026-12-21 22:27:22 CST",
+  "policy": "Append-only registry of all 109.64.216.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
+  "allocated_count": 56,
+  "active_count": 17,
+  "retired_count": 39,
+  "allocated_ips": [
+    "109.64.216.4",
+    "109.64.216.5",
+    "109.64.216.11",
+    "109.64.216.15",
+    "109.64.216.18",
+    "109.64.216.20",
+    "109.64.216.21",
+    "109.64.216.32",
+    "109.64.216.33",
+    "109.64.216.34",
+    "109.64.216.35",
+    "109.64.216.36",
+    "109.64.216.37",
+    "109.64.216.38",
+    "109.64.216.51",
+    "109.64.216.53",
+    "109.64.216.64",
+    "109.64.216.65",
+    "109.64.216.66",
+    "109.64.216.80",
+    "109.64.216.82",
+    "109.64.216.94",
+    "109.64.216.95",
+    "109.64.216.96",
+    "109.64.216.110",
+    "109.64.216.111",
+    "109.64.216.112",
+    "109.64.216.125",
+    "109.64.216.126",
+    "109.64.216.127",
+    "109.64.216.139",
+    "109.64.216.140",
+    "109.64.216.141",
+    "109.64.216.155",
+    "109.64.216.156",
+    "109.64.216.158",
+    "109.64.216.172",
+    "109.64.216.178",
+    "109.64.216.179",
+    "109.64.216.187",
+    "109.64.216.189",
+    "109.64.216.198",
+    "109.64.216.200",
+    "109.64.216.202",
+    "109.64.216.215",
+    "109.64.216.216",
+    "109.64.216.217",
+    "109.64.216.218",
+    "109.64.216.219",
+    "109.64.216.221",
+    "109.64.216.235",
+    "109.64.216.236",
+    "109.64.216.237",
+    "109.64.216.251",
+    "109.64.216.253",
+    "109.64.216.254"
+  ],
+  "active_allocations": [
+    {
+      "ip": "109.64.216.5",
+      "eip_id": "eip-g6001s1i3h2i",
+      "instance_id": "ecs-7d001s1hpoed",
+      "instance_name": "game-vsw-1129-7",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 22:45:56 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.111",
+      "rotation_label": "batch31_b2_6degraded"
+    },
+    {
+      "ip": "109.64.216.18",
+      "eip_id": "eip-bq001s1iabt9",
+      "instance_id": "ecs-zt001s1gulwc",
+      "instance_name": "game-vsw-1119-10",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-21 22:27:22 CST",
+      "style": "109-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.137",
+      "rotation_label": "b78-109-b2"
+    },
+    {
+      "ip": "109.64.216.32",
+      "eip_id": "eip-no001s1ia8kx",
+      "instance_id": "ecs-7d001s1hpo73",
+      "instance_name": "game-vsw-1129-5",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-21 14:07:54 CST",
+      "style": "109-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "109.64.216.20",
+      "rotation_label": "b74-109-b2"
+    },
+    {
+      "ip": "109.64.216.51",
+      "eip_id": "eip-g6001s1i3ec7",
+      "instance_id": "ecs-7d001s1hpokl",
+      "instance_name": "game-vsw-1129-11",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 20:44:48 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.15",
+      "rotation_label": "batch26_abc_clean_first_boot"
+    },
+    {
+      "ip": "109.64.216.64",
+      "eip_id": "eip-g6001s1i3j91",
+      "instance_id": "ecs-7d001s1htjjx",
+      "instance_name": "game-vsw-1204-11",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-15 00:56:20 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.218",
+      "rotation_label": "batch35_b2_4dropped"
+    },
+    {
+      "ip": "109.64.216.80",
+      "eip_id": "eip-g6001s1i3eqb",
+      "instance_id": "ecs-7d001s1htizk",
+      "instance_name": "game-vsw-1204-4",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 21:06:37 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.38",
+      "rotation_label": "batch27_expand_b1_b2_a2_6nodes"
+    },
+    {
+      "ip": "109.64.216.94",
+      "eip_id": "eip-g6001s1i3j1d",
+      "instance_id": "ecs-7d001s1htjzp",
+      "instance_name": "game-vsw-1204-20",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-15 00:51:19 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.200",
+      "rotation_label": "batch35_b2_4dropped"
+    },
+    {
+      "ip": "109.64.216.110",
+      "eip_id": "eip-g6001s1i3h75",
+      "instance_id": "ecs-7d001s1htjuw",
+      "instance_name": "game-vsw-1204-19",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 22:47:11 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.21",
+      "rotation_label": "batch31_b2_6degraded"
+    },
+    {
+      "ip": "109.64.216.125",
+      "eip_id": "eip-g6001s1i3hpp",
+      "instance_id": "ecs-7d001s1htizj",
+      "instance_name": "game-vsw-1204-2",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:17:13 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.179",
+      "rotation_label": "batch33_b2_6below80"
+    },
+    {
+      "ip": "109.64.216.139",
+      "eip_id": "eip-g6001s1i3hxv",
+      "instance_id": "ecs-7d001s1htjum",
+      "instance_name": "game-vsw-1204-17",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:20:45 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.156",
+      "rotation_label": "batch33_b2_6below80"
+    },
+    {
+      "ip": "109.64.216.158",
+      "eip_id": "eip-g6001s1i3i9b",
+      "instance_id": "ecs-7d001s1hpo75",
+      "instance_name": "game-vsw-1129-2",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:26:58 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.96",
+      "rotation_label": "batch34_b2_3below80"
+    },
+    {
+      "ip": "109.64.216.178",
+      "eip_id": "eip-g6001s1i3hsf",
+      "instance_id": "ecs-7d001s1hpoef",
+      "instance_name": "game-vsw-1129-8",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:18:16 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.237",
+      "rotation_label": "batch33_b2_6below80"
+    },
+    {
+      "ip": "109.64.216.198",
+      "eip_id": "eip-g6001s1i3j63",
+      "instance_id": "ecs-7d001s1htj4o",
+      "instance_name": "game-vsw-1204-7",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-15 00:53:50 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.66",
+      "rotation_label": "batch35_b2_4dropped"
+    },
+    {
+      "ip": "109.64.216.215",
+      "eip_id": "eip-g6001s1i4l2v",
+      "instance_id": "ecs-7d001s1htjoh",
+      "instance_name": "game-vsw-1204-14",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 02:05:12 CST",
+      "style": "109-B2-gRPC-2083-dual1",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "109.64.216.37",
+      "rotation_label": "batch43_pilot2_dual_b2"
+    },
+    {
+      "ip": "109.64.216.219",
+      "eip_id": "eip-g6001s1i4lxa",
+      "instance_id": "ecs-7d001s1htjoh",
+      "instance_name": "game-vsw-1204-14",
+      "bind_level": "SECONDARY",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 02:05:12 CST",
+      "style": "109-B2-gRPC-2083-dual2",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "109.64.216.33",
+      "rotation_label": "batch43_pilot2_dual_b2"
+    },
+    {
+      "ip": "109.64.216.235",
+      "eip_id": "eip-g6001s1i3hx6",
+      "instance_id": "ecs-7d001s1htjof",
+      "instance_name": "game-vsw-1204-12",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:19:30 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.140",
+      "rotation_label": "batch33_b2_6below80"
+    },
+    {
+      "ip": "109.64.216.253",
+      "eip_id": "eip-g6001s1i3hmx",
+      "instance_id": "ecs-7d001s1hpo76",
+      "instance_name": "game-vsw-1129-4",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-14 23:15:43 CST",
+      "style": "109-B2-gRPC2083-plain",
+      "port": 2083,
+      "fp": "",
+      "sni": "",
+      "replaced_ip": "109.64.216.126",
+      "rotation_label": "batch33_b2_6below80"
+    }
+  ],
+  "retired_batches": [
+    {
+      "label": "batch25_abc_proto_test_fresh_ips",
+      "retired_at": "2026-12-14T11:59:00.563728Z",
+      "rotate_batch_id": "20261214T115117Z-batch25_abc_proto_test_fresh_ips-7a812bd9-2f14-47e2-9421-684cb61806bf",
+      "reason": "User-authorized A+B+C protocol experiment on 5 fresh 109/79 IPs (replacing degraded Batch 19/20 nodes)",
+      "ips": [
+        "109.64.216.11",
+        "109.64.216.187",
+        "109.64.216.251"
+      ]
+    },
+    {
+      "label": "batch26_abc_clean_first_boot",
+      "retired_at": "2026-12-14 20:46:31 CST",
+      "reason": "Clean EIP swap with pre-configured A+B+C configs so UpnTurbo pins RU node_delivery_assignments on first heartbeat",
+      "ips": [
+        "109.64.216.53",
+        "109.64.216.15",
+        "109.64.216.189"
+      ]
+    },
+    {
+      "label": "batch27_expand_b1_b2_a2_6nodes",
+      "retired_at": "2026-12-14 21:06:37 CST",
+      "reason": "User-authorized expansion of winning B1 (gRPC+REALITY), B2 (gRPC:2083), and A2 (Vision:8449 chrome) onto 6 degraded 4C8G servers with fresh 109/79 IPs",
+      "ips": [
+        "109.64.216.112",
+        "109.64.216.82",
+        "109.64.216.38"
+      ]
+    },
+    {
+      "label": "batch28_upgrade_b1_a1_6nodes",
+      "retired_at": "2026-12-14 21:48:34 CST",
+      "reason": "Upgrade 6 worst 3h+ degraded 109/79 Vision:443 firefox nodes to 3x B1 (gRPC+REALITY:443 chrome CI) + 3x A1 (Vision:443 chrome CI) on fresh IPs",
+      "ips": [
+        "109.64.216.65",
+        "109.64.216.95",
+        "109.64.216.127"
+      ]
+    },
+    {
+      "label": "batch29_upgrade_b1_a1_6nodes",
+      "retired_at": "2026-12-14 22:01:26 CST",
+      "reason": "Upgrade next 6 degraded 3h+ 109/79 Vision:443 firefox nodes to 4x B1 (gRPC+REALITY:443 chrome CI) + 2x A1 (Vision:443 chrome CI) on fresh IPs",
+      "ips": [
+        "109.64.216.141",
+        "109.64.216.155",
+        "109.64.216.172"
+      ]
+    },
+    {
+      "label": "batch30_final_109_79_b1_a1_7nodes",
+      "retired_at": "2026-12-14 22:13:35 CST",
+      "reason": "Finish upgrading last 6 old Vision:443 firefox 4C8G nodes + restore C-orig (109.64.216.4) to CI=true -> 4x B1 + 3x A1 on fresh IPs",
+      "ips": [
+        "109.64.216.236",
+        "109.64.216.202",
+        "109.64.216.221",
+        "109.64.216.4"
+      ]
+    },
+    {
+      "label": "batch31_b2_6degraded",
+      "retired_at": "2026-12-14 22:48:21 CST",
+      "reason": "Move 6 degraded/weak 4C8G nodes (3x A2:8449 + 3x low B1) to B2 vless_grpc:2083 on fresh IPs per owner instruction",
+      "ips": [
+        "109.64.216.111",
+        "109.64.216.21",
+        "109.64.216.36"
+      ]
+    },
+    {
+      "label": "batch32_dual_eip_pilots",
+      "retired_at": "2026-12-14 22:55:22 CST",
+      "reason": "Dual-EIP 4C8G pilot (方案一)",
+      "ips": [
+        "109.64.216.254"
+      ]
+    },
+    {
+      "label": "batch33_b2_6below80",
+      "retired_at": "2026-12-14 23:20:45 CST",
+      "reason": "Upgrade 6 worst <80% 4C8G nodes from user screenshot/monitor to B2 vless_grpc:2083 on fresh IPs",
+      "ips": [
+        "109.64.216.126",
+        "109.64.216.179",
+        "109.64.216.237",
+        "109.64.216.140",
+        "109.64.216.156"
+      ]
+    },
+    {
+      "label": "batch34_b2_3below80",
+      "retired_at": "2026-12-14 23:26:58 CST",
+      "reason": "Upgrade last 3 <80% 4C8G nodes (79.183.217.4 136m drop, 109.64.216.96, 79.183.217.78) to B2 vless_grpc:2083 on fresh IPs",
+      "ips": [
+        "109.64.216.96"
+      ]
+    },
+    {
+      "label": "batch35_b2_4dropped",
+      "retired_at": "2026-12-15 00:56:20 CST",
+      "reason": "Auto-remediate 4 degraded 2.5-3.0h single-IP 4C8G nodes to B2 vless_grpc:2083 on fresh IPs",
+      "ips": [
+        "109.64.216.200",
+        "109.64.216.66",
+        "109.64.216.218"
+      ]
+    },
+    {
+      "label": "batch36b_pilot2_dual_b1",
+      "retired_at": "2026-12-15 07:31:14 CST",
+      "reason": "Rotate confirmed RU HTTPS-blocked Dual-EIP Pilot #2 (109.64.216.35/34, 1/6 RU) and upgrade 2xA1 -> 2xB1 (georgetown+gcore CI=true)",
+      "ips": [
+        "109.64.216.35",
+        "109.64.216.34"
+      ]
+    },
+    {
+      "label": "batch40b_pilot2_dual_b1",
+      "retired_at": "2026-12-15 22:22:18 CST",
+      "reason": "Rotate Pilot #2 (.217 blackholed 8.2%, RU HTTPS 0/6; .216 73.3%) -> 2 fresh 109 IPs keeping 2xB1 CI=true sentinel",
+      "ips": [
+        "109.64.216.216",
+        "109.64.216.217"
+      ]
+    },
+    {
+      "label": "batch43_pilot2_dual_b2",
+      "retired_at": "2026-12-16 02:05:12 CST",
+      "reason": "Owner <80% protocol+IP upgrade: Pilot #2 (109.64.216.37/33, 3.6h stuck 73.7%/74.7%, 183 conns) upgraded 2xB1 -> 2xB2 (vless_grpc:2083)",
+      "ips": [
+        "109.64.216.37",
+        "109.64.216.33"
+      ]
+    },
+    {
+      "label": "b74-109-b2",
+      "retired_at": "2026-12-21 14:07:54 CST",
+      "reason": "TSPU sync drop 13:55(51.9%)/14:00(32.2%) all carriers iOS+And",
+      "ips": [
+        "109.64.216.20"
+      ]
+    }
+  ]
+}

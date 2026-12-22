@@ -1,0 +1,903 @@
+{
+  "cidr": "45.149.27.0/24",
+  "region_code": "ger-frankfurt-1",
+  "bandwidth_package_id": "bwp-zt001s1gkfqe",
+  "updated_at": "2026-12-21 22:33:08 CST",
+  "policy": "Append-only registry of all 45.149.27.* IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
+  "allocated_count": 204,
+  "active_count": 10,
+  "retired_count": 194,
+  "allocated_ips": [
+    "45.149.27.4",
+    "45.149.27.5",
+    "45.149.27.6",
+    "45.149.27.7",
+    "45.149.27.8",
+    "45.149.27.9",
+    "45.149.27.10",
+    "45.149.27.11",
+    "45.149.27.12",
+    "45.149.27.13",
+    "45.149.27.14",
+    "45.149.27.15",
+    "45.149.27.16",
+    "45.149.27.17",
+    "45.149.27.18",
+    "45.149.27.19",
+    "45.149.27.20",
+    "45.149.27.21",
+    "45.149.27.22",
+    "45.149.27.23",
+    "45.149.27.24",
+    "45.149.27.25",
+    "45.149.27.26",
+    "45.149.27.27",
+    "45.149.27.28",
+    "45.149.27.29",
+    "45.149.27.30",
+    "45.149.27.31",
+    "45.149.27.32",
+    "45.149.27.33",
+    "45.149.27.34",
+    "45.149.27.35",
+    "45.149.27.36",
+    "45.149.27.37",
+    "45.149.27.38",
+    "45.149.27.39",
+    "45.149.27.40",
+    "45.149.27.41",
+    "45.149.27.42",
+    "45.149.27.43",
+    "45.149.27.44",
+    "45.149.27.45",
+    "45.149.27.46",
+    "45.149.27.47",
+    "45.149.27.48",
+    "45.149.27.49",
+    "45.149.27.50",
+    "45.149.27.51",
+    "45.149.27.52",
+    "45.149.27.53",
+    "45.149.27.54",
+    "45.149.27.55",
+    "45.149.27.57",
+    "45.149.27.58",
+    "45.149.27.60",
+    "45.149.27.64",
+    "45.149.27.65",
+    "45.149.27.66",
+    "45.149.27.67",
+    "45.149.27.69",
+    "45.149.27.70",
+    "45.149.27.71",
+    "45.149.27.72",
+    "45.149.27.73",
+    "45.149.27.74",
+    "45.149.27.75",
+    "45.149.27.76",
+    "45.149.27.77",
+    "45.149.27.78",
+    "45.149.27.79",
+    "45.149.27.80",
+    "45.149.27.81",
+    "45.149.27.82",
+    "45.149.27.84",
+    "45.149.27.85",
+    "45.149.27.86",
+    "45.149.27.87",
+    "45.149.27.88",
+    "45.149.27.91",
+    "45.149.27.92",
+    "45.149.27.93",
+    "45.149.27.95",
+    "45.149.27.96",
+    "45.149.27.99",
+    "45.149.27.100",
+    "45.149.27.101",
+    "45.149.27.102",
+    "45.149.27.103",
+    "45.149.27.104",
+    "45.149.27.105",
+    "45.149.27.106",
+    "45.149.27.107",
+    "45.149.27.108",
+    "45.149.27.109",
+    "45.149.27.110",
+    "45.149.27.111",
+    "45.149.27.112",
+    "45.149.27.113",
+    "45.149.27.114",
+    "45.149.27.115",
+    "45.149.27.116",
+    "45.149.27.117",
+    "45.149.27.118",
+    "45.149.27.119",
+    "45.149.27.122",
+    "45.149.27.123",
+    "45.149.27.125",
+    "45.149.27.126",
+    "45.149.27.129",
+    "45.149.27.130",
+    "45.149.27.131",
+    "45.149.27.132",
+    "45.149.27.133",
+    "45.149.27.134",
+    "45.149.27.136",
+    "45.149.27.137",
+    "45.149.27.138",
+    "45.149.27.139",
+    "45.149.27.141",
+    "45.149.27.143",
+    "45.149.27.144",
+    "45.149.27.147",
+    "45.149.27.148",
+    "45.149.27.149",
+    "45.149.27.150",
+    "45.149.27.151",
+    "45.149.27.152",
+    "45.149.27.153",
+    "45.149.27.154",
+    "45.149.27.155",
+    "45.149.27.157",
+    "45.149.27.158",
+    "45.149.27.159",
+    "45.149.27.160",
+    "45.149.27.162",
+    "45.149.27.163",
+    "45.149.27.164",
+    "45.149.27.165",
+    "45.149.27.166",
+    "45.149.27.167",
+    "45.149.27.168",
+    "45.149.27.169",
+    "45.149.27.170",
+    "45.149.27.171",
+    "45.149.27.174",
+    "45.149.27.176",
+    "45.149.27.177",
+    "45.149.27.179",
+    "45.149.27.181",
+    "45.149.27.182",
+    "45.149.27.184",
+    "45.149.27.185",
+    "45.149.27.186",
+    "45.149.27.187",
+    "45.149.27.189",
+    "45.149.27.190",
+    "45.149.27.191",
+    "45.149.27.193",
+    "45.149.27.194",
+    "45.149.27.195",
+    "45.149.27.196",
+    "45.149.27.197",
+    "45.149.27.198",
+    "45.149.27.199",
+    "45.149.27.200",
+    "45.149.27.201",
+    "45.149.27.203",
+    "45.149.27.204",
+    "45.149.27.206",
+    "45.149.27.207",
+    "45.149.27.208",
+    "45.149.27.209",
+    "45.149.27.210",
+    "45.149.27.211",
+    "45.149.27.214",
+    "45.149.27.215",
+    "45.149.27.216",
+    "45.149.27.217",
+    "45.149.27.218",
+    "45.149.27.220",
+    "45.149.27.221",
+    "45.149.27.222",
+    "45.149.27.223",
+    "45.149.27.224",
+    "45.149.27.225",
+    "45.149.27.227",
+    "45.149.27.228",
+    "45.149.27.229",
+    "45.149.27.231",
+    "45.149.27.232",
+    "45.149.27.233",
+    "45.149.27.235",
+    "45.149.27.237",
+    "45.149.27.238",
+    "45.149.27.240",
+    "45.149.27.243",
+    "45.149.27.245",
+    "45.149.27.246",
+    "45.149.27.247",
+    "45.149.27.248",
+    "45.149.27.249",
+    "45.149.27.252",
+    "45.149.27.253",
+    "45.149.27.254"
+  ],
+  "active_allocations": [
+    {
+      "ip": "45.149.27.8",
+      "eip_id": "eip-hd001s1i6erp",
+      "instance_id": "ecs-zt001s1gkf9v",
+      "instance_name": "game-vsw-1119-19",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-17 13:58:24 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.246",
+      "rotation_label": "batch57_3vis_b2"
+    },
+    {
+      "ip": "45.149.27.51",
+      "eip_id": "eip-g6001s1i5bhf",
+      "instance_id": "ecs-zt001s1gkf9q",
+      "instance_name": "game-vsw-1119-18",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 09:45:51 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.102",
+      "rotation_label": "batch47_45_102_to_b2"
+    },
+    {
+      "ip": "45.149.27.81",
+      "eip_id": "eip-g6001s1i5geo",
+      "instance_id": "ecs-7d001s1hpopz",
+      "instance_name": "game-vsw-1129-16",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 16:55:34 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.6",
+      "rotation_label": "45-B2-gRPC-2083"
+    },
+    {
+      "ip": "45.149.27.115",
+      "eip_id": "eip-no001s1i9c55",
+      "instance_id": "ecs-7d001s1hpokq",
+      "instance_name": "game-vsw-1129-13",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-20 20:43:29 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.169",
+      "rotation_label": "b73-45-b2"
+    },
+    {
+      "ip": "45.149.27.136",
+      "eip_id": "eip-7d001s1i0jyn",
+      "instance_name": "game-vsw-1119-17",
+      "instance_id": "ecs-zt001s1gkf9s",
+      "allocated_at": "2026-12-11T07:48:44.131319Z",
+      "batch_id": "20261211T073315Z-upgrade16-final-ws-1211-9b4c2d2c-353e-4ca1-be4b-ec7a326c3cea",
+      "style": "KP45-Vis8443-ff",
+      "port": 8443,
+      "fp": "firefox",
+      "sni": "www.teamviewer.com"
+    },
+    {
+      "ip": "45.149.27.144",
+      "eip_id": "eip-7d001s1i0hci",
+      "instance_name": "game-vsw-1129-14",
+      "instance_id": "ecs-7d001s1hpopv",
+      "allocated_at": "2026-12-11T05:32:57.802095Z",
+      "batch_id": "20261211T032539Z-upgrade29-vision-1211-caa1bd90-7cec-40af-afa6-d9f908e1c5d1",
+      "style": "KP45-Vis443-ff",
+      "port": 443,
+      "fp": "firefox",
+      "sni": "www.teamviewer.com"
+    },
+    {
+      "ip": "45.149.27.186",
+      "eip_id": "eip-bq001s1iabxc",
+      "instance_id": "ecs-zt001s1gkf9o",
+      "instance_name": "game-vsw-1119-14",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-21 22:33:08 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.167",
+      "rotation_label": "b79-45-b2"
+    },
+    {
+      "ip": "45.149.27.206",
+      "eip_id": "eip-no001s1i9b3o",
+      "instance_id": "ecs-zt001s1gkf9p",
+      "instance_name": "game-vsw-1119-16",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-20 17:23:19 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.111",
+      "rotation_label": "b72-45-b2"
+    },
+    {
+      "ip": "45.149.27.224",
+      "eip_id": "eip-hd001s1i7zzi",
+      "instance_id": "ecs-zt001s1gkf9r",
+      "instance_name": "game-vsw-1119-20",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-19 02:44:27 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.109",
+      "rotation_label": "batch66_45_109_b2"
+    },
+    {
+      "ip": "45.149.27.253",
+      "eip_id": "eip-hd001s1i7hlx",
+      "instance_id": "ecs-zt001s1gulwi",
+      "instance_name": "game-vsw-1119-7",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-19 01:53:54 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.215",
+      "rotation_label": "batch65_45_215_b2"
+    }
+  ],
+  "retired_batches": [
+    {
+      "label": "wave-1-initial-and-early-rotations",
+      "retired_at": "2026-11-26T09:51:03Z",
+      "ips": [
+        "45.149.27.10",
+        "45.149.27.11",
+        "45.149.27.12",
+        "45.149.27.13",
+        "45.149.27.14",
+        "45.149.27.15",
+        "45.149.27.16",
+        "45.149.27.17",
+        "45.149.27.18",
+        "45.149.27.19",
+        "45.149.27.20",
+        "45.149.27.21",
+        "45.149.27.22",
+        "45.149.27.23",
+        "45.149.27.24",
+        "45.149.27.25",
+        "45.149.27.26",
+        "45.149.27.27",
+        "45.149.27.28",
+        "45.149.27.29",
+        "45.149.27.30",
+        "45.149.27.31",
+        "45.149.27.32",
+        "45.149.27.33",
+        "45.149.27.34",
+        "45.149.27.35",
+        "45.149.27.36",
+        "45.149.27.37"
+      ]
+    },
+    {
+      "label": "wave-2-38-to-49",
+      "retired_at": "2026-11-26T12:22:35Z",
+      "unbind_batch_id": "20261126T122203Z-unbind-948c1888-7f40-4a62-8fa5-9f7afa45d815",
+      "retire_batch_id": "20261126T122235Z-retire-1fbe3575-13f6-47f3-8f13-0b81f17f4841",
+      "ips": [
+        "45.149.27.38",
+        "45.149.27.39",
+        "45.149.27.40",
+        "45.149.27.41",
+        "45.149.27.42",
+        "45.149.27.43",
+        "45.149.27.44",
+        "45.149.27.45",
+        "45.149.27.46",
+        "45.149.27.47",
+        "45.149.27.48",
+        "45.149.27.49"
+      ]
+    },
+    {
+      "label": "wave-3-70-to-77-and-130-162-194-blocks",
+      "retired_at": "2026-11-26T15:40:20Z",
+      "unbind_batch_id": "20261126T153546Z-unbind-f9370550-7583-473b-b977-ad4621ea93ba",
+      "ips": [
+        "45.149.27.70",
+        "45.149.27.71",
+        "45.149.27.72",
+        "45.149.27.73",
+        "45.149.27.74",
+        "45.149.27.75",
+        "45.149.27.76",
+        "45.149.27.77",
+        "45.149.27.130",
+        "45.149.27.131",
+        "45.149.27.132",
+        "45.149.27.133",
+        "45.149.27.162",
+        "45.149.27.163",
+        "45.149.27.164",
+        "45.149.27.165",
+        "45.149.27.194",
+        "45.149.27.195",
+        "45.149.27.196",
+        "45.149.27.197"
+      ]
+    },
+    {
+      "label": "wave-4-first-dispersed-20",
+      "retired_at": "2026-11-27T11:58:30Z",
+      "unbind_batch_id": "20261127T114959Z-unbind-1582d2ab-ead8-4385-85a4-1f54abbcaf89",
+      "ips": [
+        "45.149.27.52",
+        "45.149.27.57",
+        "45.149.27.67",
+        "45.149.27.85",
+        "45.149.27.91",
+        "45.149.27.100",
+        "45.149.27.110",
+        "45.149.27.125",
+        "45.149.27.138",
+        "45.149.27.143",
+        "45.149.27.152",
+        "45.149.27.171",
+        "45.149.27.176",
+        "45.149.27.189",
+        "45.149.27.200",
+        "45.149.27.214",
+        "45.149.27.222",
+        "45.149.27.232",
+        "45.149.27.243",
+        "45.149.27.254"
+      ]
+    },
+    {
+      "label": "wave-5-partial-5-for-sweetsugar-ab",
+      "retired_at": "2026-11-27T14:06:46.210759Z",
+      "rotate_batch_id": "20261127T140306Z-rotate5-sweetsugar-e09ff328-d54b-46a6-8a98-47320a53a7d1",
+      "ips": [
+        "45.149.27.87",
+        "45.149.27.116",
+        "45.149.27.158",
+        "45.149.27.168",
+        "45.149.27.217"
+      ]
+    },
+    {
+      "label": "wave-6-partial-3-for-non443-ab",
+      "retired_at": "2026-11-27T16:07:06.339008Z",
+      "rotate_batch_id": "20261127T160531Z-rotate3-non443-e3a64fba-6f91-4ace-92db-2c6a72f6fd40",
+      "ips": [
+        "45.149.27.79",
+        "45.149.27.134",
+        "45.149.27.227"
+      ]
+    },
+    {
+      "label": "wave-7-replace-148-blackhole",
+      "retired_at": "2026-11-29T10:57:43.827030Z",
+      "rotate_batch_id": "20261129T105636Z-rotate1-148-8f2b75cd-71ba-4c93-89c6-cffc48d6eb01",
+      "ips": [
+        "45.149.27.148"
+      ]
+    },
+    {
+      "label": "wave-8-replace-245-blackhole",
+      "retired_at": "2026-11-30T11:20:55.548100Z",
+      "rotate_batch_id": "20261130T111949Z-rotate1-245-40436209-36ab-4bf3-9eb7-6221024ae8df",
+      "ips": [
+        "45.149.27.245"
+      ]
+    },
+    {
+      "label": "wave-9-replace-203-blackhole",
+      "retired_at": "2026-12-01T08:13:29.175853Z",
+      "rotate_batch_id": "20261201T081011Z-rotate11-to45-0c4fadae-a906-4b2e-8946-24c0126591c4",
+      "ips": [
+        "45.149.27.203"
+      ]
+    },
+    {
+      "label": "wave-10-replace-96-231-blackhole",
+      "retired_at": "2026-12-03T13:04:22.888166Z",
+      "rotate_batch_id": "20261203T130349Z-rotate2-blackhole-fb87d208-6895-4c46-b0eb-1c04758716ec",
+      "ips": [
+        "45.149.27.96",
+        "45.149.27.231"
+      ]
+    },
+    {
+      "label": "wave-11-replace-216-blackhole",
+      "retired_at": "2026-12-04T01:24:22.664820Z",
+      "rotate_batch_id": "20261204T012346Z-rotate1-216-blackhole-f2d2c38f-2793-4b2e-94c8-b98c9053e014",
+      "ips": [
+        "45.149.27.216"
+      ]
+    },
+    {
+      "label": "wave-6-kaopu-3-vision-ru-firefox",
+      "retired_at": "2026-12-05T06:27:38.864318Z",
+      "rotate_batch_id": "20261205T062738Z-rotate3-vision-ff-2095cd92-028e-436d-a693-1d1f4327ef91",
+      "ips": [
+        "45.149.27.129",
+        "45.149.27.198",
+        "45.149.27.235"
+      ]
+    },
+    {
+      "batch_id": "20261205-canary-kp-sni15",
+      "retired_at": "2026-12-05T07:46:58.743155Z",
+      "reason": "Canary 2: rotate to v1.0.44 Vision chrome :8449 screenshot 14-SNI pool",
+      "retired_ips": [
+        "45.149.27.153"
+      ]
+    },
+    {
+      "batch_id": "20261205T074913Z-rotate19-sni15-4dbc6f39-4957-412f-a5cc-9a77dc4dc51c",
+      "retired_at": "2026-12-05T07:58:01.878748Z",
+      "reason": "Rotate 19 Kaopu nodes to v1.0.44 Vision screenshot SNI15 pool",
+      "retired_ips": [
+        "45.149.27.4",
+        "45.149.27.9",
+        "45.149.27.53",
+        "45.149.27.58",
+        "45.149.27.69",
+        "45.149.27.78",
+        "45.149.27.92",
+        "45.149.27.99",
+        "45.149.27.105",
+        "45.149.27.106",
+        "45.149.27.141",
+        "45.149.27.159",
+        "45.149.27.166",
+        "45.149.27.179",
+        "45.149.27.190",
+        "45.149.27.221",
+        "45.149.27.223",
+        "45.149.27.229",
+        "45.149.27.252"
+      ]
+    },
+    {
+      "batch_id": "20261205T081950Z-migrate20-to-135-130-b4f92bd4-11a6-4585-a22d-48125caacf31",
+      "retired_at": "2026-12-05T08:26:37.387694Z",
+      "reason": "Migrated 20 Vision nodes off 45.149.27.0/24 to 135.126.49.0/24 (10) & 130.78.24.0/24 (10)",
+      "retired_ips": [
+        "45.149.27.7",
+        "45.149.27.55",
+        "45.149.27.64",
+        "45.149.27.86",
+        "45.149.27.95",
+        "45.149.27.103",
+        "45.149.27.112",
+        "45.149.27.122",
+        "45.149.27.139",
+        "45.149.27.147",
+        "45.149.27.150",
+        "45.149.27.160",
+        "45.149.27.177",
+        "45.149.27.184",
+        "45.149.27.199",
+        "45.149.27.209",
+        "45.149.27.218",
+        "45.149.27.228",
+        "45.149.27.238",
+        "45.149.27.248"
+      ]
+    },
+    {
+      "label": "rotate-low-conn-game-vsw-1119-15",
+      "retired_at": "2026-12-06T07:17:49.946579Z",
+      "rotate_batch_id": "20261206T071547Z-rotate2-low-fc83a8d7-d833-46f8-97b8-442fdc2f25c6",
+      "reason": "User-requested IP rotation for low-connectivity server game-vsw-1119-15 (45.149.27.185 -> 45.149.27.225)",
+      "ips": [
+        "45.149.27.185"
+      ]
+    },
+    {
+      "label": "rotate-lt80-1",
+      "retired_at": "2026-12-06T14:33:09.051342Z",
+      "rotate_batch_id": "20261206T143138Z-rotate4-lt80-4ff2d811-6d4b-469d-bc93-9fa1144cf40e",
+      "reason": "User-requested same-CIDR IP rotation for <80% connectivity servers",
+      "ips": [
+        "45.149.27.225"
+      ]
+    },
+    {
+      "label": "rotate-blocked-5",
+      "retired_at": "2026-12-08T16:09:18.530025Z",
+      "rotate_batch_id": "20261208T160716Z-rotate6-blocked-83fed639-d9f7-428e-81d3-caff5469641d",
+      "reason": "TSPU IP-blocked remediation (4 upgraded to Vision 443+ff, 2 fresh-IP WS)",
+      "ips": [
+        "45.149.27.65",
+        "45.149.27.117",
+        "45.149.27.119",
+        "45.149.27.155",
+        "45.149.27.207"
+      ]
+    },
+    {
+      "label": "rotate3-pure-ip-ab-1210",
+      "retired_at": "2026-12-10T03:15:46.869641Z",
+      "rotate_batch_id": "20261210T031342Z-rotate3-pure-ip-1210-2160ee6a-fb2c-42f2-a9d0-b7d745229cf9",
+      "reason": "Pure IP swap (protocol/port/SNI unchanged) for TSPU-blocked Kaopu nodes to isolate IP vs protocol cause",
+      "ips": [
+        "45.149.27.50",
+        "45.149.27.170"
+      ]
+    },
+    {
+      "label": "upgrade29-ws-to-vision-1211",
+      "retired_at": "2026-12-11T05:33:39.072891Z",
+      "rotate_batch_id": "20261211T032539Z-upgrade29-vision-1211-caa1bd90-7cec-40af-afa6-d9f908e1c5d1",
+      "reason": "2026-12-11 TSPU WS crackdown: upgraded <70% Kaopu nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox)",
+      "ips": [
+        "45.149.27.126",
+        "45.149.27.149",
+        "45.149.27.211"
+      ]
+    },
+    {
+      "label": "upgrade6-ws-to-vision-1211pm",
+      "retired_at": "2026-12-11T07:26:04.201318Z",
+      "rotate_batch_id": "20261211T071818Z-upgrade6-ws-vision-1211pm-8b8d99cc-13ba-42f8-9aeb-e9e09e77488e",
+      "reason": "Upgraded remaining 6 screenshot WS nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox)",
+      "ips": [
+        "45.149.27.137",
+        "45.149.27.157",
+        "45.149.27.204"
+      ]
+    },
+    {
+      "label": "upgrade16-final-ws-to-vision-1211",
+      "retired_at": "2026-12-11T07:50:29.113203Z",
+      "rotate_batch_id": "20261211T073315Z-upgrade16-final-ws-1211-9b4c2d2c-353e-4ca1-be4b-ec7a326c3cea",
+      "reason": "Migrated 16 remaining WS nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox), keeping 45.149.27.{174,123} as 2 WS controls",
+      "ips": [
+        "45.149.27.60",
+        "45.149.27.80",
+        "45.149.27.93",
+        "45.149.27.113",
+        "45.149.27.182",
+        "45.149.27.193",
+        "45.149.27.240",
+        "45.149.27.247",
+        "45.149.27.249"
+      ]
+    },
+    {
+      "label": "rotate11-low-and-blackhole-1211pm",
+      "retired_at": "2026-12-11T16:38:22.206341Z",
+      "rotate_batch_id": "20261211T155935Z-rotate11-1211pm-cab8c645-17c3-4141-bcfe-2ce6c9ffae87",
+      "reason": "Rotated 1 blackhole (135.126.49.177) + 10 sub-77% nodes to fresh dispersed 130/135 IPs with v1.0.44 Vision :443 firefox",
+      "ips": [
+        "45.149.27.82",
+        "45.149.27.107",
+        "45.149.27.118",
+        "45.149.27.151",
+        "45.149.27.201",
+        "45.149.27.210",
+        "45.149.27.233"
+      ]
+    },
+    {
+      "label": "bh-1213-0859",
+      "retired_at": "2026-12-13T01:01:29.808135Z",
+      "rotate_batch_id": "20261213T005912Z-bh-1213-0859-77885b5b-2c16-4fdc-95f0-e53e992e28bc",
+      "reason": "Confirmed RU TSPU TLS-DPI blackholes (0/6 Globalping RU eyeball HTTPS vs 5/6 control, conns crashed to 32/139)",
+      "ips": [
+        "45.149.27.101"
+      ]
+    },
+    {
+      "label": "batch9_r98_tls_bh",
+      "retired_at": "2026-12-13T03:52:49.790125Z",
+      "rotate_batch_id": "20261213T034945Z-batch9_r98_tls_bh-cf8fa643-3859-410b-bc40-f621aea03539",
+      "reason": "Round #98 TSPU TLS-DPI stealth blackhole (RU eyeball HTTPS 0/4 TLS timeout vs EU 3/3 ok, Conns=16)",
+      "ips": [
+        "45.149.27.181"
+      ]
+    },
+    {
+      "label": "batch14_ws_blackhole_0224",
+      "retired_at": "2026-12-13T18:25:57.391564Z",
+      "rotate_batch_id": "20261213T182434Z-batch14_ws_blackhole_0224-6f83e0d8-c89d-4ce9-8192-a4e113fa755f",
+      "reason": "Confirmed RU TCP:443 0/5 & RU eyeball HTTPS 0/4 blackhole on WS control 45.149.27.123 (DE 2/2 404 OK); rotate fresh 45.149.27.0/24 IP + upgrade to Vision :443",
+      "ips": [
+        "45.149.27.123"
+      ]
+    },
+    {
+      "label": "batch15_45_tspu_0434",
+      "retired_at": "2026-12-13T20:41:48.036411Z",
+      "rotate_batch_id": "20261213T203407Z-batch15_45_tspu_0434-3920c15a-103e-40eb-82c8-eb079a602d69",
+      "reason": "TSPU TLS-DPI stealth blackhole on flagship 45 nodes (RU TCP 5/5, RU eyeball HTTPS 0/4 TLS timeout vs DE 2/2 OK)",
+      "ips": [
+        "45.149.27.5",
+        "45.149.27.54"
+      ]
+    },
+    {
+      "label": "batch19_4c8g_new_cidrs_1730",
+      "retired_at": "2026-12-14T09:45:20.084202Z",
+      "rotate_batch_id": "20261214T092929Z-batch19_4c8g_new_cidrs_1730-1d3e5128-37e3-4e0a-ac56-01da3d73bca5",
+      "reason": "User-authorized canary test of 2 new subnets (109.64.216.0/24 & 79.183.217.0/24) on 4 degraded 4C8G servers",
+      "ips": [
+        "45.149.27.104"
+      ]
+    },
+    {
+      "label": "batch21_4c8g_new_cidrs_p2",
+      "retired_at": "2026-12-14T10:17:50.629295Z",
+      "rotate_batch_id": "20261214T101635Z-batch21_4c8g_new_cidrs_p2-4464c118-a632-4484-a4d5-08e3c8868e85",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 2/5)",
+      "ips": [
+        "45.149.27.114"
+      ]
+    },
+    {
+      "label": "batch24_4c8g_new_cidrs_p5",
+      "retired_at": "2026-12-14T10:51:29.985694Z",
+      "rotate_batch_id": "20261214T104334Z-batch24_4c8g_new_cidrs_p5-af917ed0-39be-48c9-b8fe-ecb28032c1c1",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 5/5)",
+      "ips": [
+        "45.149.27.220"
+      ]
+    },
+    {
+      "label": "batch41_45_88_blocked",
+      "retired_at": "2026-12-15 22:27:35 CST",
+      "reason": "RU HTTPS 0/6 vs DE 2/2 at 61.4h (64.4%, iOS 72.9% And 52.8%); swap to fresh 45 IP",
+      "ips": [
+        "45.149.27.88"
+      ]
+    },
+    {
+      "label": "batch42_3_2c4g_blocked_2030msk",
+      "retired_at": "2026-12-16 01:41:44 CST",
+      "reason": "20:30 MSK RU TLS block confirmed: 135.126.49.77 (41.7%, 1/6), 45.149.27.187 (50.0%, 2/6), 45.149.27.237 (52.6%, 3/6) vs DE 2/2",
+      "ips": [
+        "45.149.27.187",
+        "45.149.27.237"
+      ]
+    },
+    {
+      "label": "batch44_45_2c4g_b2",
+      "retired_at": "2026-12-16 02:28:26 CST",
+      "reason": "Owner policy: swap <80% 2C4G node 45.149.27.66 (15m=66.0%, 60m=72.9%, iOS=75%, And=64.9%) to fresh 45 IP + upgrade Vision:443 -> B2 (vless_grpc:2083)",
+      "ips": [
+        "45.149.27.66"
+      ]
+    },
+    {
+      "label": "batch47_45_102_to_b2",
+      "retired_at": "2026-12-16 09:45:51 CST",
+      "reason": "45.149.27.102 persistent <80% for 90m+ (dropped to 60m=73.7% / 15m=70.5%); swap fresh 45 IP + upgrade to B2:2083",
+      "ips": [
+        "45.149.27.102"
+      ]
+    },
+    {
+      "label": "batch49_45_84_b2_fresh_ip",
+      "retired_at": "2026-12-16 12:35:34 CST",
+      "reason": "45.149.27.84 persistent <75% (dropped to 60m=69.8% / 15m=64.9%, MF=31.2%/BL=63.2% mobile ISP throttling); rotate to fresh 45 IP keeping B2:2083",
+      "ips": [
+        "45.149.27.84"
+      ]
+    },
+    {
+      "label": "45-B2-gRPC-2083",
+      "retired_at": "2026-12-16 16:55:34 CST",
+      "reason": "batch53_45_6_60m_below_80_upgrade_b2",
+      "ips": [
+        "45.149.27.6"
+      ]
+    },
+    {
+      "label": "batch57_3vis_b2",
+      "retired_at": "2026-12-17 13:58:24 CST",
+      "reason": "Triple Vision:443 RU blackhole (135.168 1/6, 45.154 0/6, 45.246 1/6 vs DE 2/2, 15m 14-16%) -> same-subnet fresh IP + B2:2083",
+      "ips": [
+        "45.149.27.154",
+        "45.149.27.246"
+      ]
+    },
+    {
+      "label": "batch65_45_215_b2",
+      "retired_at": "2026-12-19 01:53:54 CST",
+      "reason": "CONFIRMED RU BLACKHOLE on 45.149.27.215:8443(gcore, 178h): GP TCP RU=2/8 DE=2/2, HTTPS RU=3/8 DE=2/2, 5m=53.0%->37.8%, swap to fresh 45 IP + B2:2083",
+      "ips": [
+        "45.149.27.215"
+      ]
+    },
+    {
+      "label": "batch66_45_109_b2",
+      "retired_at": "2026-12-19 02:44:27 CST",
+      "reason": "CONFIRMED RU BLACKHOLE on 45.149.27.109:2083(B2, 62h): GP TCP RU=5/8 DE=2/2, 5m=79.8%->56.0%->27.2% (iOS 26.7%/And 27.9%), swap to fresh 45 IP + fresh B2 service_name",
+      "ips": [
+        "45.149.27.109"
+      ]
+    },
+    {
+      "label": "b69-45-b2",
+      "retired_at": "2026-12-20 04:46:09 CST",
+      "reason": "45.149.27.174 legacy WS:443 TSPU collapse (88.1%->79.3%->73.4%->49.5% across RT/MF/BL/MTS) while peer 45 nodes 89-92.6%, swap IP + upgrade to B2",
+      "ips": [
+        "45.149.27.174"
+      ]
+    },
+    {
+      "label": "b70-45-b2",
+      "retired_at": "2026-12-20 06:37:33 CST",
+      "reason": "Batch70: 45.149.27.108 B2 15m<80% x4(72.7%) 60m=77.1% NonAnd=84.1% And=71.2% vs 6 peers 90.9-92.2% conns=130, swap fresh same-subnet IP keep B2",
+      "ips": [
+        "45.149.27.108"
+      ]
+    },
+    {
+      "label": "b71-45-b2",
+      "retired_at": "2026-12-20 12:23:14 CST",
+      "reason": "Batch71: 45.149.27.208 B2 v1.0.44 15m=68.8%(iOS=75%,And=68%) 60m=78.6%(N=98) lagging 6 peers 89.1-91.7% by 11-13pp after 1.8h post-v1.0.44 upgrade, swap fresh same-subnet IP keep B2",
+      "ips": [
+        "45.149.27.208"
+      ]
+    },
+    {
+      "label": "b72-45-b2",
+      "retired_at": "2026-12-20 17:23:19 CST",
+      "reason": "age5h_15m71.4_60m76.2_MF58_BL64_MTS73",
+      "ips": [
+        "45.149.27.111"
+      ]
+    },
+    {
+      "label": "b73-45-b2",
+      "retired_at": "2026-12-20 20:43:29 CST",
+      "reason": "blackhole_Vision8443_2040_30.6pct_RT6.7_GP_TCP_6of8",
+      "ips": [
+        "45.149.27.169"
+      ]
+    },
+    {
+      "label": "b76-45-b2",
+      "retired_at": "2026-12-21 14:23:33 CST",
+      "reason": "TSPU sync drop 13:55(53.5%)/14:00(32.7%)/14:05(30.5%)/14:10(23.1%) all carriers iOS+And",
+      "ips": [
+        "45.149.27.191"
+      ]
+    },
+    {
+      "label": "b79-45-b2",
+      "retired_at": "2026-12-21 22:33:08 CST",
+      "reason": "single-IP MF/MTS throttling on 45.149.27.167 (15m 72.4%, 4 consecutive 5m buckets 62.6-76.2%, iOS+And both weak)",
+      "ips": [
+        "45.149.27.167"
+      ]
+    }
+  ]
+}

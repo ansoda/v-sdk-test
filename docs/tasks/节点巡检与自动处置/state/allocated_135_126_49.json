@@ -1,0 +1,636 @@
+{
+  "cidr": "135.126.49.0/24",
+  "region_code": "ger-frankfurt-1",
+  "bandwidth_package_id": "bwp-zt001s1gkfqe",
+  "updated_at": "2026-12-21 22:27:22 CST",
+  "policy": "Append-only registry of all 135.126.49.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
+  "allocated_count": 84,
+  "active_count": 10,
+  "retired_count": 74,
+  "allocated_ips": [
+    "135.126.49.4",
+    "135.126.49.5",
+    "135.126.49.6",
+    "135.126.49.7",
+    "135.126.49.9",
+    "135.126.49.17",
+    "135.126.49.18",
+    "135.126.49.19",
+    "135.126.49.25",
+    "135.126.49.26",
+    "135.126.49.27",
+    "135.126.49.29",
+    "135.126.49.32",
+    "135.126.49.33",
+    "135.126.49.34",
+    "135.126.49.37",
+    "135.126.49.41",
+    "135.126.49.44",
+    "135.126.49.47",
+    "135.126.49.52",
+    "135.126.49.56",
+    "135.126.49.57",
+    "135.126.49.58",
+    "135.126.49.66",
+    "135.126.49.67",
+    "135.126.49.76",
+    "135.126.49.77",
+    "135.126.49.78",
+    "135.126.49.80",
+    "135.126.49.89",
+    "135.126.49.91",
+    "135.126.49.96",
+    "135.126.49.97",
+    "135.126.49.98",
+    "135.126.49.99",
+    "135.126.49.107",
+    "135.126.49.116",
+    "135.126.49.117",
+    "135.126.49.118",
+    "135.126.49.119",
+    "135.126.49.126",
+    "135.126.49.127",
+    "135.126.49.136",
+    "135.126.49.137",
+    "135.126.49.138",
+    "135.126.49.141",
+    "135.126.49.142",
+    "135.126.49.143",
+    "135.126.49.151",
+    "135.126.49.153",
+    "135.126.49.155",
+    "135.126.49.158",
+    "135.126.49.161",
+    "135.126.49.164",
+    "135.126.49.166",
+    "135.126.49.168",
+    "135.126.49.174",
+    "135.126.49.176",
+    "135.126.49.177",
+    "135.126.49.179",
+    "135.126.49.185",
+    "135.126.49.186",
+    "135.126.49.187",
+    "135.126.49.188",
+    "135.126.49.189",
+    "135.126.49.191",
+    "135.126.49.196",
+    "135.126.49.197",
+    "135.126.49.199",
+    "135.126.49.206",
+    "135.126.49.212",
+    "135.126.49.213",
+    "135.126.49.216",
+    "135.126.49.218",
+    "135.126.49.223",
+    "135.126.49.224",
+    "135.126.49.226",
+    "135.126.49.231",
+    "135.126.49.241",
+    "135.126.49.243",
+    "135.126.49.248",
+    "135.126.49.249",
+    "135.126.49.250",
+    "135.126.49.254"
+  ],
+  "active_allocations": [
+    {
+      "ip": "135.126.49.6",
+      "eip_id": "eip-g6001s1i5g18",
+      "instance_id": "ecs-7d001s1htigz",
+      "instance_name": "game-vsw-1204-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 16:10:37 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.226",
+      "rotation_label": "135-B2-gRPC-2083"
+    },
+    {
+      "ip": "135.126.49.32",
+      "eip_id": "eip-hd001s1i7h36",
+      "instance_id": "ecs-sf001s1hojvs",
+      "instance_name": "game-vsw-1129-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-19 00:23:57 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.142",
+      "rotation_label": "batch63_135_142_b2"
+    },
+    {
+      "ip": "135.126.49.58",
+      "eip_id": "eip-hd001s1i7dba",
+      "instance_id": "ecs-zt001s1guosw",
+      "instance_name": "game-vsw-1119-2",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-18 14:08:53 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.206",
+      "rotation_label": "batch59_135_2vis_b2"
+    },
+    {
+      "ip": "135.126.49.80",
+      "eip_id": "eip-hd001s1i6ekg",
+      "instance_id": "ecs-zt001s1gkf9x",
+      "instance_name": "game-vsw-1119-15",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-17 13:48:45 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.168",
+      "rotation_label": "batch57_3vis_b2"
+    },
+    {
+      "ip": "135.126.49.96",
+      "eip_id": "eip-g6001s1i5fho",
+      "instance_id": "ecs-7d001s1hpou1",
+      "instance_name": "game-vsw-1129-17",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 14:46:20 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.5",
+      "rotation_label": "batch50_135_5_to_b2"
+    },
+    {
+      "ip": "135.126.49.118",
+      "eip_id": "eip-hd001s1i7d9e",
+      "instance_id": "ecs-zt001s1gulwj",
+      "instance_name": "game-vsw-1119-12",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-18 14:05:22 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.57",
+      "rotation_label": "batch59_135_2vis_b2"
+    },
+    {
+      "ip": "135.126.49.158",
+      "eip_id": "eip-hd001s1i7ewu",
+      "instance_id": "ecs-zt001s1guopx",
+      "instance_name": "game-vsw-1119-5",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-18 17:53:31 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.34",
+      "rotation_label": "batch61_135_34_b2"
+    },
+    {
+      "ip": "135.126.49.174",
+      "eip_id": "eip-hd001s1i6hoo",
+      "instance_id": "ecs-7d001s1hpp12",
+      "instance_name": "game-vsw-1129-18",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-17 22:06:19 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.119",
+      "rotation_label": "batch59_upgrade_b2_2205"
+    },
+    {
+      "ip": "135.126.49.196",
+      "eip_id": "eip-hd001s1i7eff",
+      "instance_id": "ecs-zt001s1guopv",
+      "instance_name": "game-vsw-1119-3",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-18 17:08:19 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.243",
+      "rotation_label": "batch60_135_243_b2"
+    },
+    {
+      "ip": "135.126.49.223",
+      "eip_id": "eip-g6001s1i5g74",
+      "instance_id": "ecs-zt001s1gulwd",
+      "instance_name": "game-vsw-1119-8",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-16 16:25:21 CST",
+      "style": "135-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "135.126.49.76",
+      "rotation_label": "135-B2-gRPC-2083"
+    }
+  ],
+  "retired_batches": [
+    {
+      "label": "rotate-lt80-1",
+      "retired_at": "2026-12-06T14:33:09.051342Z",
+      "rotate_batch_id": "20261206T143138Z-rotate4-lt80-4ff2d811-6d4b-469d-bc93-9fa1144cf40e",
+      "reason": "User-requested same-CIDR IP rotation for <80% connectivity servers",
+      "ips": [
+        "135.126.49.166"
+      ]
+    },
+    {
+      "label": "rotate-blocked-1",
+      "retired_at": "2026-12-08T16:09:18.530025Z",
+      "rotate_batch_id": "20261208T160716Z-rotate6-blocked-83fed639-d9f7-428e-81d3-caff5469641d",
+      "reason": "TSPU IP-blocked remediation (4 upgraded to Vision 443+ff, 2 fresh-IP WS)",
+      "ips": [
+        "135.126.49.248"
+      ]
+    },
+    {
+      "label": "rotate3-135-blocked-to-non443",
+      "retired_at": "2026-12-09T12:56:30.876684Z",
+      "rotate_batch_id": "20261209T125502Z-rotate3-135-non443-016734bc-0c56-4504-aa7e-c330c3abf163",
+      "reason": "3 TSPU-blocked 135/24 :443 nodes rotated to fresh IPs on non-443 ports (2443/8443)",
+      "ips": [
+        "135.126.49.66",
+        "135.126.49.191",
+        "135.126.49.216"
+      ]
+    },
+    {
+      "label": "rotate2-confirmed-dead-1210pm",
+      "retired_at": "2026-12-10T14:03:17.938090Z",
+      "rotate_batch_id": "20261210T140055Z-rotate2-dead-1210pm-736549b8-9b4b-435f-bb58-a9d45f1ba8dc",
+      "reason": "Confirmed TSPU blackhole (Globalping RU 0/5, BI excl-MTS <10%)",
+      "ips": [
+        "135.126.49.213"
+      ]
+    },
+    {
+      "label": "upgrade29-ws-to-vision-1211",
+      "retired_at": "2026-12-11T05:08:24.472663Z",
+      "rotate_batch_id": "20261211T032539Z-upgrade29-vision-1211-caa1bd90-7cec-40af-afa6-d9f908e1c5d1",
+      "reason": "2026-12-11 TSPU WS crackdown: upgraded <70% Kaopu nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox)",
+      "ips": [
+        "135.126.49.17",
+        "135.126.49.27",
+        "135.126.49.41",
+        "135.126.49.52",
+        "135.126.49.91",
+        "135.126.49.99",
+        "135.126.49.116",
+        "135.126.49.126",
+        "135.126.49.141",
+        "135.126.49.176",
+        "135.126.49.185",
+        "135.126.49.212"
+      ]
+    },
+    {
+      "label": "upgrade6-ws-to-vision-1211pm",
+      "retired_at": "2026-12-11T07:21:47.725657Z",
+      "rotate_batch_id": "20261211T071818Z-upgrade6-ws-vision-1211pm-8b8d99cc-13ba-42f8-9aeb-e9e09e77488e",
+      "reason": "Upgraded remaining 6 screenshot WS nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox)",
+      "ips": [
+        "135.126.49.199"
+      ]
+    },
+    {
+      "label": "upgrade16-final-ws-to-vision-1211",
+      "retired_at": "2026-12-11T07:37:49.396383Z",
+      "rotate_batch_id": "20261211T073315Z-upgrade16-final-ws-1211-9b4c2d2c-353e-4ca1-be4b-ec7a326c3cea",
+      "reason": "Migrated 16 remaining WS nodes to fresh IP + v1.0.44 VLESS+REALITY+Vision (firefox), keeping 45.149.27.{174,123} as 2 WS controls",
+      "ips": [
+        "135.126.49.7",
+        "135.126.49.78",
+        "135.126.49.153",
+        "135.126.49.224"
+      ]
+    },
+    {
+      "label": "rotate11-low-and-blackhole-1211pm",
+      "retired_at": "2026-12-11T16:36:27.149592Z",
+      "rotate_batch_id": "20261211T155935Z-rotate11-1211pm-cab8c645-17c3-4141-bcfe-2ce6c9ffae87",
+      "reason": "Rotated 1 blackhole (135.126.49.177) + 10 sub-77% nodes to fresh dispersed 130/135 IPs with v1.0.44 Vision :443 firefox",
+      "ips": [
+        "135.126.49.29",
+        "135.126.49.33",
+        "135.126.49.37",
+        "135.126.49.177"
+      ]
+    },
+    {
+      "label": "rotate3-bh-1212",
+      "retired_at": "2026-12-12T02:17:27.673340Z",
+      "rotate_batch_id": "20261212T021102Z-rotate3-bh-1212-368add2b-3561-4f63-b74a-6036cd5b2cbf",
+      "reason": "Rotated 3 confirmed RU blackholes (135.126.49.187/.19/.250) to fresh dispersed 135/24 IPs with v1.0.44 Vision :443 firefox",
+      "ips": [
+        "135.126.49.19",
+        "135.126.49.187",
+        "135.126.49.250"
+      ]
+    },
+    {
+      "label": "bh-1212-1925",
+      "retired_at": "2026-12-12T11:28:01.505657Z",
+      "rotate_batch_id": "20261212T112511Z-bh-1212-1925-a957084b-21b0-4dee-afd6-4be7eb59e2f1",
+      "reason": "Rotated 2 confirmed RU blackholes (130.78.24.71 strikes=5, 135.126.49.56 conns 3573->118 iOS 70.5%)",
+      "ips": [
+        "135.126.49.56"
+      ]
+    },
+    {
+      "label": "bh-1213-0557",
+      "retired_at": "2026-12-12T22:06:55.837981Z",
+      "rotate_batch_id": "20261212T215735Z-bh-1213-0557-afb92f52-ca8d-4c1b-bc42-5c7102417689",
+      "reason": "Confirmed RU blackhole caught early (0/5 Globalping RU TCP:443, veteran 101.8h sudden drop to iOS 85.7% / Load 0.15)",
+      "ips": [
+        "135.126.49.164"
+      ]
+    },
+    {
+      "label": "batch8_r97_tls_bh",
+      "retired_at": "2026-12-13T03:48:57.154634Z",
+      "rotate_batch_id": "20261213T033928Z-batch8_r97_tls_bh-48968083-e3ce-48d4-819f-2f4ca0dca2ba",
+      "reason": "Round #97 TSPU TLS-DPI stealth blackhole (RU eyeball HTTPS 0/4 TLS timeout vs EU 3/3 ok)",
+      "ips": [
+        "135.126.49.117"
+      ]
+    },
+    {
+      "label": "batch10_r115_tls_bh",
+      "retired_at": "2026-12-13T06:39:59.766017Z",
+      "rotate_batch_id": "20261213T063819Z-batch10_r115_tls_bh-fd968c55-b683-4ff9-9b42-0769722c748b",
+      "reason": "Round #115 TSPU TLS-DPI stealth blackhole (RU eyeball HTTPS 0/4 TLS timeout/RST vs EU 2/2 ok, iOS 85.2%)",
+      "ips": [
+        "135.126.49.44"
+      ]
+    },
+    {
+      "label": "batch13_tspu_wave_2338",
+      "retired_at": "2026-12-13T15:49:04.041846Z",
+      "rotate_batch_id": "20261213T153808Z-batch13_tspu_wave_2338-b71e5ebb-7263-44aa-af9e-8b57c61aca6c",
+      "reason": "TSPU TLS-DPI stealth blackhole wave (RU TCP 5/5, RU eyeball HTTPS 0/4 TLS timeout vs DE 2/2 OK)",
+      "ips": [
+        "135.126.49.136",
+        "135.126.49.218",
+        "135.126.49.241"
+      ]
+    },
+    {
+      "label": "batch16_tspu_2c4g_1425",
+      "retired_at": "2026-12-14T06:38:41.699328Z",
+      "rotate_batch_id": "20261214T062445Z-batch16_tspu_2c4g_1425-b1186d80-cdda-40cb-a51f-f1da360520c7",
+      "reason": "Confirmed RU TSPU TLS-DPI stealth blackhole (RU eyeball 1/8 TLS timeout, RT 0/3, BL 0/2 vs DE 2/2; 10m BI 54-59%)",
+      "ips": [
+        "135.126.49.26",
+        "135.126.49.155"
+      ]
+    },
+    {
+      "label": "batch17_tspu_135_231_1443",
+      "retired_at": "2026-12-14T06:44:58.000044Z",
+      "rotate_batch_id": "20261214T064330Z-batch17_tspu_135_231_1443-61ad2cc9-c762-4c46-99f6-47733b5d3bea",
+      "reason": "Confirmed RU TSPU TLS-DPI blackhole 0/6 (RT 0/2, MTS 0/2, BL 0/2 TLS timeout vs DE 2/2; conns dropped 1388->225)",
+      "ips": [
+        "135.126.49.231"
+      ]
+    },
+    {
+      "label": "batch19_4c8g_new_cidrs_1730",
+      "retired_at": "2026-12-14T09:43:18.882977Z",
+      "rotate_batch_id": "20261214T092929Z-batch19_4c8g_new_cidrs_1730-1d3e5128-37e3-4e0a-ac56-01da3d73bca5",
+      "reason": "User-authorized canary test of 2 new subnets (109.64.216.0/24 & 79.183.217.0/24) on 4 degraded 4C8G servers",
+      "ips": [
+        "135.126.49.143",
+        "135.126.49.161"
+      ]
+    },
+    {
+      "label": "batch20_4c8g_new_cidrs_p1",
+      "retired_at": "2026-12-14T10:14:28.430804Z",
+      "rotate_batch_id": "20261214T100759Z-batch20_4c8g_new_cidrs_p1-ad8ec046-3519-4d8b-9d7b-220648d53132",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 1/5)",
+      "ips": [
+        "135.126.49.25",
+        "135.126.49.47",
+        "135.126.49.107"
+      ]
+    },
+    {
+      "label": "batch21_4c8g_new_cidrs_p2",
+      "retired_at": "2026-12-14T10:25:00.040619Z",
+      "rotate_batch_id": "20261214T101635Z-batch21_4c8g_new_cidrs_p2-4464c118-a632-4484-a4d5-08e3c8868e85",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 2/5)",
+      "ips": [
+        "135.126.49.18",
+        "135.126.49.179"
+      ]
+    },
+    {
+      "label": "batch22_4c8g_new_cidrs_p3",
+      "retired_at": "2026-12-14T10:29:21.297845Z",
+      "rotate_batch_id": "20261214T102754Z-batch22_4c8g_new_cidrs_p3-04af12f1-cf36-4831-9d3d-0e50fd6fb3e5",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 3/5)",
+      "ips": [
+        "135.126.49.127"
+      ]
+    },
+    {
+      "label": "batch23_4c8g_new_cidrs_p4",
+      "retired_at": "2026-12-14T10:42:20.380127Z",
+      "rotate_batch_id": "20261214T103558Z-batch23_4c8g_new_cidrs_p4-df49ff19-e91c-4215-8ebb-db4d92c1458e",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 4/5)",
+      "ips": [
+        "135.126.49.89",
+        "135.126.49.197"
+      ]
+    },
+    {
+      "label": "batch24_4c8g_new_cidrs_p5",
+      "retired_at": "2026-12-14T10:50:10.164600Z",
+      "rotate_batch_id": "20261214T104334Z-batch24_4c8g_new_cidrs_p5-af917ed0-39be-48c9-b8fe-ecb28032c1c1",
+      "reason": "User-authorized balanced migration of remaining 25 4C8G servers onto 109.64.216.0/24 and 79.183.217.0/24 (Part 5/5)",
+      "ips": [
+        "135.126.49.9",
+        "135.126.49.188"
+      ]
+    },
+    {
+      "label": "batch36_5blocked_0700",
+      "retired_at": "2026-12-15 07:09:26 CST",
+      "reason": "Auto-remediate 5 Globalping-confirmed RU-blocked nodes at 07:00 CST (2x 2C4G Vision + 3x 4C8G B1 CI=true)",
+      "ips": [
+        "135.126.49.67"
+      ]
+    },
+    {
+      "label": "batch38_2c4g_151_blocked",
+      "retired_at": "2026-12-15 11:40:09 CST",
+      "reason": "RU HTTPS 0/6 vs DE 2/2 at 21.0h (60m 77.9%, iOS 85.7% And 69.7%); swap to fresh 135 IP",
+      "ips": [
+        "135.126.49.151"
+      ]
+    },
+    {
+      "label": "batch40a_9nodes_recover_and_b2",
+      "retired_at": "2026-12-15 22:05:15 CST",
+      "reason": "Recover offline 135.126.49.4; rotate 4 blocked/weak 2C4G (135.126.49.97/186, 130.78.24.207/246); upgrade 4 degraded/blocked single-IP B1 -> B2:2083 (79.183.217.134/58/170/237)",
+      "ips": [
+        "135.126.49.4",
+        "135.126.49.97",
+        "135.126.49.186"
+      ]
+    },
+    {
+      "label": "batch42_3_2c4g_blocked_2030msk",
+      "retired_at": "2026-12-16 01:39:01 CST",
+      "reason": "20:30 MSK RU TLS block confirmed: 135.126.49.77 (41.7%, 1/6), 45.149.27.187 (50.0%, 2/6), 45.149.27.237 (52.6%, 3/6) vs DE 2/2",
+      "ips": [
+        "135.126.49.77"
+      ]
+    },
+    {
+      "label": "batch46_135_189_to_b2",
+      "retired_at": "2026-12-16 09:31:56 CST",
+      "reason": "135.126.49.189 30m progressive degradation (iOS 66.7% + And 71.4%); swap fresh 135 IP + upgrade to B2:2083",
+      "ips": [
+        "135.126.49.189"
+      ]
+    },
+    {
+      "label": "batch48_2x_vis443_to_b2",
+      "retired_at": "2026-12-16 11:10:05 CST",
+      "reason": "RU TSPU TLS blackhole confirmed (HTTPS+SNI RU=1/8 DE=2/2 on both); swap fresh same-subnet IPs + upgrade to B2:2083",
+      "ips": [
+        "135.126.49.98"
+      ]
+    },
+    {
+      "label": "batch50_135_5_to_b2",
+      "retired_at": "2026-12-16 14:46:20 CST",
+      "reason": "135.126.49.5 (Vision:443 www.linode.com) breached <80% redline on large sample (60m=79.4% N=3476, 4 of last 5 5m buckets 72.7%-76.6%, mobile ISP throttling); swap fresh 135 IP + upgrade to B2:2083",
+      "ips": [
+        "135.126.49.5"
+      ]
+    },
+    {
+      "label": "135-B2-gRPC-2083",
+      "retired_at": "2026-12-16 16:25:21 CST",
+      "reason": "batch51_135_226_ios_and_degraded",
+      "ips": [
+        "135.126.49.226",
+        "135.126.49.76"
+      ]
+    },
+    {
+      "label": "batch57_3vis_b2",
+      "retired_at": "2026-12-17 13:48:45 CST",
+      "reason": "Triple Vision:443 RU blackhole (135.168 1/6, 45.154 0/6, 45.246 1/6 vs DE 2/2, 15m 14-16%) -> same-subnet fresh IP + B2:2083",
+      "ips": [
+        "135.126.49.168"
+      ]
+    },
+    {
+      "label": "batch59_upgrade_b2_2205",
+      "retired_at": "2026-12-17 22:06:19 CST",
+      "reason": "Vision:443 wireshark persistent <76% strikes=2 (60m 73.2%, 15m 70.7%, iOS 77.8%)",
+      "ips": [
+        "135.126.49.119"
+      ]
+    },
+    {
+      "label": "batch59_135_2vis_b2",
+      "retired_at": "2026-12-18 14:08:53 CST",
+      "reason": "Persistent <80% 15m+60m on 7d-old 135 Vision nodes (135.57 15m=74.2%/60m=78.8% N=3375; 135.206 15m=78.4%/60m=79.6% N=2395) -> same-subnet fresh IP + B2:2083",
+      "ips": [
+        "135.126.49.57",
+        "135.126.49.206"
+      ]
+    },
+    {
+      "label": "batch60_135_243_b2",
+      "retired_at": "2026-12-18 17:08:19 CST",
+      "reason": "135.126.49.243:443 Vision persistent <80% (60m 79.3% N=2232, 15m 77.7%, iOS 82.7%) vs ext 87-89%; swap same-subnet fresh IP + upgrade to B2:2083",
+      "ips": [
+        "135.126.49.243"
+      ]
+    },
+    {
+      "label": "batch61_135_34_b2",
+      "retired_at": "2026-12-18 17:53:31 CST",
+      "reason": "135.126.49.34:443 Vision (151.6h, www.gcore.com) 4 straight 15m <80% and 60m=79.9% (N=2866, AndSh=64.6%); swap same-subnet fresh IP + upgrade to B2:2083",
+      "ips": [
+        "135.126.49.34"
+      ]
+    },
+    {
+      "label": "batch63_135_142_b2",
+      "retired_at": "2026-12-19 00:23:57 CST",
+      "reason": "Vision:8443(teamviewer) 5/6 5m<80% 15m=70.5% iOS=79.1% And=63.7% MTS=45%, upgrade to B2:2083+fresh 135 IP",
+      "ips": [
+        "135.126.49.142"
+      ]
+    },
+    {
+      "label": "b67-135-b2",
+      "retired_at": "2026-12-19 22:30:34 CST",
+      "reason": "135.126.49.249 Vision:443 repeated <80% (15m 78.4%, MF 71%/BL 73%/MTS 68%, iOS 87%/And 73.6%) -> same-subnet fresh IP + B2",
+      "ips": [
+        "135.126.49.249"
+      ]
+    },
+    {
+      "label": "b68-135-b2",
+      "retired_at": "2026-12-19 23:35:24 CST",
+      "reason": "135.126.49.138 repeated <80% (15m=79.8%, 60m=79.4%, 23:25 NonAnd=75.0%, BL=65-71%, MTS=71%) while peer 135 B2 nodes 84-90%",
+      "ips": [
+        "135.126.49.138"
+      ]
+    },
+    {
+      "label": "b77-135-b2",
+      "retired_at": "2026-12-21 22:05:10 CST",
+      "reason": "upgrade-4c8g-public-ip-sdn-unreachable-image-reset",
+      "ips": [
+        "135.126.49.254"
+      ]
+    },
+    {
+      "label": "b78-109-b2",
+      "retired_at": "2026-12-21 22:27:22 CST",
+      "reason": "cross-subnet swap test from 135.126.49.137 to 109.64.216.0/24 for game-vsw-1119-10 eth1 L2 ARP failure after 2C4G->4C8G resize",
+      "ips": [
+        "135.126.49.137"
+      ]
+    }
+  ]
+}

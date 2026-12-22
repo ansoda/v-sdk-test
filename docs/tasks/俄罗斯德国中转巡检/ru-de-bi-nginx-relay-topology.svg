@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1070" width="1840" height="1070" role="img" aria-label="俄罗斯至德国多跳 Nginx + Zstd 压缩中转至 BI 架构拓扑图">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .title { font-size: 24px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 400; fill: #475569; }
+      .group-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .group-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .node-title { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .node-domain { font-size: 12px; font-weight: 600; fill: #1E293B; }
+      .node-ip { font-size: 11.5px; font-weight: 500; fill: #334155; }
+      .node-meta { font-size: 11px; font-weight: 500; fill: #64748B; }
+      .node-meta-sm { font-size: 10.2px; font-weight: 500; fill: #0F766E; }
+      .badge-text { font-size: 10.5px; font-weight: 700; }
+      .edge-sub { font-size: 10.5px; font-weight: 500; fill: #475569; }
+      .footer-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .footer-body { font-size: 10.6px; font-weight: 400; fill: #334155; }
+    </style>
+
+    <!-- Subtle background grid -->
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+
+    <!-- Soft shadows -->
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="headerBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="zstdGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="ruHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="deHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="biHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+
+    <!-- Arrow markers -->
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1840" height="1070" fill="#F8FAFC"/>
+  <rect width="1840" height="1070" fill="url(#bgGrid)"/>
+
+  <!-- Top Accent Bar & Title -->
+  <rect x="0" y="0" width="1840" height="5" fill="url(#headerBar)"/>
+  <text x="36" y="42" class="sans title">俄罗斯 – 德国多跳 Nginx + Zstd 流式压缩中转至 BI 生产拓扑图</text>
+  <text x="36" y="65" class="sans subtitle">7 台俄罗斯前置入口（Yandex Cloud 5 台 + 靠谱云 2 台）→ UCloud 莫斯科 game-ru → 跨区内网 Zstd 隧道 → UCloud 法兰克福 game-de → 上游 BI（2026-12-08 已全量验收）</text>
+
+  <!-- Legend Strip (Top Right) -->
+  <g transform="translate(1324, 22)">
+    <rect x="0" y="0" width="480" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#softShadow)"/>
+    <line x1="16" y1="22" x2="46" y2="22" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="54" y="26" class="sans edge-sub">明文/TLS 常规转发</text>
+
+    <line x1="168" y1="22" x2="202" y2="22" stroke="#059669" stroke-width="3.2" marker-end="url(#arrowGreen)"/>
+    <text x="210" y="26" class="sans edge-sub">Zstd 流式压缩隧道</text>
+
+    <line x1="330" y1="22" x2="362" y2="22" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowTeal)"/>
+    <text x="370" y="26" class="sans edge-sub">可选压缩接入</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- COLUMN 1: CLIENTS & OPTIONAL SELF-HOSTED FRONTENDS  (x=36..252, w=216) -->
+  <!-- ====================================================================== -->
+  <g transform="translate(36, 124)">
+    <!-- Russian App Client Card -->
+    <rect x="0" y="0" width="216" height="520" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="216" height="48" rx="14" fill="#F1F5F9"/>
+    <rect x="0" y="34" width="216" height="14" fill="#F1F5F9"/>
+    <line x1="0" y1="48" x2="216" y2="48" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="16" y="24" class="sans group-title">俄罗斯 App 客户端</text>
+    <text x="16" y="40" class="sans group-sub">公网入口 · 黑盒视角</text>
+
+    <rect x="16" y="66" width="184" height="74" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="28" y="88" class="sans node-title">移动端 / 业务请求</text>
+    <text x="28" y="106" class="mono node-ip">源 IP: CLIENT_IP</text>
+    <text x="28" y="124" class="sans node-meta">Accept-Encoding: gzip</text>
+
+    <rect x="16" y="156" width="184" height="148" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="28" y="178" class="sans node-title">可见范围（仅前置域）</text>
+    <text x="28" y="198" class="mono node-meta">• dramacloud.click</text>
+    <text x="28" y="215" class="mono node-meta">• finefuzzy.click</text>
+    <text x="28" y="232" class="mono node-meta">• tech52.org</text>
+    <text x="28" y="249" class="mono node-meta">• basearena.click</text>
+    <text x="28" y="266" class="mono node-meta">• finedaily.click</text>
+    <text x="28" y="283" class="mono node-meta">• mphmedia / dramamore</text>
+
+    <rect x="16" y="320" width="184" height="110" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+    <text x="28" y="342" class="sans node-title" fill="#991B1B">彻底隐藏（不可见）</text>
+    <text x="28" y="362" class="sans node-meta" fill="#7F1D1D">✗ edge.venusedu.pro</text>
+    <text x="28" y="380" class="sans node-meta" fill="#7F1D1D">✗ game-de (128.1.42.189)</text>
+    <text x="28" y="398" class="sans node-meta" fill="#7F1D1D">✗ bi.livesea.click / 47.88.6.81</text>
+    <text x="28" y="416" class="sans node-meta" fill="#7F1D1D">✗ stub_status 并发数</text>
+
+    <rect x="16" y="446" width="184" height="56" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="28" y="468" class="sans node-title" fill="#065F46">全量生产 QPS</text>
+    <text x="28" y="488" class="mono node-ip" fill="#047857">峰值 ~1,800+ QPS · 0 5xx</text>
+
+    <!-- Optional Future Self-Hosted Frontend Card -->
+    <rect x="0" y="544" width="216" height="200" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="6,4" filter="url(#softShadow)"/>
+    <rect x="0" y="544" width="216" height="44" rx="14" fill="#F0FDFA"/>
+    <rect x="0" y="574" width="216" height="14" fill="#F0FDFA"/>
+    <line x1="0" y1="588" x2="216" y2="588" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="16" y="567" class="sans group-title" fill="#115E59">任意新自建前置机</text>
+    <text x="16" y="582" class="sans group-sub" fill="#0F766E">即插即用 · 按需压缩接入</text>
+
+    <text x="16" y="610" class="sans node-meta" fill="#0F172A">1) 默认直连 :80（非压缩）</text>
+    <text x="16" y="630" class="sans node-meta" fill="#0F766E">2) 挂载本地 zstd 客户端：</text>
+    <text x="16" y="648" class="mono node-meta-sm">relay-zstd-tunnel -mode=client</text>
+    <text x="16" y="664" class="mono node-meta-sm">→ edge.venusedu.pro:7443</text>
+    <rect x="14" y="678" width="188" height="52" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="22" y="698" class="sans node-meta" fill="#115E59">前提：单机 ≥1.5 核空闲 CPU</text>
+    <text x="22" y="717" class="sans node-meta" fill="#115E59">收益：上行 -66% / 下行 -24%</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- COLUMN 2: 7 RUSSIAN FRONTEND SERVERS (x=312..732, w=420)               -->
+  <!-- ====================================================================== -->
+  <g transform="translate(312, 124)">
+    <rect x="0" y="0" width="420" height="744" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="420" height="48" rx="16" fill="#FFFBEB"/>
+    <rect x="0" y="34" width="420" height="14" fill="#FFFBEB"/>
+    <line x1="0" y1="48" x2="420" y2="48" stroke="#FDE68A" stroke-width="1"/>
+    <text x="16" y="24" class="sans group-title">俄罗斯前置 HTTPS 入口层（共 7 台）</text>
+    <text x="16" y="40" class="sans group-sub">HTTPS 443 终结 · 统一 upstream → edge.venusedu.pro:80 (keepalive 160)</text>
+
+    <!-- Sub-group A: Yandex Cloud (5 nodes) -->
+    <rect x="14" y="60" width="392" height="414" rx="12" fill="#FFFDF7" stroke="#FCD34D" stroke-width="1.2"/>
+    <rect x="24" y="70" width="150" height="22" rx="6" fill="#FEF3C7"/>
+    <text x="34" y="85" class="sans badge-text" fill="#92400E">Yandex Cloud · 5 台</text>
+    <text x="186" y="85" class="sans node-meta">Ubuntu 24.04 · sirius + Nginx 1.24</text>
+
+    <!-- Node 1: dramacloud -->
+    <rect x="24" y="100" width="372" height="68" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="36" y="121" class="sans node-title">dramacloud</text>
+    <rect x="118" y="107" width="116" height="19" rx="5" fill="#F59E0B"/>
+    <text x="176" y="120" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">主流量 ~1,600 QPS</text>
+    <text x="250" y="121" class="mono node-ip">51.250.0.119</text>
+    <text x="36" y="140" class="mono node-domain">https://dramacloud.click</text>
+    <text x="250" y="140" class="sans node-meta">4C / 4G · 30G</text>
+    <text x="36" y="157" class="sans node-meta">ID: fhmub58v823b4g0979ip · 稳态走 :80</text>
+
+    <!-- Node 2: finefuzzy -->
+    <rect x="24" y="176" width="372" height="66" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="196" class="sans node-title">finefuzzy</text>
+    <rect x="108" y="183" width="48" height="18" rx="5" fill="#E2E8F0"/>
+    <text x="132" y="196" text-anchor="middle" class="sans badge-text" fill="#475569">2C/2G</text>
+    <text x="250" y="196" class="mono node-ip">84.201.172.157</text>
+    <text x="36" y="215" class="mono node-domain">https://finefuzzy.click</text>
+    <text x="250" y="215" class="sans node-meta">已验收 · 备用/待放量</text>
+    <text x="36" y="232" class="sans node-meta">ID: fhmcme9sk7adeqg9gior</text>
+
+    <!-- Node 3: tech52 -->
+    <rect x="24" y="250" width="372" height="66" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="270" class="sans node-title">tech52</text>
+    <rect x="94" y="257" width="48" height="18" rx="5" fill="#E2E8F0"/>
+    <text x="118" y="270" text-anchor="middle" class="sans badge-text" fill="#475569">2C/4G</text>
+    <text x="250" y="270" class="mono node-ip">89.169.134.109</text>
+    <text x="36" y="289" class="mono node-domain">https://tech52.org</text>
+    <text x="250" y="289" class="sans node-meta">含 VPC :18082 已同步</text>
+    <text x="36" y="306" class="sans node-meta">ID: fhmnlgc4ge8a5nh8070b · 内网 10.128.0.24</text>
+
+    <!-- Node 4: basearena -->
+    <rect x="24" y="324" width="372" height="66" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="344" class="sans node-title">basearena</text>
+    <rect x="114" y="331" width="48" height="18" rx="5" fill="#E2E8F0"/>
+    <text x="138" y="344" text-anchor="middle" class="sans badge-text" fill="#475569">2C/2G</text>
+    <text x="250" y="344" class="mono node-ip">89.169.145.64</text>
+    <text x="36" y="363" class="mono node-domain">https://basearena.click</text>
+    <text x="250" y="363" class="sans node-meta">已验收 · 备用/待放量</text>
+    <text x="36" y="380" class="sans node-meta">ID: fhmonkbfoii0l5648qbi</text>
+
+    <!-- Node 5: finedaily -->
+    <rect x="24" y="398" width="372" height="66" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="418" class="sans node-title">finedaily</text>
+    <rect x="108" y="405" width="48" height="18" rx="5" fill="#E2E8F0"/>
+    <text x="132" y="418" text-anchor="middle" class="sans badge-text" fill="#475569">2C/2G</text>
+    <text x="250" y="418" class="mono node-ip">84.201.131.190</text>
+    <text x="36" y="437" class="mono node-domain">https://finedaily.click</text>
+    <text x="250" y="437" class="sans node-meta">已验收 · 备用/待放量</text>
+    <text x="36" y="454" class="sans node-meta">ID: fhmtvgs2fovedjc8vhnq</text>
+
+    <!-- Sub-group B: kaopucloud (2 nodes) -->
+    <rect x="14" y="486" width="392" height="186" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+    <rect x="24" y="496" width="166" height="22" rx="6" fill="#E0F2FE"/>
+    <text x="34" y="511" class="sans badge-text" fill="#075985">靠谱云 kaopucloud · 2 台</text>
+    <text x="200" y="511" class="sans node-meta">莫斯科同城 · RTT 2~3ms</text>
+
+    <!-- Node 6: kaopu-game1 -->
+    <rect x="24" y="526" width="372" height="64" rx="9" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="36" y="545" class="sans node-title">game1</text>
+    <rect x="88" y="532" width="84" height="18" rx="5" fill="#0284C7"/>
+    <text x="130" y="545" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">线上 ~20 QPS</text>
+    <text x="250" y="545" class="mono node-ip">204.3.213.107</text>
+    <text x="36" y="564" class="mono node-domain">https://mphmedia.pro</text>
+    <text x="250" y="564" class="sans node-meta">2C / 4G · RTT 2.2ms</text>
+    <text x="36" y="581" class="sans node-meta">ecs-zt001s1h4t3w · 内网 10.78.139.151</text>
+
+    <!-- Node 7: kaopu-game2 -->
+    <rect x="24" y="598" width="372" height="64" rx="9" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="36" y="617" class="sans node-title">game2</text>
+    <rect x="88" y="604" width="84" height="18" rx="5" fill="#0284C7"/>
+    <text x="130" y="617" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">线上 ~95 QPS</text>
+    <text x="250" y="617" class="mono node-ip">204.3.213.143</text>
+    <text x="36" y="636" class="mono node-domain">https://dramamore.click</text>
+    <text x="250" y="636" class="sans node-meta">2C / 4G · RTT 3.1ms</text>
+    <text x="36" y="653" class="sans node-meta">ecs-zt001s1h4t3x · 内网 10.78.139.206</text>
+
+    <!-- Common Frontend Features Strip -->
+    <rect x="14" y="682" width="392" height="50" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="24" y="702" class="sans node-meta" fill="#0F172A">统一透传：Host / X-Real-IP / X-Forwarded-For / X-Forwarded-Proto &amp; Host</text>
+    <text x="24" y="720" class="sans node-meta" fill="#334155">自恢复：nginx Restart=on-failure(3s) · edge.venusedu.pro DNS 监测 · certbot</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- COLUMN 3: UCLOUD MOSCOW (game-ru) (x=844..1164, w=320)                 -->
+  <!-- ====================================================================== -->
+  <g transform="translate(844, 124)">
+    <rect x="0" y="0" width="320" height="744" rx="16" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="320" height="66" rx="16" fill="url(#ruHeader)"/>
+    <rect x="0" y="50" width="320" height="16" fill="url(#ruHeader)"/>
+    <line x1="0" y1="66" x2="320" y2="66" stroke="#93C5FD" stroke-width="1"/>
+    <text x="16" y="25" class="sans group-title" fill="#1E3A8A">UCloud 莫斯科入口机 · game-ru</text>
+    <text x="16" y="43" class="mono group-sub" fill="#1D4ED8">公网 123.58.193.244 (edge.venusedu.pro)</text>
+    <text x="16" y="59" class="mono node-meta" fill="#1E40AF">内网 10.39.105.193 · 4C/3.8G · 出流量 0.21元/GB</text>
+
+    <!-- Entry Port A: :80 -->
+    <rect x="16" y="84" width="136" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+    <rect x="24" y="92" width="76" height="18" rx="5" fill="#2563EB"/>
+    <text x="62" y="105" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">主入口 :80</text>
+    <text x="24" y="128" class="mono node-title">0.0.0.0:80</text>
+    <text x="24" y="146" class="sans node-meta">标准非压缩 HTTP</text>
+    <text x="24" y="163" class="sans node-meta">7 台前置机直连</text>
+
+    <!-- Entry Port B: :7443 -->
+    <rect x="168" y="84" width="136" height="92" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <rect x="176" y="92" width="92" height="18" rx="5" fill="#0D9488"/>
+    <text x="222" y="105" text-anchor="middle" class="sans badge-text" fill="#FFFFFF">压缩入口 :7443</text>
+    <text x="176" y="128" class="mono node-title">0.0.0.0:7443</text>
+    <text x="176" y="146" class="sans node-meta">zstd-tunnel-in</text>
+    <text x="176" y="163" class="sans node-meta">裸开放 → :80</text>
+
+    <!-- Internal arrows to Nginx -->
+    <line x1="84" y1="176" x2="84" y2="218" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <path d="M 236 176 L 236 200 L 184 200 L 184 218" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowTeal)"/>
+    <text x="234" y="204" class="mono node-meta-sm">127.0.0.1:80</text>
+
+    <!-- Nginx 1.24 Core Box -->
+    <rect x="16" y="224" width="288" height="232" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+    <rect x="16" y="224" width="288" height="34" rx="12" fill="#E2E8F0"/>
+    <rect x="16" y="246" width="288" height="12" fill="#E2E8F0"/>
+    <text x="28" y="246" class="sans node-title">Nginx 1.24 · edge.venusedu.pro</text>
+
+    <text x="28" y="278" class="sans node-meta" fill="#0F172A">• epoll + reuseport · 32768 conns · BBR+fq</text>
+    <text x="28" y="298" class="sans node-meta" fill="#0F172A">• set_real_ip_from 0.0.0.0/0（递归取最左 XFF）</text>
+    <text x="28" y="318" class="sans node-meta" fill="#0F172A">• 保留前置 X-Forwarded-Proto / Host</text>
+    <text x="28" y="338" class="sans node-meta" fill="#0F172A">• Accept-Encoding 非 gzip 补 gzip + gunzip on</text>
+    <text x="28" y="358" class="sans node-meta" fill="#0F172A">• gzip_vary off（避免重复 Vary 头）</text>
+    <text x="28" y="378" class="sans node-meta" fill="#0F172A">• 剥离 10 类后端响应头 · 不限并发</text>
+    <text x="28" y="398" class="sans node-meta" fill="#0F172A">• keepalive 65s/100k（大于前置 55s/10k）</text>
+    <text x="28" y="418" class="mono node-meta" fill="#1D4ED8">upstream game_de → 127.0.0.1:18080</text>
+    <text x="28" y="438" class="sans node-meta" fill="#475569">（keepalive 160 · 45s/10k · 1秒可回切直连）</text>
+
+    <!-- Internal arrow Nginx -> Zstd Client -->
+    <line x1="160" y1="456" x2="160" y2="494" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+    <text x="170" y="479" class="mono node-meta" fill="#047857">→ 127.0.0.1:18080</text>
+
+    <!-- Zstd Client Box -->
+    <rect x="16" y="500" width="288" height="148" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <rect x="16" y="500" width="288" height="34" rx="12" fill="url(#zstdGrad)"/>
+    <rect x="16" y="522" width="288" height="12" fill="url(#zstdGrad)"/>
+    <text x="28" y="522" class="sans node-title" fill="#FFFFFF">relay-zstd-tunnel (Client 模式)</text>
+
+    <text x="28" y="555" class="mono node-ip" fill="#065F46">listen: 127.0.0.1:18080</text>
+    <text x="28" y="574" class="mono node-ip" fill="#065F46">target: 10.29.162.182:18080</text>
+    <text x="28" y="595" class="sans node-meta" fill="#047857">• 上行实时 Zstd 压缩（实测省 67.6%）</text>
+    <text x="28" y="614" class="sans node-meta" fill="#047857">• 下行实时 Zstd 解压（实测省 25.8%）</text>
+    <text x="28" y="633" class="mono node-meta" fill="#065F46">metrics: 127.0.0.1:18089 / :18090</text>
+
+    <!-- RU Ops Footer Box -->
+    <rect x="16" y="664" width="288" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="26" y="685" class="sans node-meta" fill="#0F172A">托管服务：nginx · relay-zstd-tunnel(-in) ·</text>
+    <text x="26" y="703" class="sans node-meta" fill="#0F172A">relay-qdisc (net_failover fq) · logrotate(30m)</text>
+    <text x="26" y="721" class="sans node-meta" fill="#1D4ED8">状态：全部 enabled + Restart=always/on-failure</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- COLUMN 4: UCLOUD FRANKFURT (game-de) (x=1318..1586, w=268)             -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1318, 124)">
+    <rect x="0" y="0" width="268" height="744" rx="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="268" height="66" rx="16" fill="url(#deHeader)"/>
+    <rect x="0" y="50" width="268" height="16" fill="url(#deHeader)"/>
+    <line x1="0" y1="66" x2="268" y2="66" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="16" y="25" class="sans group-title" fill="#312E81">UCloud 法兰克福 · game-de</text>
+    <text x="16" y="43" class="mono group-sub" fill="#4338CA">内网 10.29.162.182 · 4C/3.8G</text>
+    <text x="16" y="59" class="mono node-meta" fill="#4338CA">公网出口 128.1.42.189 · 0.175元/GB</text>
+
+    <!-- Security Isolation Badge -->
+    <rect x="14" y="80" width="240" height="58" rx="9" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="24" y="99" class="sans badge-text" fill="#991B1B">双层内网隔离（禁止公网直访）</text>
+    <text x="24" y="116" class="sans node-meta" fill="#7F1D1D">仅信任 10.39.105.193 / 127.0.0.1</text>
+    <text x="24" y="131" class="sans node-meta" fill="#7F1D1D">非来源连接：Nginx 444 + -allow-ip</text>
+
+    <!-- Nginx 1.24 bi-relay Box -->
+    <rect x="14" y="156" width="240" height="296" rx="12" fill="#F8FAFC" stroke="#6366F1" stroke-width="1.3"/>
+    <rect x="14" y="156" width="240" height="34" rx="12" fill="#E0E7FF"/>
+    <rect x="14" y="178" width="240" height="12" fill="#E0E7FF"/>
+    <text x="24" y="178" class="sans node-title" fill="#312E81">Nginx 1.24 · bi-relay</text>
+
+    <text x="24" y="210" class="mono node-meta" fill="#0F172A">listen: 10.29.162.182:80</text>
+    <text x="24" y="227" class="mono node-meta" fill="#0F172A">        127.0.0.1:80</text>
+    <text x="24" y="248" class="sans node-meta" fill="#0F172A">• realip 还原真实 CLIENT_IP</text>
+    <text x="24" y="268" class="sans node-meta" fill="#0F172A">• 覆写 Host: bi.livesea.click</text>
+    <text x="24" y="288" class="sans node-meta" fill="#0F172A">• 动态改写 Location/Cookie 域</text>
+    <text x="24" y="308" class="sans node-meta" fill="#0F172A">• 剥离 10 类上游指纹响应头</text>
+    <text x="24" y="328" class="sans node-meta" fill="#0F172A">• gzip_proxied any (level 6)</text>
+    <text x="24" y="348" class="sans node-meta" fill="#0F172A">• keepalive 65s/100k（接 RU）</text>
+    <text x="24" y="368" class="mono node-meta" fill="#4338CA">upstream bi_origin (keepalive 160)</text>
+    <text x="24" y="386" class="sans node-meta" fill="#475569">• 25s / 500 req 防上游竞态 502</text>
+    <text x="24" y="406" class="sans node-meta" fill="#475569">• 60s DNS 监测自动 reload</text>
+    <text x="24" y="426" class="sans node-meta" fill="#475569">• epoll + reuseport · BBR+fq</text>
+    <text x="24" y="443" class="sans node-meta" fill="#475569">• stub_status 仅本机 Unix Socket</text>
+
+    <!-- Internal upward arrow from Zstd Server -> Nginx DE -->
+    <line x1="134" y1="500" x2="134" y2="458" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+    <text x="144" y="483" class="mono node-meta" fill="#4338CA">127.0.0.1:80</text>
+
+    <!-- Zstd Server Box -->
+    <rect x="14" y="500" width="240" height="148" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <rect x="14" y="500" width="240" height="34" rx="12" fill="url(#zstdGrad)"/>
+    <rect x="14" y="522" width="240" height="12" fill="url(#zstdGrad)"/>
+    <text x="24" y="522" class="sans node-title" fill="#FFFFFF">relay-zstd-tunnel (Server)</text>
+
+    <text x="24" y="555" class="mono node-ip" fill="#065F46">listen: 10.29.162.182:18080</text>
+    <text x="24" y="574" class="mono node-ip" fill="#065F46">target: 127.0.0.1:80</text>
+    <text x="24" y="595" class="mono node-meta" fill="#047857">-allow-ip=10.39.105.193</text>
+    <text x="24" y="614" class="sans node-meta" fill="#047857">• 解压上行请求 / 压缩下行响应</text>
+    <text x="24" y="633" class="mono node-meta" fill="#065F46">metrics: 127.0.0.1:18089</text>
+
+    <!-- DE Ops Footer Box -->
+    <rect x="14" y="664" width="240" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="24" y="685" class="sans node-meta" fill="#0F172A">托管：nginx · relay-zstd-tunnel ·</text>
+    <text x="24" y="703" class="sans node-meta" fill="#0F172A">relay-qdisc · dns-watch · logrotate</text>
+    <text x="24" y="721" class="sans node-meta" fill="#4338CA">状态：全部 enabled + 自动拉起</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- COLUMN 5: UPSTREAM BI ORIGIN (x=1664..1804, w=140 -> use w=164 x=1640) -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1660, 200)">
+    <rect x="0" y="0" width="146" height="310" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="146" height="50" rx="14" fill="url(#biHeader)"/>
+    <rect x="0" y="36" width="146" height="14" fill="url(#biHeader)"/>
+    <line x1="0" y1="50" x2="146" y2="50" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="14" y="24" class="sans group-title">上游 BI 源站</text>
+    <text x="14" y="41" class="sans group-sub">对外完全隐藏</text>
+
+    <rect x="10" y="66" width="126" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="16" y="86" class="mono node-domain">bi.livesea.click</text>
+    <text x="16" y="104" class="mono node-ip">47.88.6.81:8888</text>
+    <text x="16" y="120" class="sans node-meta">HTTP · Laravel</text>
+
+    <text x="14" y="154" class="sans node-meta" fill="#0F172A">• 接收 Host:</text>
+    <text x="18" y="170" class="mono node-meta" fill="#334155">bi.livesea.click</text>
+    <text x="14" y="194" class="sans node-meta" fill="#0F172A">• 读取最左 XFF</text>
+    <text x="18" y="210" class="sans node-meta" fill="#334155">还原 CLIENT_IP</text>
+    <text x="14" y="234" class="sans node-meta" fill="#0F172A">• 已启用 gzip</text>
+    <text x="18" y="250" class="sans node-meta" fill="#334155">三段零重复压</text>
+
+    <rect x="10" y="264" width="126" height="34" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="73" y="285" text-anchor="middle" class="sans badge-text" fill="#065F46">custom15 验收通过</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- CONNECTING FLOW ARROWS & LINK LABELS (ZERO COLLISIONS)                 -->
+  <!-- ====================================================================== -->
+
+  <!-- 1. Clients -> 7 Frontends (HTTPS 443) -->
+  <path d="M 252 258 C 280 258, 280 258, 308 258" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <path d="M 252 258 C 282 258, 278 682, 308 682" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="256" y="422" width="50" height="44" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="281" y="440" text-anchor="middle" class="sans badge-text" fill="#1D4ED8">HTTPS</text>
+  <text x="281" y="456" text-anchor="middle" class="mono badge-text" fill="#1D4ED8">443</text>
+
+  <!-- 2. 7 Frontends -> game-ru :80 (Clean Bus Collector at x=752) -->
+  <line x1="708" y1="258" x2="752" y2="258" stroke="#2563EB" stroke-width="2.4"/>
+  <line x1="708" y1="333" x2="752" y2="333" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="708" y1="407" x2="752" y2="407" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="708" y1="481" x2="752" y2="481" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="708" y1="555" x2="752" y2="555" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="708" y1="682" x2="752" y2="682" stroke="#0284C7" stroke-width="1.9"/>
+  <line x1="708" y1="754" x2="752" y2="754" stroke="#0284C7" stroke-width="2.1"/>
+  <!-- Bus spine -->
+  <line x1="752" y1="258" x2="752" y2="754" stroke="#2563EB" stroke-width="2.6"/>
+  <!-- Main horizontal trunk into game-ru :80 (y=254) -->
+  <line x1="752" y1="258" x2="856" y2="258" stroke="#2563EB" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+  <!-- Label pill cleanly below trunk, left of teal line -->
+  <rect x="758" y="274" width="76" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" filter="url(#softShadow)"/>
+  <text x="796" y="292" text-anchor="middle" class="sans badge-text" fill="#1E40AF">HTTP/1.1</text>
+  <text x="796" y="308" text-anchor="middle" class="mono badge-text" fill="#1D4ED8">:80 明文</text>
+  <text x="796" y="323" text-anchor="middle" class="sans edge-sub">7台统一</text>
+
+  <!-- 3. Optional Self-Hosted Frontend -> game-ru :7443 (Clean Perimeter Channel: bottom -> right gap -> top -> right edge of :7443) -->
+  <path d="M 144 868 L 144 892 L 1184 892 L 1184 254 L 1152 254" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowTeal)"/>
+  <!-- Floating badge cleanly in bottom channel -->
+  <rect x="820" y="878" width="246" height="26" rx="13" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1" filter="url(#softShadow)"/>
+  <text x="943" y="895" text-anchor="middle" class="sans badge-text" fill="#0F766E">可选 Zstd 压缩接入 :7443（裸开放）</text>
+
+  <!-- 4. game-ru Zstd Client <-> game-de Zstd Server (Main Cross-Region Tunnel, x=1148..1332) -->
+  <line x1="1152" y1="698" x2="1328" y2="698" stroke="#059669" stroke-width="4" marker-end="url(#arrowGreen)" marker-start="url(#arrowGreen)"/>
+  <!-- Tunnel stats card centered in x=1178..1304 -->
+  <rect x="1194" y="558" width="114" height="122" rx="11" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4" filter="url(#softShadow)"/>
+  <text x="1251" y="578" text-anchor="middle" class="sans badge-text" fill="#065F46">UCloud 内网隧道</text>
+  <text x="1251" y="595" text-anchor="middle" class="mono node-meta" fill="#047857">TCP :18080</text>
+  <line x1="1204" y1="604" x2="1298" y2="604" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1251" y="621" text-anchor="middle" class="sans badge-text" fill="#059669">上行省 67.6%</text>
+  <text x="1251" y="638" text-anchor="middle" class="sans badge-text" fill="#059669">下行省 25.8%</text>
+  <text x="1251" y="656" text-anchor="middle" class="mono node-meta" fill="#065F46">RTT 33~37ms</text>
+  <text x="1251" y="671" text-anchor="middle" class="mono node-meta" fill="#065F46">带宽 30Mbps</text>
+
+  <!-- 5. game-de Nginx -> Upstream BI (:8888) (x=1572..1660) -->
+  <line x1="1572" y1="352" x2="1656" y2="352" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#arrowIndigo)"/>
+  <rect x="1592" y="368" width="62" height="58" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" filter="url(#softShadow)"/>
+  <text x="1623" y="386" text-anchor="middle" class="sans badge-text" fill="#3730A3">HTTP</text>
+  <text x="1623" y="402" text-anchor="middle" class="mono badge-text" fill="#4338CA">:8888</text>
+  <text x="1623" y="418" text-anchor="middle" class="mono edge-sub">~148ms</text>
+
+  <!-- ====================================================================== -->
+  <!-- BOTTOM SUMMARY / GUARANTEES BAR (y=924..1040, total w=1768)            -->
+  <!-- ====================================================================== -->
+  <g transform="translate(36, 924)">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="428" height="114" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#softShadow)"/>
+    <rect x="0" y="0" width="6" height="114" rx="3" fill="#2563EB"/>
+    <text x="20" y="25" class="sans footer-title">1. 全链路真实 Client IP 透传闭环</text>
+    <text x="20" y="47" class="sans footer-body">• 7 台前置机写入 X-Real-IP / X-Forwarded-For = $remote_addr</text>
+    <text x="20" y="66" class="sans footer-body">• game-ru 开启 real_ip_recursive on 递归取最左公网 IP</text>
+    <text x="20" y="85" class="sans footer-body">• game-de 还原后透传 BI；7 个域名均经 custom15 /api/ip/info 验证</text>
+    <text x="20" y="103" class="sans footer-body">• 前置入口域名、协议经 X-Forwarded-Proto/Host 贯穿全链路</text>
+
+    <!-- Card 2 -->
+    <rect x="447" y="0" width="428" height="114" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#softShadow)"/>
+    <rect x="447" y="0" width="6" height="114" rx="3" fill="#059669"/>
+    <text x="467" y="25" class="sans footer-title">2. 带宽压缩与成本优化（实测）</text>
+    <text x="467" y="47" class="sans footer-body">• RU↔DE 内网 Zstd 隧道：上行 -67.6%、下行 -25.8%，峰值 22.8→13.3 Mbps</text>
+    <text x="467" y="66" class="sans footer-body">• 下行响应由 BI/DE 压缩 gzip，RU 透传零重复压，无 gzip 端 gunzip 兜底</text>
+    <text x="467" y="85" class="sans footer-body">• 计费：game-ru 出流量 0.21元/GB，game-de 出流量 0.175元/GB</text>
+    <text x="467" y="103" class="sans footer-body">• game-ru:7443 持续保留开放，供 CPU 充裕前置机按需压缩接入</text>
+
+    <!-- Card 3 -->
+    <rect x="894" y="0" width="428" height="114" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#softShadow)"/>
+    <rect x="894" y="0" width="6" height="114" rx="3" fill="#6366F1"/>
+    <text x="914" y="25" class="sans footer-title">3. 后端隐藏、高并发与安全隔离</text>
+    <text x="914" y="47" class="sans footer-body">• 全链路不限源 IP 并发、不暴露 stub_status（仅本机 Unix Socket）</text>
+    <text x="914" y="66" class="sans footer-body">• RU/DE 剥离 10 类后端指纹头，动态改写 Location 与 Set-Cookie 域</text>
+    <text x="914" y="85" class="sans footer-body">• game-de 仅放行 10.39.105.193（Nginx 444 + 隧道 allow-ip + SG）</text>
+    <text x="914" y="103" class="sans footer-body">• 双段 HTTP/1.1 keepalive 防竞态，复用率近 100%，零 5xx</text>
+
+    <!-- Card 4 -->
+    <rect x="1341" y="0" width="428" height="114" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#softShadow)"/>
+    <rect x="1341" y="0" width="6" height="114" rx="3" fill="#F59E0B"/>
+    <text x="1361" y="25" class="sans footer-title">4. 全量 9 台重启自恢复加固</text>
+    <text x="1361" y="47" class="sans footer-body">• 9 台 nginx.service 统一 Restart=on-failure(3s) + StartLimitIntervalSec=0</text>
+    <text x="1361" y="66" class="sans footer-body">• 7 台前置机：sirius(always) · edge.venusedu.pro DNS 监测 · certbot</text>
+    <text x="1361" y="85" class="sans footer-body">• RU/DE：relay-zstd-tunnel*(always) · relay-qdisc(fq) · bi DNS 监测</text>
+    <text x="1361" y="103" class="sans footer-body">• 9 台 BBR+fq 内核持久化 + logrotate 自动轮转压缩 · systemd 零报错</text>
+  </g>
+</svg>
