@@ -77,16 +77,16 @@ bash Tests/run_swift_tests.sh --check-bindings
 - **压测通过硬指标**：0 崩溃、0 次 `BoxTunnel` PID 意外重启（0 Jetsam）、扩展峰值内存 `< 38 MB`（距 50 MB Jetsam 红线留足余量）且压后/末段无单调爬升泄漏、状态机 100% 收敛、结束后无残留主 App 或扩展进程。
 - **仍需按需人工抽验的 OS 级边界**（低频发版前抽验即可，不为此强行接入 XCUITest）：T1/T8 全新删权后的系统 VPN 首次授权弹窗、T3 物理锁屏休眠跨截止点唤醒、T5 系统「设置 → VPN」手动开关、T7a 物理锁屏/反复退后台保活；T7b 物理切网按安全规范默认跳过。
 
-核对 `libbox-sdk-ios`（`sdk-v2-test`）的 `LibboxDemo/ViewController.swift`，交互式按钮入口现状与缺口如下：
+核对 `libbox-sdk-ios`（已统一的 `sdk-v2-test` 与 `sdk-v2-test-obf`）的 `LibboxDemo/ViewController.swift`，交互式按钮入口现状与缺口如下：
 
 | 项目 | 当前 Demo 现状 | 验收处理 |
 | --- | --- | --- |
-| 同意弹窗与初始化 | 已有「使用说明与初始化」弹窗，点击“同意并继续”即自动托管初始化（内置默认 `biEndpoints`） | 联网前须核对目标端点及 App Attest 授权 |
-| 托管／直连／自建／刷新 | 已有「连接 US」「切换 DE（不续时）」「断开」「直连」「自动切换」「用户线路连接」「刷新并探测线路」 | 可直接用于对应连接与拉表主路径 |
-| Debug 限时与扩展日志 | Debug 构建默认 `testMinutes = 5`（非 60 秒），提供「重置 5 分钟」「不限时」「仅计时 5 分钟」及 `probeView` / `ExpiryProbe` 扩展事件面板 | 若用例要求 60 秒，须在获准测试入口调整时长并记录；否则按 5 分钟实测并如实注明 |
-| 流量采样显示（T1/T2） | `observeTraffic` 回调目前为 `_ = sample`，未在界面或日志输出采样值 | 缺少采样展示入口时不得凭按钮文字判通过，须补观测输出或将采样断言单列缺口 |
-| 显式 `syncConnectionState()`（T2） | `startSDK()` 仅调 `setup`（内部连接态会在后台同步），未显式调用并输出 `syncConnectionState()` 返回值 | 如需独立验证公开 API 返回值，须通过测试入口显式调用并记录 |
-| 延迟起池 / 纯自建 / 删权限（T8、T1 复用） | 当前 Demo 未提供 `autoStart: false`、`.userLineOnly` 切换按钮及 `removePermission()` 按钮 | 缺少对应测试入口时不得猜测通过，须在测试分支补充入口或将对应子项记 `BLOCKED` |
+| 同意弹窗与初始化 | 已有「初始化服务」与披露弹窗，点击“同意并继续”即自动托管初始化（内置默认 `biEndpoints`） | 联网前须核对目标端点及 App Attest 授权 |
+| 托管／直连／自建／刷新 | 已有「连接 DE」「切换线路 (不续时)」「断开 VPN」「直连」「自动切换」「用户线路」「刷新探测线路」 | 可直接用于对应连接与拉表主路径 |
+| Debug 限时与探测日志 | Debug 构建默认 `testMinutes = 5`（非 60 秒），提供「DE 重置 5m」「DE 不限时」「复制日志」及 `probeView` 实时探测记录面板（已与纯净 `sdk-v2` 对齐，不再内置仅测试分支私有的 `ExpiryProbe` / 仅计时调试钩子） | 若用例要求 60 秒或验证墙钟到期与防白嫖策略，优先使用 `--smoke t3-wall-expiry` / `t4-expiry-policy`；人工按按钮测 5 分钟时如实注明时长 |
+| 流量与内存采样显示（T1/T2） | 顶部状态卡已接入 `observeTraffic`，实时展示上/下行速率、累计流量与扩展内存 | 可直接结合 `--smoke t1-core` / `t2-reopen` 与界面状态卡核对 |
+| 显式 `syncConnectionState()`（T2） | 已有「同步连接态」与「刷新系统态」按钮，可显式调用 `syncConnectionState()` 与 `refreshTunnelStatus()` 并输出反馈 | 可直接用于人工或 `--smoke t2-reopen` 独立验证公开 API 返回值 |
+| 延迟起池 / 纯自建 / 删权限（T8、T1 复用） | 交互式按钮未提供 `autoStart: false`、`.userLineOnly` 切换与 `removePermission()` 入口，但 `SmokeRunner` 已提供 `--smoke t8-deferred-pool`、`t8-user-line-only`、`t-release-edge` | 优先通过上述 `--smoke` 自动化入口验证；若仅做纯手点测试则将缺失按钮的子项记 `BLOCKED` |
 
 ## 业务专项（按变更触发）与历史对照
 
