@@ -6,6 +6,7 @@
 
 - 确认本机 RustDesk 已将 `127.0.0.1:18888` 转发至指定开发测试 Mac 的 SSH 服务。转发中断或目标不明时先停下，不改 Wi-Fi、网关、代理或 VPN。
 - 远端用户为 `luckycookie`。使用本机既有 Ed25519 身份，远端已授权对应公钥。无需把登录密码或私钥写入任何文档、配置或命令行。
+- 远端测试 Mac 的 `login.keychain-db` 解锁密码仅保存在本机仓库外权限为 `0600` 的文件 `~/.config/v-sdk-test/ios-test-mac-keychain.secret`（不入 Git 仓库、不复制到其他文件或日志）；获准在远端执行 `xcodebuild` 签名构建时可直接通过标准输入管道读取该文件完成单次解锁，用完即重新锁定钥匙串。
 - 上次核对的服务器 ED25519 指纹为 `SHA256:no7Jk4p4gJLZ0nDlmaYumTd0EsnxipK6/4DonQ9aZoA`。此前仅确认当次连接。再次连接前，从可信的目标机控制台用 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` 核实。指纹不符、无法核实或端口转发对象变化时立即停止，不删除旧记录或跳过校验。
 
 ## 在本机终端登录

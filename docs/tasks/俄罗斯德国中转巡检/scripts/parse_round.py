@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parse a monitor_full_round.sh log against state/patrol_state.json to compute exact deltas,
 single-direction 30 Mbps RU<->DE private-link bandwidth, Kaopu Plan B uptime & deltas,
-and Yandex 5-node zero-regression checks. Optionally atomically updates state/patrol_state.json.
+and Yandex 7-node zero-regression checks. Optionally atomically updates state/patrol_state.json.
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def parse_log(text):
         "finedaily_game_ru_reqs": None,
         "missing_phase2": [],
     }
-    m = re.search(r"FULL 9-NODE ROUND \| Local: .*? \| UTC: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC)", text)
+    m = re.search(r"FULL \d+-NODE ROUND \| Local: .*? \| UTC: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC)", text)
     if m:
         res["start_utc"] = m.group(1)
     m = re.search(r"ROUND_END \| UTC: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC) \| EPOCH: (\d+)", text)
@@ -55,7 +55,7 @@ def parse_log(text):
         snap = text[snap_idx:]
         cur_node = None
         for line in snap.splitlines():
-            m_node = re.match(r"^(0[1-9]_\S+)\s+", line)
+            m_node = re.match(r"^(\d{2}_\S+)\s+", line)
             if m_node:
                 cur_node = m_node.group(1)
                 continue
@@ -73,6 +73,7 @@ def parse_log(text):
         "01_game-ru", "02_game-de", "03_dramacloud.click", "04_finedaily.click",
         "05_tech52.org", "06_finefuzzy.click", "07_basearena.click",
         "08_mphmedia.pro", "09_dramamore.click",
+        "10_eastframe.click", "11_fastspeed.click",
     ]
     res["missing_phase2"] = [n for n in expected if n not in res["phase2_nodes"]]
     return res
@@ -165,6 +166,8 @@ def main():
         "05_tech52.org": "tech52.org",
         "06_finefuzzy.click": "finefuzzy.click",
         "07_basearena.click": "basearena.click",
+        "10_eastframe.click": "eastframe.click",
+        "11_fastspeed.click": "fastspeed.click",
     }
     prev_y = prev.get("yandex_dial_errors", {})
     y_parts = []

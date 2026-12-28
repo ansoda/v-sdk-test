@@ -1,0 +1,26 @@
+{
+  "cidr": "38.54.123.0/24",
+  "region_code": "fr-marseille-1",
+  "bandwidth_package_id": "bwp-bq001s1ib5k3",
+  "ip_pool_type": "kaopu_public",
+  "updated_at": "2026-12-24 16:03:17 CST",
+  "policy": "Append-only registry of all 38.54.123.0/24 IPs ever allocated on Kaopu Cloud (fr-marseille-1, Kaopu public IP pool). Do NOT re-allocate any IP listed in allocated_ips.",
+  "allocated_count": 1,
+  "active_count": 0,
+  "retired_count": 1,
+  "allocated_ips": [
+    "38.54.123.198"
+  ],
+  "active_allocations": [],
+  "retired_batches": [
+    {
+      "label": "mrs-b1-109-b2",
+      "retired_at": "2026-12-24 16:03:17 CST",
+      "reason": "User authorized migration of Marseille 5 VMs to own 109.64.204.0/24 subnet",
+      "target_cidr": "109.64.204.0/24",
+      "ips": [
+        "38.54.123.198"
+      ]
+    }
+  ]
+}

@@ -17,9 +17,9 @@ DUAL_PILOT_META = {
 }
 
 
-def load_4c8g_ips():
+def load_ips_from_files(files):
     ips = set()
-    for fn in ("allocated_109_64_216.json", "allocated_79_183_217.json"):
+    for fn in files:
         p = os.path.join(C.STATE_DIR, fn)
         if not os.path.exists(p):
             continue
@@ -28,6 +28,14 @@ def load_4c8g_ips():
         for a in d.get("active_allocations", []):
             ips.add(a["ip"])
     return sorted(ips, key=C.ip_sort_key)
+
+
+def load_4c8g_ips():
+    return load_ips_from_files(("allocated_109_64_216.json", "allocated_79_183_217.json"))
+
+
+def load_mrs_ips():
+    return load_ips_from_files(C.MRS_ACTIVE_SUBNET_FILES)
 
 
 def query_bi(ips):
@@ -135,15 +143,17 @@ def fms(b):
 
 
 def main():
-    ips = load_4c8g_ips()
-    data = query_bi(ips)
+    fra_ips = load_4c8g_ips()
+    mrs_ips = load_mrs_ips()
+    all_ips = sorted(set(fra_ips) | set(mrs_ips), key=C.ip_sort_key)
+    data = query_bi(all_ips)
     now_ts = data["now"]
     nodes = data["nodes"]
     id_to_ip = {v["id"]: ip for ip, v in nodes.items()}
     s15 = agg_stats(data["s15"], id_to_ip)
     s60 = agg_stats(data["s60"], id_to_ip)
 
-    print(f"=== 4C8G (109/79) B2 & DUAL-EIP REPORT @ {C.cst_now()} ===")
+    print(f"=== 4C8G (109/79 + MRS) B2 & DUAL-EIP REPORT @ {C.cst_now()} ===")
     hdr = f"{'Tag':9} {'IP:Port':20} {'Mode':19} {'SNI':18} {'Age':>5} {'Conn':>5} {'Ld':>4} | {'15mN':>5} {'All':>5} {'iOS':>5} {'And':>5} {'RT':>5} {'MF':>5} {'BL':>5} {'MTS':>5} {'ms':>4} | {'60mAll(N)':>12}"
     print(hdr)
     print("-" * len(hdr))
@@ -153,12 +163,12 @@ def main():
     cohort_conns = defaultdict(int)
     cohort_cnt = defaultdict(int)
 
-    # Order: D1, D2 first, then all remaining active 109/79 IPs dynamically (no stale hardcoded IP list!)
+    # Order: D1, D2 first, then FRA 109/79 IPs, then Marseille 4C8G B2 IPs
     ordered = []
     for ip, (grp, tag) in DUAL_PILOT_META.items():
-        if ip in ips:
+        if ip in fra_ips:
             ordered.append((grp, tag, ip))
-    for ip in ips:
+    for ip in fra_ips:
         if ip in DUAL_PILOT_META:
             continue
         nd = nodes.get(ip)
@@ -169,6 +179,9 @@ def main():
             grp = "OTHER"
             tag = f"OT-{ip.split('.')[0]}.{ip.split('.')[-1]}"
         ordered.append((grp, tag, ip))
+    for ip in mrs_ips:
+        tag = f"FR-{ip.split('.')[2]}.{ip.split('.')[3]}"
+        ordered.append(("MRS", tag, ip))
 
     for grp, tag, ip in ordered:
         nd = nodes.get(ip)
@@ -198,9 +211,10 @@ def main():
         "D1": "Dual-EIP P1 (2xB2)",
         "D2": "Dual-EIP P2 (2xB2)",
         "B2": "B2 gRPC:2083 (109/79)",
+        "MRS": "Marseille B2 (fr-mrs-1)",
         "OTHER": "Other 109/79",
     }
-    for grp in ("D1", "D2", "B2", "OTHER"):
+    for grp in ("D1", "D2", "B2", "MRS", "OTHER"):
         if cohort_cnt[grp] == 0:
             continue
         b15 = cohort_15[grp]; b60 = cohort_60[grp]

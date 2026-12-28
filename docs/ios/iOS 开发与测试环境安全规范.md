@@ -1,6 +1,6 @@
 # iOS 开发与测试环境安全规范
 
-更新于 2026-12-18。本规范适用于 libbox iOS 开发、排查、代码同步、SDK 产物核对，以及在指定测试 Mac 与测试 iPhone 上执行的冒烟验收。**保护 Apple 开发者账号、签名身份与测试环境现有网络，优先于补齐测试覆盖率。** 历史用例仅供业务对照，遇到冲突时以本规范为准；“完整冒烟”、用例中的“必测”和脚本默认动作均不扩大当次授权。
+更新于 2026-12-22。本规范适用于 libbox iOS 开发、排查、代码同步、SDK 产物核对，以及在指定测试 Mac 与测试 iPhone 上执行的冒烟验收。**保护 Apple 开发者账号、签名身份与测试环境现有网络，优先于补齐测试覆盖率。** 历史用例仅供业务对照，遇到冲突时以本规范为准；“完整冒烟”、用例中的“必测”和脚本默认动作均不扩大当次授权。
 
 ## 默认测试分支与产品配置
 
@@ -8,7 +8,7 @@
 
 | 仓库 | 默认 Git 分支 | 用途与配置 |
 | --- | --- | --- |
-| `obfuscate` | `sdk-v2` | 固定使用 `custom15-ios`，配置文件为 `cmd/singbox-v1.13-custom15-ios/config.json`（联调默认使用 `./build.sh plain --force`） |
+| `obfuscate` | `obf-v2` | 固定使用 `custom15-ios`，配置文件为 `cmd/singbox-v1.13-custom15-ios/config.json`（联调默认使用 `./build.sh plain --force`） |
 | `sing-box-v1.13-client` | `feat/v1.13-client-dev2` | Go 客户端源码基线 |
 | `libbox-sdk-ios` | `sdk-v2-test`（联调）<br/>`sdk-v2-test-obf`（混淆测试） | `sdk-v2-test` 用于原版 Swift SDK、`LibboxDemo`、隧道扩展与联调测试（本机和测试 Mac 使用同一目标分支）；`sdk-v2-test-obf` 保留 `LibboxDemo` 工程并接入 `StarCore.xcframework` + `StarNetBridge` 做混淆版测试（独立于 `iosSdkObf.sdkPushBranch` 纯交付树分支，不共用）。测试确认通过后，向 `sdk-v2` 的合并由用户主动发起，禁止自动合并 |
 

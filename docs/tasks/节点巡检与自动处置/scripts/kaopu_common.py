@@ -43,13 +43,32 @@ BWP_ID = "bwp-zt001s1gkfqe"
 BWP_MBPS = 3000
 ALLOC_MBPS = 300
 
-ACTIVE_SUBNET_FILES = (
+REGIONS = ("ger-frankfurt-1", "fr-marseille-1")
+REGION_BWP = {
+    "ger-frankfurt-1": "bwp-zt001s1gkfqe",
+    "fr-marseille-1": "bwp-bq001s1ib5k3",
+}
+# Expected cloud/local EIP invariants per region: (total_bound, main, secondary)
+REGION_EXPECTED = {
+    "ger-frankfurt-1": (82, 80, 2),
+    "fr-marseille-1": (41, 41, 0),
+}
+
+FRA_ACTIVE_SUBNET_FILES = (
     "allocated_109_64_216.json",
     "allocated_79_183_217.json",
     "allocated_135_126_49.json",
     "allocated_130_78_24.json",
     "allocated_45_149_27.json",
 )
+MRS_ACTIVE_SUBNET_FILES = (
+    "allocated_109_64_204.json",
+    "allocated_38_54_123.json",
+    "allocated_38_60_166.json",
+    "allocated_204_3_206.json",
+    "allocated_38_60_185.json",
+)
+ACTIVE_SUBNET_FILES = FRA_ACTIVE_SUBNET_FILES + MRS_ACTIVE_SUBNET_FILES
 
 IOS_PRODS = {
     "Q1vjwHsGe7IxKTjg",
@@ -213,7 +232,9 @@ def load_active_allocations(active_only=False):
         with open(path, "r", encoding="utf-8") as f:
             d = json.load(f)
         cidr = d.get("cidr", "")
+        reg_region = d.get("region_code") or REGION
         for a in d.get("active_allocations", []):
+            a.setdefault("region_code", reg_region)
             items.append((cidr, a))
     return items
 
@@ -303,12 +324,12 @@ class KaopuClient:
     def describe_bwp(self, bwp_id=BWP_ID):
         return self.call("DescribeBandwidthPackage", {"BwpUUID": bwp_id})["BandwidthPackageInfo"]
 
-    def list_all_eips(self):
+    def list_all_eips(self, region=REGION):
         eips = []
         for page in range(1, 10):
             res = self.call(
                 "DescribeEips",
-                {"RegionCode": REGION, "PageNumber": page, "PageSize": 50},
+                {"RegionCode": region, "PageNumber": page, "PageSize": 50},
                 timeout=45,
             )
             batch = res.get("Items") or []
@@ -316,6 +337,15 @@ class KaopuClient:
             if len(batch) < 50:
                 break
         return eips
+
+    def list_all_eips_all_regions(self, regions=REGIONS):
+        by_region = {}
+        all_eips = []
+        for reg in regions:
+            batch = self.list_all_eips(region=reg)
+            by_region[reg] = batch
+            all_eips.extend(batch)
+        return by_region, all_eips
 
 
 def wait_until(desc, fn, timeout=180, interval=2):

@@ -113,7 +113,7 @@ ok_pct = (ok_cnt / total * 100.0) if total else 100.0
 
 print(f"reqs={total} (~{total/max(win,1):.1f} QPS) ok={ok_pct:.2f}% p50={p50:.3f}s p95={p95:.3f}s p99={p99:.3f}s status={dict(sorted(st_cnt.items()))}")
 if mode == "relay":
-    print(f"hosts={dict(host_cnt.most_common(8))} | up_new_conn={up_new}/{total} ({up_new/max(total,1)*100:.2f}%)")
+    print(f"hosts={dict(host_cnt.most_common(12))} | up_new_conn={up_new}/{total} ({up_new/max(total,1)*100:.2f}%)")
 if pay_cnt:
     print(f"payments_checkout={ {k: dict(sorted(v.items())) for k, v in sorted(pay_cnt.items())} }")
 print(f"biz_5xx_count={len(biz_5xx)}")
@@ -187,7 +187,7 @@ PYEOF
 REMOTE
 }
 
-# Launch all 9 nodes in parallel!
+# Launch all 11 nodes in parallel!
 check_relay "game-ru" "123.58.193.244" "/var/log/nginx/edge.venusedu.pro.access.log" "/var/log/nginx/edge.venusedu.pro.error.log" "nginx relay-zstd-tunnel relay-zstd-tunnel-in certbot.timer"
 check_relay "game-de" "128.1.42.189"   "/var/log/nginx/bi-relay.access.log"         "/var/log/nginx/bi-relay.error.log"         "nginx relay-zstd-tunnel relay-zstd-tunnel-kaopu relay-upstream-dns-watch.timer"
 
@@ -198,10 +198,12 @@ check_edge "Yandex" "tech52.org"       "ubuntu@89.169.134.109" "/var/log/nginx/t
 check_edge "Yandex" "finefuzzy.click"  "ubuntu@84.201.172.157" "/var/log/nginx/finefuzzy.click.access.log"  "/var/log/nginx/finefuzzy.click.error.log"  20000
 check_edge "Yandex" "basearena.click"  "ubuntu@89.169.145.64"  "/var/log/nginx/basearena.click.access.log"  "/var/log/nginx/basearena.click.error.log"  20000
 check_edge "Yandex" "finedaily.click"  "ubuntu@84.201.131.190" "/var/log/nginx/finedaily.click.access.log"  "/var/log/nginx/finedaily.click.error.log"  20000
+check_edge "Yandex" "eastframe.click"  "ubuntu@51.250.10.246"  "/var/log/nginx/eastframe.click.access.log"  "/var/log/nginx/eastframe.click.error.log"  20000
+check_edge "Yandex" "fastspeed.click"  "ubuntu@89.169.133.78"  "/var/log/nginx/fastspeed.click.access.log"  "/var/log/nginx/fastspeed.click.error.log"  20000
 
 wait
 
-for k in game-ru game-de dramacloud.click dramamore.click mphmedia.pro tech52.org finefuzzy.click basearena.click finedaily.click; do
+for k in game-ru game-de dramacloud.click dramamore.click mphmedia.pro tech52.org finefuzzy.click basearena.click finedaily.click eastframe.click fastspeed.click; do
   cat "$TMPDIR_MON/${k}.txt"
   echo ""
 done

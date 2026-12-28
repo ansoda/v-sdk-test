@@ -5,13 +5,13 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BASE_SCRIPT="$SCRIPT_DIR/monitor_chain_v2.sh"
 
 echo "########################################################################"
-echo "FULL 9-NODE ROUND | Local: $(date '+%Y-%m-%d %H:%M:%S %Z') | UTC: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+echo "FULL 11-NODE ROUND | Local: $(date '+%Y-%m-%d %H:%M:%S %Z') | UTC: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 echo "########################################################################"
 
 bash "$BASE_SCRIPT" 300
 
 echo ""
-echo "=== ZSTD TUNNELS + DISK & LOG SIZE SNAPSHOT (ALL 9 NODES) ==="
+echo "=== ZSTD TUNNELS + DISK & LOG SIZE SNAPSHOT (ALL 11 NODES) ==="
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -53,6 +53,8 @@ check_node "06_finefuzzy.click"  "ubuntu@84.201.172.157" 1 "" &
 check_node "07_basearena.click"  "ubuntu@89.169.145.64"  1 "" &
 check_node "08_mphmedia.pro"     "root@204.3.213.107"    1 "" &
 check_node "09_dramamore.click"  "root@204.3.213.143"    1 "" &
+check_node "10_eastframe.click"  "ubuntu@51.250.10.246"  1 "" &
+check_node "11_fastspeed.click"  "ubuntu@89.169.133.78"  1 "" &
 wait
 
 for f in "$TMP"/*.out; do

@@ -18,6 +18,7 @@ def load_kaopu_60():
     for cidr, a in C.load_active_allocations(active_only=False):
         meta[a["ip"]] = {
             "cidr": cidr,
+            "region": a.get("region_code") or C.REGION,
             "instance_name": a.get("instance_name", ""),
             "instance_id": a.get("instance_id", ""),
             "style": a.get("style", ""),
@@ -146,6 +147,7 @@ def main():
     cold_start = []
     healthy = []
 
+    reg_grp = defaultdict(eb); reg_cnt = defaultdict(int)
     sub_grp = defaultdict(eb); sub_cnt = defaultdict(int)
     proto_grp = defaultdict(eb); proto_cnt = defaultdict(int)
     sni_grp = defaultdict(eb); sni_cnt = defaultdict(int)
@@ -171,6 +173,7 @@ def main():
         else:
             proto_key = f"WS:{nd['port']}"
 
+        reg_cnt[m["region"]] += 1
         sub_cnt[m["cidr"]] += 1
         proto_cnt[proto_key] += 1
         if is_vis:
@@ -178,6 +181,7 @@ def main():
             for k in b:
                 sni_grp[nd["sni"]][k] += b[k]
         for k in b:
+            reg_grp[m["region"]][k] += b[k]
             sub_grp[m["cidr"]][k] += b[k]
             proto_grp[proto_key][k] += b[k]
 
@@ -245,8 +249,14 @@ def main():
     with open(HIST_PATH, "a", encoding="utf-8") as f:
         f.write(json.dumps(snap, ensure_ascii=False) + "\n")
 
-    print(f"=== KAOPU 60-SERVER MONITOR ROUND #{state['round']} @ {C.cst_now()} ===")
+    print(f"=== KAOPU FLEET MONITOR ROUND #{state['round']} @ {C.cst_now()} ===")
     print(f"LIVE: {len(ips)-len(offline)}/{len(ips)} | TOTAL_CONNS: {total_conns:,} | BH: {len(blackholes)} | WEAK: {len(weak_rotate)} | PROTO_UPG: {len(proto_upgrade)} | COLD(<3h): {len(cold_start)} | HEALTHY: {len(healthy)}")
+
+    print("\n--- 0. BY REGION (last 1h RU) ---")
+    for k in sorted(reg_grp):
+        b = reg_grp[k]; t = b["ios_n"] + b["and_n"]
+        ash = f"{b['and_n']/t*100:5.1f}%" if t else "  -  "
+        print(f"  {k:<16} cnt={reg_cnt[k]:>2} All={pct(b['all_ok'],b['all_n'])} xMTS={pct(b['xm_ok'],b['xm_n'])} iOS={pct(b['ios_ok'],b['ios_n'])} And={pct(b['and_ok'],b['and_n'])} AndSh={ash} RT={pct(b['rt_ok'],b['rt_n'])} MF={pct(b['mf_ok'],b['mf_n'])} BL={pct(b['bl_ok'],b['bl_n'])} MTS={pct(b['mts_ok'],b['mts_n'])} N={b['all_n']}")
 
     print("\n--- 1. BY SUBNET (last 1h RU) ---")
     for k in sorted(sub_grp):

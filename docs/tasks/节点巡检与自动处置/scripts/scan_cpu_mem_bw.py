@@ -11,13 +11,14 @@ import kaopu_common as C
 
 
 def load_kaopu_inventory():
-    main_vms = {}  # main_ip -> meta (60 unique VMs)
-    active_ips = set()  # all 62 active EIPs (MAIN + SECONDARY)
-    all_hist_ips = set()  # all allocated_ips in the 5 active /24s (captures pre-swap traffic in 24h)
+    main_vms = {}  # main_ip -> meta (unique MAIN VMs across FRA + MRS)
+    active_ips = set()  # all active EIPs (MAIN + SECONDARY)
+    all_hist_ips = set()  # all allocated_ips in active /24s (captures pre-swap traffic in 24h)
     for fn, path in C.iter_registry_files(active_only=True):
         with open(path, encoding="utf-8") as f:
             d = json.load(f)
         subnet = fn.replace("allocated_", "").replace(".json", "").replace("_", ".") + ".0/24"
+        reg_region = d.get("region_code") or C.REGION
         for ip in d.get("allocated_ips", []):
             all_hist_ips.add(ip)
         for item in d.get("active_allocations", []):
@@ -30,6 +31,7 @@ def load_kaopu_inventory():
             if bind == "MAIN":
                 main_vms[ip] = {
                     "ip": ip,
+                    "region": item.get("region_code") or reg_region,
                     "subnet": subnet,
                     "instance_name": item.get("instance_name") or "-",
                     "style": item.get("style") or "-",
@@ -148,6 +150,7 @@ print(q_raw("SELECT COUNT(DISTINCT server), COALESCE(SUM(upload_bytes),0), COALE
         rx_mbps = recv_b * 8.0 / 60.0 / 1_000_000.0
         rows.append({
             "ip": ip,
+            "region": vms[ip]["region"],
             "subnet": vms[ip]["subnet"],
             "name": vms[ip]["instance_name"],
             "spec": spec,
@@ -170,10 +173,14 @@ print(q_raw("SELECT COUNT(DISTINCT server), COALESCE(SUM(upload_bytes),0), COALE
     max_age = max((r["age_s"] for r in rows), default=-1)
     n_vms = len(vms)
 
-    print(f"=== KAOPU 60-VM CPU & MEMORY SUMMARY (reported={len(rows)}/{n_vms}, max_age={max_age}s) ===")
-    print(summarize_cpu_mem("ALL 60 VMs", rows))
+    print(f"=== KAOPU {n_vms}-VM CPU & MEMORY SUMMARY (reported={len(rows)}/{n_vms}, max_age={max_age}s) ===")
+    print(summarize_cpu_mem(f"ALL {n_vms} VMs", rows))
     print(summarize_cpu_mem("4C8G", [r for r in rows if r["spec"] == "4C8G"]))
     print(summarize_cpu_mem("2C4G", [r for r in rows if r["spec"] == "2C4G"]))
+
+    print("--- BY REGION (unique MAIN VMs) ---")
+    for reg in sorted({r["region"] for r in rows}):
+        print(summarize_cpu_mem(reg, [r for r in rows if r["region"] == reg]))
 
     print("--- BY SUBNET (unique MAIN VMs) ---")
     for sub in sorted({r["subnet"] for r in rows}):
@@ -193,10 +200,13 @@ print(q_raw("SELECT COUNT(DISTINCT server), COALESCE(SUM(upload_bytes),0), COALE
             f"CPU={r['cpu']:5.1f}% load1={r['load1']:4.2f} conns={r['conns']} gor={r['goroutines']}"
         )
 
-    print(f"=== KAOPU 60-VM REAL-TIME NIC BANDWIDTH (60s window, reported={len(rows)}/{n_vms}) ===")
-    print(summarize_bw("ALL 60 VMs", rows))
+    print(f"=== KAOPU {n_vms}-VM REAL-TIME NIC BANDWIDTH (60s window, reported={len(rows)}/{n_vms}) ===")
+    print(summarize_bw(f"ALL {n_vms} VMs", rows))
     print(summarize_bw("4C8G", [r for r in rows if r["spec"] == "4C8G"]))
     print(summarize_bw("2C4G", [r for r in rows if r["spec"] == "2C4G"]))
+    print("--- BANDWIDTH BY REGION (unique MAIN VMs) ---")
+    for reg in sorted({r["region"] for r in rows}):
+        print(summarize_bw(reg, [r for r in rows if r["region"] == reg]))
     print("--- BANDWIDTH BY SUBNET (unique MAIN VMs) ---")
     for sub in sorted({r["subnet"] for r in rows}):
         print(summarize_bw(sub, [r for r in rows if r["subnet"] == sub]))
@@ -207,7 +217,7 @@ print(q_raw("SELECT COUNT(DISTINCT server), COALESCE(SUM(upload_bytes),0), COALE
             f"CPU={r['cpu']:5.1f}% MEM={r['mem']:5.1f}% conns={r['conns']}"
         )
 
-    print("=== KAOPU FLEET BUSINESS TRAFFIC (traffic_rollup, client upload+download, incl. rotated IPs in 5 /24s) ===")
+    print(f"=== KAOPU FLEET BUSINESS TRAFFIC (traffic_rollup, client upload+download, incl. rotated IPs in {len(C.ACTIVE_SUBNET_FILES)} /24s) ===")
     if sections.get("TRAFFIC_1H"):
         ips_n, up_b, dn_b, min_ts, max_ts = [int(x) for x in sections["TRAFFIC_1H"][0].split("\t")]
         tot_b = up_b + dn_b

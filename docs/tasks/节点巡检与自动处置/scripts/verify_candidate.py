@@ -65,6 +65,19 @@ WHERE n.server IN ({ips_sql}) AND n.status=10
   AND s.country_code='RU' AND s.window_start >= UNIX_TIMESTAMP() - 1800
 GROUP BY n.server, s.product_code ORDER BY n.server, n DESC;
 '''), end="")
+
+print("===RU_VS_NONRU_30M===")
+print(q_raw('''
+SELECT n.server,
+       CASE WHEN s.country_code='RU' THEN 'RU' ELSE 'NON_RU' END AS geo,
+       SUM(s.sample_count) AS n,
+       ROUND(100*(SUM(s.sample_count)-SUM(s.b4))/NULLIF(SUM(s.sample_count),0),1) AS ok_pct
+FROM node_client_asn_stats s FORCE INDEX (PRIMARY)
+JOIN nodes n ON n.id = s.node_id
+WHERE n.server IN ({ips_sql}) AND n.status=10
+  AND s.window_start >= UNIX_TIMESTAMP() - 1800
+GROUP BY n.server, geo ORDER BY n.server, geo;
+'''), end="")
 """
     return C.run_bastion_bi_script(body, timeout=60, retries=4, expect_substr="===NODES===")
 
@@ -195,6 +208,23 @@ def main():
                 futs.append(ex.submit(gp_https_head, ip, port, sni))
         for f in futs:
             print(f.result())
+
+    print("===HOST_16KB_TCP===")
+    import os
+    import subprocess
+    import sys
+    scan_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scan_16kb_stall.py")
+    if os.path.exists(scan_script):
+        try:
+            p = subprocess.run(
+                [sys.executable, scan_script, "--no-state", "--forensics", *args.ips],
+                capture_output=True,
+                text=True,
+                timeout=35,
+            )
+            print((p.stdout or p.stderr).strip())
+        except Exception as e:
+            print(f"[WARN] scan_16kb_stall failed: {e}")
 
 
 if __name__ == "__main__":

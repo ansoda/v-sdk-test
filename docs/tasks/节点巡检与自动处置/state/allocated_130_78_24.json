@@ -2,11 +2,11 @@
   "cidr": "130.78.24.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-21 14:15:20 CST",
+  "updated_at": "2026-12-27 02:35:43 CST",
   "policy": "Append-only registry of all 130.78.24.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 76,
+  "allocated_count": 84,
   "active_count": 10,
-  "retired_count": 66,
+  "retired_count": 74,
   "allocated_ips": [
     "130.78.24.4",
     "130.78.24.5",
@@ -18,6 +18,7 @@
     "130.78.24.27",
     "130.78.24.28",
     "130.78.24.29",
+    "130.78.24.30",
     "130.78.24.31",
     "130.78.24.33",
     "130.78.24.39",
@@ -37,20 +38,25 @@
     "130.78.24.74",
     "130.78.24.77",
     "130.78.24.78",
+    "130.78.24.81",
     "130.78.24.83",
     "130.78.24.91",
     "130.78.24.94",
     "130.78.24.96",
     "130.78.24.100",
     "130.78.24.101",
+    "130.78.24.103",
+    "130.78.24.104",
     "130.78.24.106",
     "130.78.24.107",
     "130.78.24.116",
     "130.78.24.119",
     "130.78.24.125",
+    "130.78.24.126",
     "130.78.24.127",
     "130.78.24.128",
     "130.78.24.129",
+    "130.78.24.130",
     "130.78.24.135",
     "130.78.24.140",
     "130.78.24.141",
@@ -75,6 +81,8 @@
     "130.78.24.207",
     "130.78.24.208",
     "130.78.24.209",
+    "130.78.24.210",
+    "130.78.24.211",
     "130.78.24.216",
     "130.78.24.226",
     "130.78.24.227",
@@ -103,20 +111,21 @@
       "rotation_label": "batch55-130-b2"
     },
     {
-      "ip": "130.78.24.31",
-      "eip_id": "eip-hd001s1i6dni",
-      "instance_id": "ecs-7d001s1hpopy",
-      "instance_name": "game-vsw-1129-15",
+      "ip": "130.78.24.30",
+      "eip_id": "eip-oi001s1ienwc",
+      "instance_id": "ecs-zt001s1guosx",
+      "instance_name": "game-vsw-1119-1",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-17 11:22:57 CST",
+      "allocated_at": "2026-12-24 06:23:53 CST",
       "style": "130-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "130.78.24.101",
-      "rotation_label": "batch56-130-b2"
+      "replaced_ip": "130.78.24.126",
+      "rotation_label": "b88-130-b2"
     },
     {
       "ip": "130.78.24.58",
@@ -135,52 +144,55 @@
       "rotation_label": "batch45_130_33_b2"
     },
     {
-      "ip": "130.78.24.78",
-      "eip_id": "eip-hd001s1i7haa",
-      "instance_id": "ecs-7d001s1hpoko",
-      "instance_name": "game-vsw-1129-12",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-19 00:53:37 CST",
-      "style": "130-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "130.78.24.162",
-      "rotation_label": "batch64_130_162_b2"
-    },
-    {
-      "ip": "130.78.24.96",
-      "eip_id": "eip-hd001s1i6f3h",
-      "instance_id": "ecs-zt001s1guosx",
-      "instance_name": "game-vsw-1119-1",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-17 14:35:58 CST",
-      "style": "130-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "130.78.24.171",
-      "rotation_label": "batch58_rescue_130_171_b2"
-    },
-    {
-      "ip": "130.78.24.156",
-      "eip_id": "eip-no001s1ia8q1",
+      "ip": "130.78.24.81",
+      "eip_id": "eip-xi001s1iions",
       "instance_id": "ecs-zt001s1gulwf",
       "instance_name": "game-vsw-1119-9",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-21 14:15:20 CST",
+      "allocated_at": "2026-12-27 02:35:43 CST",
       "style": "130-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "130.78.24.127",
-      "rotation_label": "b75-130-b2"
+      "replaced_ip": "130.78.24.156",
+      "rotation_label": "b97-130-b2"
+    },
+    {
+      "ip": "130.78.24.104",
+      "eip_id": "eip-xi001s1iion5",
+      "instance_id": "ecs-7d001s1hpoko",
+      "instance_name": "game-vsw-1129-12",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-27 02:34:21 CST",
+      "style": "130-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "130.78.24.78",
+      "rotation_label": "b97-130-b2"
+    },
+    {
+      "ip": "130.78.24.130",
+      "eip_id": "eip-oi001s1ieun6",
+      "instance_id": "ecs-7d001s1hpopy",
+      "instance_name": "game-vsw-1129-15",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-24 11:32:00 CST",
+      "style": "130-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "130.78.24.210",
+      "rotation_label": "b89-130-b2"
     },
     {
       "ip": "130.78.24.185",
@@ -199,20 +211,21 @@
       "rotation_label": "batch62_130_2linode_b2"
     },
     {
-      "ip": "130.78.24.209",
-      "eip_id": "eip-hd001s1i7fbo",
+      "ip": "130.78.24.211",
+      "eip_id": "eip-xi001s1ii74i",
       "instance_id": "ecs-7d001s1hpp17",
       "instance_name": "game-vsw-1129-19",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-18 18:45:05 CST",
+      "allocated_at": "2026-12-27 00:03:36 CST",
       "style": "130-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "130.78.24.77",
-      "rotation_label": "batch62_130_2linode_b2"
+      "replaced_ip": "130.78.24.103",
+      "rotation_label": "b94-130-b2"
     },
     {
       "ip": "130.78.24.232",
@@ -595,6 +608,56 @@
       "reason": "TSPU sync drop 13:55(47.2%)/14:00(30.7%)/14:05(36.0%) all carriers iOS+And",
       "ips": [
         "130.78.24.127"
+      ]
+    },
+    {
+      "label": "b81-135-130-b2",
+      "retired_at": "2026-12-22 19:11:47 CST",
+      "reason": "Simultaneous B2 single-IP RU DPI collapse at 19:00: 135.126.49.32 (87.4->69.4->48.5%, nonAnd 47.4%) & 130.78.24.96 (88.0->69.9->51.2%, nonAnd 50.9%) vs macro 86.5% & healthy hosts",
+      "ips": [
+        "130.78.24.96"
+      ]
+    },
+    {
+      "label": "b84-fra3-b2",
+      "retired_at": "2026-12-23 15:44:24 CST",
+      "reason": "Round #1380 confirmed RU TSPU block on 109.64.216.18 (15:35=55%) and 130.78.24.209 (15:35=31.9%) plus 45.149.27.144 post-inplace-B2 cache stall (48m=55%)",
+      "ips": [
+        "130.78.24.209"
+      ]
+    },
+    {
+      "label": "b88-130-b2",
+      "retired_at": "2026-12-24 06:23:53 CST",
+      "reason": "130.78.24.31/126 confirmed real IP-level cliff-drop 06:10-06:15 (36-50% iOS+And) while 130-peers & RU macro 92.5% healthy",
+      "ips": [
+        "130.78.24.31",
+        "130.78.24.126"
+      ]
+    },
+    {
+      "label": "b89-130-b2",
+      "retired_at": "2026-12-24 11:32:00 CST",
+      "reason": "130.78.24.210 persistent <75% 60m/15m across MF/RT/regional ISPs (And 72.9% vs peers 83.9%), host spotless",
+      "ips": [
+        "130.78.24.210"
+      ]
+    },
+    {
+      "label": "b94-130-b2",
+      "retired_at": "2026-12-27 00:03:36 CST",
+      "reason": "RU single-IP blackhole 23:55 31.5% 00:00 15.5% GP Moscow fail",
+      "ips": [
+        "130.78.24.103"
+      ]
+    },
+    {
+      "label": "b97-130-b2",
+      "retired_at": "2026-12-27 02:35:43 CST",
+      "reason": "RU hard blackhole 15m 3.9%/4.4% while IR 95.0%/93.8% and 8 peers >=82%",
+      "ips": [
+        "130.78.24.78",
+        "130.78.24.156"
       ]
     }
   ]
