@@ -1,6 +1,6 @@
 # IPv4 网段采购、尽调与播发策略指南（面向 RU 等强审查环境）
 
-> **沉淀日期**：2026-11-30  
+> **沉淀日期**：2026-11-30（**最近更新**：2026-12-29，补充“近期租客 ASN 上游与短命刷段画像”反查规则及自动化脚本升级）  
 > **适用范围**：为服务端节点（`sing-box-v1.13-server` / Sirius）租用或购买 IPv4 `/24` 网段（IPbnb、IPXO、Larus、LIR 直采等渠道），以及后续 BYOIP 播发与灰度验收。  
 > **关联文档**：[20-latency-survival-and-protocol-design.md](20-latency-survival-and-protocol-design.md)（线上连通率表结构与按运营商拆解方法）
 
@@ -16,6 +16,11 @@
 2. **本段或同 `/20` 邻居大面积染毒 / 被大厂包夹**：本 `/24` 命中 RU 封禁库，或同一个 `/20`（16 个 `/24`）内有 **≥ 3 个邻居**（尤其是左右紧邻 `/24`）近期被上述大厂播过 / 在 RU 封禁库命中。**中间空出来的 `/24` 看似干净，实测极易被 TSPU 按 `/21` 或 `/20` 汇总连坐**（见 §2.3 `201.24.202.0/24` 实证；回测 15 个 >90% 段全部满足 `/20` 命中 ≤ 2）。
 3. **敏感冲突地区 ISP 残留**：如乌克兰宽带商历史段（容易同时遭遇 RU 侧过滤 + MaxMind 长期残留 `UA`）。
 4. **当前仍在被他方在 `/24`~`/20` 细粒度播发**：`prefix-overview` 仍有他人正在播发本 `/24`（如 `M247`），或前任机房的 `/22`~`/20` 路由尚未撤出（⚠️ 区分于 Larus `AS35916` 长期挂 `/14`~`/17` 大池兜底聚合，后者在回测中不影响 91%~95% 连通率）。
+5. **近 6 个月前任短租客挂过俄区同行高危上游，或属“短命刷段大户” ASN**（2026-12-29 实战新增）：
+   * **原理**：俄罗斯 TSPU 的 16KB 截断与运营商级 CIDR 丢包**不进公开黑名单**；IPXO 等平台最短租期仅 1 个月，大量俄区跨境代理/VPN 同行月租盲盒试跑后，一旦发现段被暗封就会满月弃段回流货架。仅看本段公开库为 0，极易接盘同行刚被打残的“隐性脏段”。
+   * **上游硬红线**：近 6 个月内曾短期租用（1~3 个月）并退租本 `/24` 的前任 ASN，若其 BGP 上游包含 **Zenlayer（`AS62610`/`AS21859`/`AS29752`）、靠谱云（`AS138915`）或 OVH（`AS16276`）等**高危跨境/VPS 上游（如 2026-12-29 实查中的 `AS218780 KINGNIU`、`AS214483 FiberPower`、`AS137410`、`AS147281`、`AS152726` 等），**直接一票否决**。
+   * **短命滚筒 ASN 硬红线**：反查该近期前任 ASN 自身近 6 个月（180 天）播发的全部 IPv4 前缀生命周期——若同时满足 **总播发前缀数 ≥ 30** 且 **≤45 天短命前缀占比 ≥ 60%（或平均存活天数 < 45 天）**，说明该 ASN 本身就是高频刷段/短命消耗大户（例如 `AS402265 Mutanet` 近半年播发 639 个 `/24`、100% ≤45 天退租、平均存活仅 `10.8` 天；`AS198584 PIO-Hosting` 播发 152 个、76.3% ≤45 天、平均 `44.6` 天），即便不走 Zenlayer 也应**直接淘汰**。
+   * **对照正例**：稳定长持型中小 ASN（如 `AS211484` 半年播 46 段、平均存活 `100.5` 天、RU 封禁率 `3.1%`；`AS137517` 半年播 50 段、平均存活 `167.2` 天、RU 封禁率 `5.1%`，且均不走 Zenlayer/靠谱云/OVH）可放行进入后续核验。
 
 ### 1.2 软预警项（降级复核，不直接一票否决 — 经 15 段回测校准）
 
@@ -88,13 +93,14 @@
   * 优势：货源充足、成本较低；母段长期不在欧美主流 VPS 机房名单中，实测在 RU 连通率表现极稳。
   * 代价与用法：MaxMind 等商业库常显示 `SC`（塞舌尔）或非洲国家，对 RU 连通率基本无负面影响，但部分对地理风控严的欧美站点（如 ChatGPT、流媒体、金融类）可能会有偏差，需配合 **RFC 8805 GeoFeed** 或单独划分业务池。
 
-### 黑名单：坚决避开的 6 类高危货源
+### 黑名单：坚决避开的 7 类高危货源
 1. **欧洲高危 VPS/独服大厂退租池**：`MNT-WORLDSTREAM`（`83.98.*`、`89.18.*`、`89.30.*`）、Hetzner、OVH、DigitalOcean、Vultr、Contabo、Scaleway、Datacamp/CDN77、M247、InterServer、Leaseweb、Aeza。
-2. **被大厂连片扫货的 `/20` 夹心段**：如巴西 `AS8167`（V.tal）流出的 `189.31.208.0/20`、`201.24.192.0/20`。
-3. **IPXO/IPbnb 高频短租滚筒段**：如 2018 至今换过 5~13 个 ASN 的 `45.149.27.0/24`、`192.145.52/55.0/24`、`89.126.229.0/24`。
-4. **带 `proxy=True` 标签且业务要求低风控出口的段**（次级避坑）：如 `PEG TECH`（`AS36137`）历史段（`103.86.37.0/24`、`107.148.66.0/24`）。注意大样本下 `107.148.66.0/24` 的 RU 连通率仍达 93.22%，故该项只对“兼顾欧美网站/流媒体低风控”构成淘汰，不直接代表 RU 不可用。
-5. **当前仍未停播 / 路由残留段**：如 `87.232.231.0/24`（上架时仍被 `AS9009 M247` 播发）。
-6. **高价但脏的“伪精品”段**：市场标价高（如 $122 的 GB/TR 段）完全不等于干净，必须以脚本尽调数据为准，不看标价和平台“Clean”徽章。
+2. **被大厂连片扫货的 `/20` 夹心段**：如巴西 `AS8167`（V.tal）流出的 `189.31.208.0/20`、`201.24.192.0/20`，以及英国 Virgin Media 退网块中已被 OVH/Vultr/Leaseweb/Datacamp 扫占 5~8 个邻居的 `82.41.48/64/80.0/20`（2026-12-29 实查：本段看似仅 2 个 ASN，但左右已被 OVH/Datacamp 包夹）。
+3. **IPXO/IPbnb 高频短租滚筒段**：如 2018 至今换过 5~13 个 ASN 的 `45.149.27.0/24`、`192.145.52/55.0/24`、`89.126.229.0/24`，以及伊朗 Shatel/TCI 经 IPXO 反复倒手的 `31.56~59.*`、`151.241~247.*`、`37.202.*`。
+4. **近期经 Zenlayer/靠谱云/OVH 同行或“短命刷段大户”短租退回的疑似暗封弃段**：即便本段仅过手 1 家且公开 RU 库为 0，只要近 6 个月前任租客上游含 Zenlayer/靠谱云/OVH（如 `AS218780`、`AS214483`、`AS137410`、`AS147281`），或该 ASN 半年内挂大量前缀且平均存活 < 45 天（如 `AS402265` 平均 `10.8` 天、`AS198584` 平均 `44.6` 天），一律按疑似俄区暗封弃段避开。
+5. **带 `proxy=True` 标签且业务要求低风控出口的段**（次级避坑）：如 `PEG TECH`（`AS36137`）历史段（`103.86.37.0/24`、`107.148.66.0/24`）。注意大样本下 `107.148.66.0/24` 的 RU 连通率仍达 93.22%，故该项只对“兼顾欧美网站/流媒体低风控”构成淘汰，不直接代表 RU 不可用。
+6. **当前仍未停播 / 路由残留段**：如 `87.232.231.0/24`（上架时仍被 `AS9009 M247` 播发）。
+7. **高价但脏的“伪精品”段**：市场标价高（如 $122 的 GB/TR 段，或 $98~$100 的 WorldStream/Leaseweb/Vultr 残段）完全不等于干净，必须以脚本尽调数据为准，不看标价和平台“Clean”徽章。
 
 ---
 
@@ -104,7 +110,7 @@
 
 | 步骤 | 检查项 | 通过标准 | 淘汰 / 预警条件 |
 |---|---|---|---|
-| **1. 查历史 ASN** | RIPEstat `routing-history`（2018 至今） | 剔除路由泄漏噪声（`AS7029`/`AS8881`/`AS3549`/`AS9498` 等）后，无高危 VPS 大厂、无乌克兰 ISP；优选 ≤ 2~3 个 ASN 的一手剥离段 | **硬淘汰**：沾过欧美高危 VPS 大厂或乌克兰 ISP；**软预警**：换手 ≥ 4 家时须逐一核对租客背景（如 Larus 大池普通企业轮租可放行，IPXO 廉价 VPS 滚筒直接淘汰） |
+| **1. 查历史 ASN 与前租客画像** | RIPEstat `routing-history`（2018 至今）+ 近期租客 `asn-neighbours` & 半年 `routing-history(AS)` | 剔除路由泄漏噪声（`AS7029`/`AS8881`/`AS3549`/`AS9498` 等）后，无高危 VPS 大厂、无乌克兰 ISP；优选 ≤ 2~3 个 ASN 的一手剥离段；**近 6 个月曾细粒度（`/20`~`/24`）播发本段的前任租客，上游不含 Zenlayer/靠谱云/OVH，且非短命刷段大户** | **硬淘汰**：① 沾过欧美高危 VPS 大厂或乌克兰 ISP；② 近 6 个月前租客上游含 Zenlayer（`AS62610`/`AS21859`/`AS29752`）、靠谱云（`AS138915`）或 OVH（`AS16276`）；③ 近 6 个月前租客半年播发前缀 ≥ 30 且 ≤45 天短命占比 ≥ 60%（或平均存活 < 45 天）；**软预警**：换手 ≥ 4 家时须逐一核对租客背景（如 Larus 大池普通企业轮租可放行，IPXO 廉价 VPS 滚筒直接淘汰） |
 | **2. 查当前播发** | RIPEstat `prefix-overview` + `routing-status` | `cur_asns = []`，且无 `/20`~`/24` 细粒度父段未撤 | **硬淘汰**：本段仍在播或细粒度父段重叠；**软预警**：`/14`~`/17` 大池母段聚合（如 Larus `AS35916`）属正常现象 |
 | **3. 查 WHOIS / ROA** | RIPE/ARIN/APNIC/LACNIC RDAP & WHOIS | 确认 `mnt-by` 真实上游来源；确认平台支持签发精确 `/24` RPKI ROA 与 IRR | **硬淘汰**：`MNT-WORLDSTREAM` 等高危维护者；无法签精确 `/24` ROA |
 | **4. 查多库归属** | MaxMind + `ip-api` + WHOIS `country` | 无敏感国（`UA`）或高危 VPS 名称残留；低风控出口优先 `hosting=False` & `proxy=False` | **硬淘汰**：归属库残留高危 VPS 大厂名称；**软预警**：`proxy=True`/`hosting=True` 影响目标站风控，但不直接等于 RU 封禁 |
@@ -123,7 +129,8 @@
 IPv4 /24 买前尽调批量体检脚本（面向 RU 环境）
 用法: python3 check_subnets.py 135.126.47.0/24 130.78.24.0/24
 """
-import sys, json, ipaddress, urllib.request, concurrent.futures
+import sys, json, collections, ipaddress, urllib.request, concurrent.futures
+from datetime import date, timedelta
 
 HIGH_RISK_KEYWORDS = (
     "worldstream", "hetzner", "ovh", "digitalocean", "vultr", "constant company",
@@ -132,6 +139,19 @@ HIGH_RISK_KEYWORDS = (
 )
 # 常见全球路由泄漏噪声 ASN（统计历史换手次数时可人工识别剔除）
 LEAK_NOISE_ASNS = {"7029", "8881", "3549", "9498", "15962", "32098"}
+# 俄区跨境同行高频 BYOIP / 高危机房上游 ASN（用于反查近 6 个月前任租客的 BGP 上游）
+SUSPICIOUS_UPSTREAM_ASNS = {
+    "62610": "Zenlayer",
+    "21859": "Zenlayer-ECN",
+    "29752": "Zenlayer-SDN",
+    "138915": "Kaopu",
+    "16276": "OVH",
+    "20473": "Vultr",
+    "9009": "M247",
+    "212238": "Datacamp/CDN77",
+    "8315": "WorldStream",
+    "25525": "WorldStream",
+}
 
 def fetch_any(urls, timeout=20):
     last_err = None
@@ -162,6 +182,19 @@ def parse_cidrs(txt):
             pass
     return out
 
+def build_octet_index(net_pairs):
+    by8 = collections.defaultdict(list)
+    for net, tok in net_pairs:
+        fo = int(net.network_address) >> 24
+        lo = int(net.broadcast_address) >> 24
+        for o in range(fo, lo + 1):
+            by8[o].append((net, tok))
+    return by8
+
+def find_overlaps(target_net, by8):
+    o = int(target_net.network_address) >> 24
+    return [tok for n, tok in by8.get(o, ()) if target_net.overlaps(n)]
+
 def inspect_prefix(pfx):
     res = {"pfx": pfx}
     try:
@@ -185,7 +218,7 @@ def inspect_prefix(pfx):
                 tl = p.get("timelines", [])
                 if tl:
                     ps.append((p["prefix"], tl[0]["starttime"][:10], tl[-1]["endtime"][:10]))
-            hist.append((b["origin"], ps))
+            hist.append((str(b["origin"]), ps))
         res["hist"] = hist
     except Exception as e:
         res["hist"] = []
@@ -208,6 +241,39 @@ def inspect_prefix(pfx):
         res["whois"] = {"err": str(e)}
     return res
 
+def inspect_recent_tenant_asn(asn, since_iso):
+    """反查近期租客 ASN 的 BGP 上游及近 6 个月前缀存活分布（识别 Zenlayer/靠谱云同行弃段与短命刷段大户）"""
+    info = {"asn": asn, "bad_upstreams": [], "total_v4": 0, "short45": 0, "short45_ratio": 0.0, "avg_days": 0.0}
+    try:
+        nb = fetch_json(f"https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS{asn}")["data"]
+        nbs = {str(x["asn"]) for x in nb.get("neighbours", [])}
+        if asn in SUSPICIOUS_UPSTREAM_ASNS:
+            nbs.add(asn)
+        info["bad_upstreams"] = [f"AS{a}({SUSPICIOUS_UPSTREAM_ASNS[a]})" for a in sorted(nbs & set(SUSPICIOUS_UPSTREAM_ASNS))]
+    except Exception as e:
+        info["nb_err"] = str(e)
+    try:
+        rh = fetch_json(f"https://stat.ripe.net/data/routing-history/data.json?resource=AS{asn}&starttime={since_iso}T00:00:00")["data"]
+        days_list = []
+        for b in rh.get("by_origin", []):
+            for p in b.get("prefixes", []):
+                if ":" in p["prefix"]:
+                    continue
+                tl = p.get("timelines", [])
+                if not tl:
+                    continue
+                d1 = date.fromisoformat(tl[0]["starttime"][:10])
+                d2 = date.fromisoformat(tl[-1]["endtime"][:10])
+                days_list.append(max(0, (d2 - d1).days))
+        if days_list:
+            info["total_v4"] = len(days_list)
+            info["short45"] = sum(1 for d in days_list if d <= 45)
+            info["short45_ratio"] = round(info["short45"] / len(days_list), 3)
+            info["avg_days"] = round(sum(days_list) / len(days_list), 1)
+    except Exception as e:
+        info["rh_err"] = str(e)
+    return asn, info
+
 def main():
     prefixes = sys.argv[1:]
     if not prefixes:
@@ -215,12 +281,12 @@ def main():
         sys.exit(1)
 
     print("正在拉取 RU 封禁聚合库与 FireHOL 黑名单...")
-    ru_nets = parse_cidrs(fetch_any([
+    ru_by8 = build_octet_index(parse_cidrs(fetch_any([
         "https://cdn.jsdelivr.net/gh/eduard256/russia-blocked-ips@main/ip.txt",
         "https://raw.githubusercontent.com/eduard256/russia-blocked-ips/main/ip.txt",
-    ]))
-    af_nets = parse_cidrs(fetch_any(["https://antifilter.download/list/ip.lst"]))
-    fh_nets = parse_cidrs(
+    ])))
+    af_by8 = build_octet_index(parse_cidrs(fetch_any(["https://antifilter.download/list/ip.lst"])))
+    fh_by8 = build_octet_index(parse_cidrs(
         fetch_any([
             "https://cdn.jsdelivr.net/gh/firehol/blocklist-ipsets@master/firehol_level1.netset",
             "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level1.netset",
@@ -229,12 +295,12 @@ def main():
             "https://cdn.jsdelivr.net/gh/firehol/blocklist-ipsets@master/firehol_level2.netset",
             "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level2.netset",
         ])
-    )
+    ))
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(inspect_prefix, prefixes))
 
-    all_asns = sorted({o for r in results for o, _ in r.get("hist", [])}, key=int)
+    all_asns = sorted({o for r in results for o, _ in r.get("hist", []) if o.isdigit()}, key=int)
     def get_holder(asn):
         try:
             return asn, fetch_json(f"https://stat.ripe.net/data/as-overview/data.json?resource=AS{asn}")["data"].get("holder", "")
@@ -243,23 +309,40 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         holders = dict(ex.map(get_holder, all_asns))
 
-    payload = json.dumps([
-        {"query": str(ipaddress.ip_network(p).network_address + 1),
-         "fields": "query,countryCode,city,isp,org,as,hosting,proxy"}
-        for p in prefixes
-    ]).encode()
-    req = urllib.request.Request("http://ip-api.com/batch", data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        ipapi = {prefixes[i]: x for i, x in enumerate(json.loads(r.read().decode()))}
+    # 收集近 6 个月内以 /20~/24 细粒度播发过候选段的租客 ASN，批量反查其上游与半年短命率
+    since_6m = (date.today() - timedelta(days=180)).isoformat()
+    recent_tenant_asns = sorted({
+        o for r in results for o, ps in r.get("hist", [])
+        if o.isdigit() and o not in LEAK_NOISE_ASNS and o != "834"
+        and any(end >= since_6m and int(p.split("/")[1]) >= 20 for p, _, end in ps)
+    }, key=int)
+    tenant_profiles = {}
+    if recent_tenant_asns:
+        print(f"正在反查 {len(recent_tenant_asns)} 个近期租客 ASN 的上游与近 6 个月存活分布...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            tenant_profiles = dict(ex.map(lambda a: inspect_recent_tenant_asn(a, since_6m), recent_tenant_asns))
+
+    ipapi = {}
+    try:
+        payload = json.dumps([
+            {"query": str(ipaddress.ip_network(p).network_address + 1),
+             "fields": "query,countryCode,city,isp,org,as,hosting,proxy"}
+            for p in prefixes
+        ]).encode()
+        req = urllib.request.Request("http://ip-api.com/batch", data=payload, headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            ipapi = {prefixes[i]: x for i, x in enumerate(json.loads(r.read().decode()))}
+    except Exception as e:
+        print(f"⚠️ ip-api 批量查询失败（跳过商业库标签检查）: {e}")
 
     for r in results:
         pfx = r["pfx"]
         n24 = ipaddress.ip_network(pfx)
         n20 = n24.supernet(new_prefix=20)
-        ru_ex = [t for n, t in ru_nets if n24.overlaps(n)]
-        ru_20 = [t for n, t in ru_nets if n20.overlaps(n)]
-        af_ex = [t for n, t in af_nets if n24.overlaps(n)]
-        fh_20 = [t for n, t in fh_nets if n20.overlaps(n)]
+        ru_ex = find_overlaps(n24, ru_by8)
+        ru_20 = find_overlaps(n20, ru_by8)
+        af_ex = find_overlaps(n24, af_by8)
+        fh_20 = find_overlaps(n20, fh_by8)
         ia = ipapi.get(pfx, {})
 
         hard_flags, soft_flags = [], []
@@ -271,12 +354,21 @@ def main():
                 hard_flags.append(f"细粒度父段未撤:{lp}(AS{lo})")
             else:
                 soft_flags.append(f"大池母段聚合:{lp}(AS{lo})")
-        real_asns = [(o, holders.get(o, "")) for o, _ in r.get("hist", []) if o not in LEAK_NOISE_ASNS]
+        real_asns = [(o, holders.get(o, ""), ps) for o, ps in r.get("hist", []) if o not in LEAK_NOISE_ASNS]
         if len(real_asns) >= 4:
             soft_flags.append(f"历史换手较多({len(real_asns)}个ASN，需核查租客背景)")
-        for o, h in real_asns:
+        for o, h, ps in real_asns:
             if any(k in h.lower() for k in HIGH_RISK_KEYWORDS):
                 hard_flags.append(f"高危历史ASN:AS{o}({h})")
+            # 近期细粒度租客的上游与短命滚筒排查
+            if o in tenant_profiles and any(end >= since_6m and int(p.split("/")[1]) >= 20 for p, _, end in ps):
+                tp = tenant_profiles[o]
+                if tp["bad_upstreams"]:
+                    hard_flags.append(f"近期租客AS{o}挂高危上游:{','.join(tp['bad_upstreams'])}")
+                if tp["total_v4"] >= 30 and (tp["short45_ratio"] >= 0.60 or tp["avg_days"] < 45):
+                    hard_flags.append(
+                        f"近期租客AS{o}属短命刷段大户(半年{tp['total_v4']}段,≤45天占比{tp['short45_ratio']*100:.0f}%,均活{tp['avg_days']}天)"
+                    )
         ia_text = f"{ia.get('isp','')} {ia.get('org','')} {ia.get('as','')}".lower()
         if any(k in ia_text for k in HIGH_RISK_KEYWORDS):
             hard_flags.append(f"归属库残留高危商:{ia.get('isp')}/{ia.get('org')}")
@@ -305,7 +397,11 @@ def main():
         print(f"  历史ASN(不含泄漏共{len(real_asns)}个):")
         for o, ps in r.get("hist", []):
             tag = " [路由泄漏噪声]" if o in LEAK_NOISE_ASNS else ""
-            print(f"    AS{o} ({holders.get(o)}){tag}: {ps}")
+            tp_note = ""
+            if o in tenant_profiles:
+                tp = tenant_profiles[o]
+                tp_note = f" | 半年画像: {tp['total_v4']}段, ≤45天={tp['short45']}({tp['short45_ratio']*100:.0f}%), 均活={tp['avg_days']}天, 高危上游={tp['bad_upstreams']}"
+            print(f"    AS{o} ({holders.get(o)}){tag}: {ps}{tp_note}")
         print(f"  RU库: exact={ru_ex} | /20({n20})={len(ru_20)} {ru_20[:6]} | pureRKN={af_ex} | FireHOL/20={len(fh_20)}")
 
 if __name__ == "__main__":
@@ -319,9 +415,10 @@ if __name__ == "__main__":
 买到干净的段只成功了一半，播发架构和放量节奏同样决定能否长期稳在 92%+：
 
 ### 5.1 采购分散原则
-* **跨 `/16`、跨 `/20` 隔号拿段，严禁连号全包**：
-  * 同一 `/20` 下如果选多段，间隔拿号（如 `.47` + `.50` + `.53`，不要连买 `.49/.50/.51`），并搭配不同 `/16` 的段（例如 `135.126.*` 配 `130.78.*` 或 AFRINIC/Larus 池）。
-  * 理由：即便干净 `/16` 里的其他 `/24` 后续被 OVH/Vultr 租走，分散在不同 `/20` 和 `/16` 能把连坐爆炸半径压到最小。
+* **跨 `/16`、跨 `/20` 隔号拿段，严禁连号全包，且需同步分散“原上游退网池”**：
+  * 同一 `/20` 下如果选多段，间隔拿号（如 `.47` + `.50` + `.53`，不要连买 `.49/.50/.51`），并尽量与在册现网段跨 `/16` 乃至跨 `/8`；
+  * **特别警惕“表面跨 `/8`、实则同源退网池”的隐性集中**：例如 `109.64~65.*` 与 `79.183.*` 表面上数字相隔很远，但实查历史同属以色列 `AS8551 Bezeq International` 退网池。采购时既要看 CIDR 距离，也要核对原上游运营商/出租方，避免超过半数主力段押在单一退网池上。
+  * 理由：即便干净 `/16` 里的其他 `/24` 后续被 OVH/Vultr 租走或某批退网池被 TSPU 集中收紧，跨 `/16` + 跨上游池能把连坐爆炸半径压到最小。
 * **先月租试跑，达标再长期锁段 / 买断**：不要对未经 RU 真实流量验证的新池子一次性签长约。
 
 ### 5.2 ASN 与机房播发策略（对标 `sweetsugar` 与 `ufo`）
