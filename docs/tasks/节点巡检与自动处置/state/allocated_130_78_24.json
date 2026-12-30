@@ -2,11 +2,11 @@
   "cidr": "130.78.24.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-30 21:29:58 CST",
+  "updated_at": "2026-12-31 01:59:53 CST",
   "policy": "Append-only registry of all 130.78.24.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 87,
+  "allocated_count": 88,
   "active_count": 10,
-  "retired_count": 77,
+  "retired_count": 78,
   "allocated_ips": [
     "130.78.24.4",
     "130.78.24.5",
@@ -74,6 +74,7 @@
     "130.78.24.171",
     "130.78.24.177",
     "130.78.24.178",
+    "130.78.24.184",
     "130.78.24.185",
     "130.78.24.188",
     "130.78.24.191",
@@ -164,23 +165,6 @@
       "rotation_label": "b119-130-185-16k"
     },
     {
-      "ip": "130.78.24.104",
-      "eip_id": "eip-xi001s1iion5",
-      "instance_id": "ecs-7d001s1hpoko",
-      "instance_name": "game-vsw-1129-12",
-      "region_code": "ger-frankfurt-1",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 02:34:21 CST",
-      "style": "130-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "130.78.24.78",
-      "rotation_label": "b97-130-b2"
-    },
-    {
       "ip": "130.78.24.130",
       "eip_id": "eip-oi001s1ieun6",
       "instance_id": "ecs-7d001s1hpopy",
@@ -213,6 +197,23 @@
       "sni": "-",
       "replaced_ip": "130.78.24.30",
       "rotation_label": "b102-130-b2"
+    },
+    {
+      "ip": "130.78.24.184",
+      "eip_id": "eip-xi001s1iqa35",
+      "instance_id": "ecs-7d001s1hpoko",
+      "instance_name": "game-vsw-1129-12",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-31 01:59:53 CST",
+      "style": "130-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "130.78.24.104",
+      "rotation_label": "b122-130-104-bh"
     },
     {
       "ip": "130.78.24.211",
@@ -686,6 +687,14 @@
       "reason": "CONFIRMED_16K RU TSPU truncation on mainline vless_grpc:2083 (strk=2/10, ESTAB=6897, <16k est=15.1%, MSS128=14.3%, 2792 stalled 4k-16k across 1762 /24s incl Beeline/MF/RT/MTS)",
       "ips": [
         "130.78.24.185"
+      ]
+    },
+    {
+      "label": "b122-130-104-bh",
+      "retired_at": "2026-12-31 01:59:53 CST",
+      "reason": "RU single-IP blackhole 90.4->5.6% (NON_RU=90.9%)",
+      "ips": [
+        "130.78.24.104"
       ]
     }
   ]
