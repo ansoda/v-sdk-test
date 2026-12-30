@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
-  "last_round": 1428,
-  "last_utc": "2026-12-30 21:15:26 UTC",
-  "last_epoch": 1798665326,
+  "last_round": 1432,
+  "last_utc": "2026-12-30 22:15:25 UTC",
+  "last_epoch": 1798668925,
   "kaopu_plan_b_start_utc": "2026-12-14 11:06:00 UTC",
   "kaopu_plan_b_start_epoch": 1797246360,
   "game_ru_zstd_18089": {
-    "snap_epoch": 1798665326,
-    "total_conns": 54676427,
+    "snap_epoch": 1798668925,
+    "total_conns": 54717281,
     "dial_errors": 1125353,
     "half_close_timeouts": 3762655,
     "overloaded_conns": 139293,
-    "wire_out_bytes": 1486478143036,
-    "wire_in_bytes": 2362672918826,
-    "raw_out_bytes": 3168905844849,
-    "raw_in_bytes": 4528308229775
+    "wire_out_bytes": 1488798401907,
+    "wire_in_bytes": 2366253855405,
+    "raw_out_bytes": 3173782045798,
+    "raw_in_bytes": 4535480872480
   },
   "kaopu_plan_b": {
     "mphmedia.pro": {
-      "total_conns": 4462015,
+      "total_conns": 4465160,
       "dial_retries": 30267,
       "dial_errors": 264,
       "half_close_timeouts": 88772
     },
     "dramamore.click": {
-      "total_conns": 6983820,
+      "total_conns": 6990604,
       "dial_retries": 53510,
       "dial_errors": 1219,
       "half_close_timeouts": 142853
