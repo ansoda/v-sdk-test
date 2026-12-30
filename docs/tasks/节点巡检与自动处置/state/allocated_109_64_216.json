@@ -2,20 +2,22 @@
   "cidr": "109.64.216.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-27 23:08:59 CST",
+  "updated_at": "2026-12-30 22:10:44 CST",
   "policy": "Append-only registry of all 109.64.216.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 69,
-  "active_count": 27,
-  "retired_count": 42,
+  "allocated_count": 80,
+  "active_count": 26,
+  "retired_count": 54,
   "allocated_ips": [
     "109.64.216.4",
     "109.64.216.5",
     "109.64.216.11",
+    "109.64.216.12",
     "109.64.216.15",
     "109.64.216.18",
-    "109.64.216.19",
     "109.64.216.20",
     "109.64.216.21",
+    "109.64.216.22",
+    "109.64.216.30",
     "109.64.216.32",
     "109.64.216.33",
     "109.64.216.34",
@@ -24,28 +26,38 @@
     "109.64.216.37",
     "109.64.216.38",
     "109.64.216.42",
-    "109.64.216.51",
+    "109.64.216.52",
     "109.64.216.53",
+    "109.64.216.58",
     "109.64.216.64",
     "109.64.216.65",
     "109.64.216.66",
+    "109.64.216.71",
     "109.64.216.72",
+    "109.64.216.73",
+    "109.64.216.74",
+    "109.64.216.79",
     "109.64.216.80",
     "109.64.216.82",
+    "109.64.216.83",
+    "109.64.216.84",
     "109.64.216.94",
     "109.64.216.95",
     "109.64.216.96",
+    "109.64.216.101",
     "109.64.216.102",
     "109.64.216.110",
     "109.64.216.111",
     "109.64.216.112",
+    "109.64.216.117",
+    "109.64.216.124",
     "109.64.216.125",
     "109.64.216.126",
     "109.64.216.127",
+    "109.64.216.131",
     "109.64.216.139",
     "109.64.216.140",
     "109.64.216.141",
-    "109.64.216.146",
     "109.64.216.153",
     "109.64.216.155",
     "109.64.216.156",
@@ -69,12 +81,11 @@
     "109.64.216.219",
     "109.64.216.221",
     "109.64.216.228",
-    "109.64.216.235",
     "109.64.216.236",
     "109.64.216.237",
     "109.64.216.243",
-    "109.64.216.250",
     "109.64.216.251",
+    "109.64.216.252",
     "109.64.216.253",
     "109.64.216.254"
   ],
@@ -96,37 +107,55 @@
       "rotation_label": "batch31_b2_6degraded"
     },
     {
-      "ip": "109.64.216.19",
-      "eip_id": "eip-oi001s1idjsf",
-      "instance_id": "ecs-7d001s1hpo75",
-      "instance_name": "game-vsw-1129-2",
+      "ip": "109.64.216.12",
+      "eip_id": "eip-xi001s1inefl",
+      "instance_id": "ecs-7d001s1htizj",
+      "instance_name": "game-vsw-1204-2",
       "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-23 15:54:43 CST",
-      "style": "109-B2-gRPC-2083",
-      "port": 2083,
+      "allocated_at": "2026-12-29 12:28:06 CST",
+      "style": "AB-B-gRPC-8443",
+      "port": 8443,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "109.64.216.158",
-      "rotation_label": "b86-109-135-b2"
+      "replaced_ip": "109.64.216.125",
+      "rotation_label": "b101-ab-sentinels"
     },
     {
-      "ip": "109.64.216.32",
-      "eip_id": "eip-no001s1ia8kx",
-      "instance_id": "ecs-7d001s1hpo73",
-      "instance_name": "game-vsw-1129-5",
+      "ip": "109.64.216.22",
+      "eip_id": "eip-xi001s1ingg3",
+      "instance_id": "ecs-7d001s1hpokl",
+      "instance_name": "game-vsw-1129-11",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-21 14:07:54 CST",
-      "style": "109-B2-gRPC-2083",
+      "allocated_at": "2026-12-29 16:24:36 CST",
+      "style": "AB-C-gRPC-Reality-2083",
       "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "109.64.216.20",
-      "rotation_label": "b74-109-b2"
+      "fp": "firefox",
+      "sni": "www.dhl.com",
+      "replaced_ip": "109.64.216.51",
+      "rotation_label": "b103-grpc-ci-pilot"
+    },
+    {
+      "ip": "109.64.216.30",
+      "eip_id": "eip-xi001s1ineqm",
+      "instance_id": "ecs-7d001s1htizk",
+      "instance_name": "game-vsw-1204-4",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-29 12:34:36 CST",
+      "style": "AB-D-Vision-443",
+      "port": 443,
+      "fp": "firefox",
+      "sni": "www.mercedes-benz.com",
+      "replaced_ip": "109.64.216.80",
+      "rotation_label": "b101-ab-sentinels"
     },
     {
       "ip": "109.64.216.42",
@@ -149,20 +178,45 @@
       "batch_label": "fra-scale-20-own-b2"
     },
     {
-      "ip": "109.64.216.51",
-      "eip_id": "eip-g6001s1i3ec7",
-      "instance_id": "ecs-7d001s1hpokl",
-      "instance_name": "game-vsw-1129-11",
+      "ip": "109.64.216.52",
+      "eip_id": "eip-xi001s1ingk5",
+      "instance_id": "ecs-xi001s1ijlio",
+      "instance_name": "ecs-xi001s1ijlio",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-14 20:44:48 CST",
-      "style": "109-B2-gRPC2083-plain",
+      "allocated_at": "2026-12-29 16:26:22 CST",
+      "style": "AB-C-gRPC-Reality-2083",
       "port": 2083,
-      "fp": "",
-      "sni": "",
-      "replaced_ip": "109.64.216.15",
-      "rotation_label": "batch26_abc_clean_first_boot"
+      "fp": "firefox",
+      "sni": "www.georgetown.edu",
+      "replaced_ip": "109.64.216.250",
+      "rotation_label": "b103-grpc-ci-pilot",
+      "cloud_instance_name": "20261227212253089",
+      "private_ip": "10.52.207.65",
+      "zone_code": "ger-frankfurt-1-a",
+      "eip_series": "Enetwork"
+    },
+    {
+      "ip": "109.64.216.58",
+      "eip_id": "eip-xi001s1inlek",
+      "instance_id": "ecs-xi001s1ijkd2",
+      "instance_name": "ecs-xi001s1ijkd2",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-29 22:24:33 CST",
+      "style": "AB-F-gRPC-TLS-2083",
+      "port": 2083,
+      "fp": "firefox",
+      "sni": "www.volkswagen.com",
+      "replaced_ip": "109.64.216.73",
+      "rotation_label": "b108-hy2-httpup-to-planb",
+      "cloud_instance_name": "20261227212253089",
+      "private_ip": "10.52.207.76",
+      "zone_code": "ger-frankfurt-1-a"
     },
     {
       "ip": "109.64.216.64",
@@ -181,40 +235,41 @@
       "rotation_label": "batch35_b2_4dropped"
     },
     {
-      "ip": "109.64.216.72",
-      "eip_id": "eip-xi001s1ijnbt",
-      "instance_id": "ecs-xi001s1ijkav",
-      "instance_name": "ecs-xi001s1ijkav",
-      "cloud_instance_name": "20261227212253089",
-      "private_ip": "10.52.207.157",
+      "ip": "109.64.216.71",
+      "eip_id": "eip-xi001s1ipw0y",
+      "instance_id": "ecs-7d001s1hpo76",
+      "instance_name": "game-vsw-1129-4",
       "region_code": "ger-frankfurt-1",
-      "zone_code": "ger-frankfurt-1-a",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 22:55:00 CST",
-      "style": "B2-gRPC-2083",
+      "allocated_at": "2026-12-30 22:10:44 CST",
+      "style": "109-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "ip_pool_type": "byoip_announced",
-      "batch_label": "fra-scale-20-own-b2"
+      "replaced_ip": "109.64.216.153",
+      "rotation_label": "b121-109-153-bh"
     },
     {
-      "ip": "109.64.216.80",
-      "eip_id": "eip-g6001s1i3eqb",
-      "instance_id": "ecs-7d001s1htizk",
-      "instance_name": "game-vsw-1204-4",
+      "ip": "109.64.216.79",
+      "eip_id": "eip-xi001s1ip90m",
+      "instance_id": "ecs-xi001s1ijkav",
+      "instance_name": "ecs-xi001s1ijkav",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-14 21:06:37 CST",
-      "style": "109-B2-gRPC2083-plain",
+      "allocated_at": "2026-12-30 13:04:48 CST",
+      "style": "AB-C-gRPC-Reality-2083",
       "port": 2083,
-      "fp": "",
-      "sni": "",
-      "replaced_ip": "109.64.216.38",
-      "rotation_label": "batch27_expand_b1_b2_a2_6nodes"
+      "fp": "firefox",
+      "sni": "www.mi.com",
+      "replaced_ip": "109.64.216.132",
+      "rotation_label": "b116-httpup-to-planA",
+      "cloud_instance_name": "20261227212253089",
+      "private_ip": "10.52.207.157",
+      "zone_code": "ger-frankfurt-1-a"
     },
     {
       "ip": "109.64.216.94",
@@ -233,24 +288,21 @@
       "rotation_label": "batch35_b2_4dropped"
     },
     {
-      "ip": "109.64.216.102",
-      "eip_id": "eip-xi001s1ijn6z",
-      "instance_id": "ecs-xi001s1ijkax",
-      "instance_name": "ecs-xi001s1ijkax",
-      "cloud_instance_name": "20261227212253089",
-      "private_ip": "10.52.207.184",
+      "ip": "109.64.216.101",
+      "eip_id": "eip-xi001s1ingdb",
+      "instance_id": "ecs-7d001s1hpo75",
+      "instance_name": "game-vsw-1129-2",
       "region_code": "ger-frankfurt-1",
-      "zone_code": "ger-frankfurt-1-a",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 22:55:30 CST",
-      "style": "B2-gRPC-2083",
+      "allocated_at": "2026-12-29 16:22:48 CST",
+      "style": "AB-C-gRPC-Reality-2083",
       "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "ip_pool_type": "byoip_announced",
-      "batch_label": "fra-scale-20-own-b2"
+      "fp": "firefox",
+      "sni": "www.mercedes-benz.com",
+      "replaced_ip": "109.64.216.19",
+      "rotation_label": "b103-grpc-ci-pilot"
     },
     {
       "ip": "109.64.216.110",
@@ -269,20 +321,21 @@
       "rotation_label": "batch31_b2_6degraded"
     },
     {
-      "ip": "109.64.216.125",
-      "eip_id": "eip-g6001s1i3hpp",
-      "instance_id": "ecs-7d001s1htizj",
-      "instance_name": "game-vsw-1204-2",
+      "ip": "109.64.216.124",
+      "eip_id": "eip-xi001s1inem4",
+      "instance_id": "ecs-7d001s1hpo73",
+      "instance_name": "game-vsw-1129-5",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-14 23:17:13 CST",
-      "style": "109-B2-gRPC2083-plain",
+      "allocated_at": "2026-12-29 12:31:36 CST",
+      "style": "AB-C-gRPC-Reality-2083",
       "port": 2083,
-      "fp": "",
-      "sni": "",
-      "replaced_ip": "109.64.216.179",
-      "rotation_label": "batch33_b2_6below80"
+      "fp": "firefox",
+      "sni": "www.dhl.com",
+      "replaced_ip": "109.64.216.32",
+      "rotation_label": "b101-ab-sentinels"
     },
     {
       "ip": "109.64.216.139",
@@ -299,43 +352,6 @@
       "sni": "",
       "replaced_ip": "109.64.216.156",
       "rotation_label": "batch33_b2_6below80"
-    },
-    {
-      "ip": "109.64.216.146",
-      "eip_id": "eip-xi001s1ijnbb",
-      "instance_id": "ecs-xi001s1ijkd2",
-      "instance_name": "ecs-xi001s1ijkd2",
-      "cloud_instance_name": "20261227212253089",
-      "private_ip": "10.52.207.76",
-      "region_code": "ger-frankfurt-1",
-      "zone_code": "ger-frankfurt-1-a",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 22:56:01 CST",
-      "style": "B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "ip_pool_type": "byoip_announced",
-      "batch_label": "fra-scale-20-own-b2"
-    },
-    {
-      "ip": "109.64.216.153",
-      "eip_id": "eip-oi001s1idkcj",
-      "instance_id": "ecs-7d001s1hpo76",
-      "instance_name": "game-vsw-1129-4",
-      "region_code": "ger-frankfurt-1",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-23 16:11:14 CST",
-      "style": "109-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "109.64.216.253",
-      "rotation_label": "b87-109-b2"
     },
     {
       "ip": "109.64.216.162",
@@ -503,22 +519,6 @@
       "batch_label": "fra-scale-20-own-b2"
     },
     {
-      "ip": "109.64.216.235",
-      "eip_id": "eip-g6001s1i3hx6",
-      "instance_id": "ecs-7d001s1htjof",
-      "instance_name": "game-vsw-1204-12",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-14 23:19:30 CST",
-      "style": "109-B2-gRPC2083-plain",
-      "port": 2083,
-      "fp": "",
-      "sni": "",
-      "replaced_ip": "109.64.216.140",
-      "rotation_label": "batch33_b2_6below80"
-    },
-    {
       "ip": "109.64.216.243",
       "eip_id": "eip-xi001s1ijonz",
       "instance_id": "ecs-xi001s1ijlim",
@@ -540,25 +540,21 @@
       "batch_label": "fra-scale-20-own-b2"
     },
     {
-      "ip": "109.64.216.250",
-      "eip_id": "eip-xi001s1ijony",
-      "instance_id": "ecs-xi001s1ijlio",
-      "instance_name": "ecs-xi001s1ijlio",
-      "cloud_instance_name": "20261227212253089",
-      "private_ip": "10.52.207.65",
+      "ip": "109.64.216.252",
+      "eip_id": "eip-xi001s1ingru",
+      "instance_id": "ecs-7d001s1htjof",
+      "instance_name": "game-vsw-1204-12",
       "region_code": "ger-frankfurt-1",
-      "zone_code": "ger-frankfurt-1-a",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 23:08:59 CST",
-      "style": "B2-gRPC-2083",
+      "allocated_at": "2026-12-29 16:30:59 CST",
+      "style": "AB-F-gRPC-TLS-2083",
       "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "ip_pool_type": "byoip_announced",
-      "eip_series": "Enetwork",
-      "batch_label": "fra-scale-20-own-b2"
+      "fp": "firefox",
+      "sni": "www.mercedes-benz.com",
+      "replaced_ip": "109.64.216.235",
+      "rotation_label": "b103-grpc-ci-pilot"
     }
   ],
   "retired_batches": [
@@ -730,6 +726,120 @@
       "ips": [
         "109.64.216.253"
       ]
+    },
+    {
+      "label": "b101-ab-sentinels",
+      "retired_at": "2026-12-29 12:37:23 CST",
+      "reason": "Deploy 4-arm A/B protocol sentinels (8443/gRPC+Reality/Vision:443/WS:2443)",
+      "ips": [
+        "109.64.216.125",
+        "109.64.216.32",
+        "109.64.216.80",
+        "109.64.216.102"
+      ]
+    },
+    {
+      "label": "b107-httpupgrade-tls-ci-pilot",
+      "retired_at": "2026-12-29 22:06:52 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.117"
+      ]
+    },
+    {
+      "label": "b108-hy2-httpup-to-planb",
+      "retired_at": "2026-12-29 22:27:34 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.73",
+        "109.64.216.131"
+      ]
+    },
+    {
+      "label": "b109-httpup-mux-ci-pilot",
+      "retired_at": "2026-12-30 00:00:33 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.74"
+      ]
+    },
+    {
+      "label": "b111-109-83-16kb-conf",
+      "retired_at": "2026-12-30 01:59:15 CST",
+      "reason": "CONFIRMED_16K strk=2/2 on WS-TLS 109.64.216.83 (51.4%/61.9%, bs16=10.3%, ESTAB=10857, MEM=69.1%)",
+      "ips": [
+        "109.64.216.83"
+      ]
+    },
+    {
+      "label": "b112-109-72-fresh-ws",
+      "retired_at": "2026-12-30 02:05:27 CST",
+      "reason": "109.64.216.72 had stale RU vless_grpc assignment; re-swap to clean IP for WS-TLS control arm",
+      "ips": [
+        "109.64.216.72"
+      ]
+    },
+    {
+      "label": "b113-109-84-16kb-xsub",
+      "retired_at": "2026-12-30 04:00:19 CST",
+      "reason": "CONFIRMED_16K_IR_STALL_MEM78_XSUB",
+      "target_cidr": "79.183.217.0/24",
+      "ips": [
+        "109.64.216.84"
+      ]
+    },
+    {
+      "label": "b121-109-153-bh",
+      "retired_at": "2026-12-30 22:10:44 CST",
+      "reason": "Confirmed single-IP blackhole/scrubbing on mainline vless_grpc:2083 (5m buckets dropped 90.3%->25.3%->4.4%->1.6%->2.7%, iOS 0.0%, GP TCP RU=5/8 DE=1/2, host/sirius/egress healthy)",
+      "ips": [
+        "109.64.216.153"
+      ]
+    }
+  ],
+  "recycled_clean_batches": [
+    {
+      "label": "b103-grpc-ci-pilot",
+      "retired_at": "2026-12-29 16:30:59 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.19",
+        "109.64.216.51",
+        "109.64.216.250",
+        "109.64.216.235"
+      ],
+      "recycled_at": "2026-12-29 00:34:09 CST",
+      "note": "Clean voluntary protocol-switch IPs; NOT TSPU-blocked, reusable."
+    },
+    {
+      "label": "b104-ss2022-ci-pilot",
+      "retired_at": "2026-12-29 21:00:22 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.72"
+      ],
+      "recycled_at": "2026-12-29 05:01:28 CST",
+      "note": "Clean voluntary protocol-switch IPs; NOT TSPU-blocked, reusable."
+    },
+    {
+      "label": "b105-hy2-ci-pilot",
+      "retired_at": "2026-12-29 21:32:44 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.146"
+      ],
+      "recycled_at": "2026-12-29 05:33:52 CST",
+      "note": "Clean voluntary protocol-switch IPs; NOT TSPU-blocked, reusable."
+    },
+    {
+      "label": "b116-httpup-to-planA",
+      "retired_at": "2026-12-30 13:04:48 CST",
+      "reason": "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+      "ips": [
+        "109.64.216.132"
+      ],
+      "recycled_at": "2026-12-29 21:05:55 CST",
+      "note": "Clean voluntary protocol-switch IPs; NOT TSPU-blocked, reusable."
     }
   ]
 }

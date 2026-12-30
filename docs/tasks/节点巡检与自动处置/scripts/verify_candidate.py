@@ -82,6 +82,16 @@ GROUP BY n.server, geo ORDER BY n.server, geo;
     return C.run_bastion_bi_script(body, timeout=60, retries=4, expect_substr="===NODES===")
 
 
+def gp_headers(is_post=False):
+    h = {"User-Agent": "kaopu-ops/1.0"}
+    if is_post:
+        h["Content-Type"] = "application/json"
+    tok = C.load_globalping_token()
+    if tok:
+        h["Authorization"] = f"Bearer {tok}"
+    return h
+
+
 def gp_run(payload):
     mid = None
     for att in range(4):
@@ -89,7 +99,7 @@ def gp_run(payload):
             req = urllib.request.Request(
                 "https://api.globalping.io/v1/measurements",
                 data=json.dumps(payload).encode(),
-                headers={"Content-Type": "application/json", "User-Agent": "kaopu-ops/1.0"},
+                headers=gp_headers(is_post=True),
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -102,7 +112,12 @@ def gp_run(payload):
     for _ in range(20):
         time.sleep(2)
         try:
-            with urllib.request.urlopen(f"https://api.globalping.io/v1/measurements/{mid}", timeout=20) as r:
+            get_req = urllib.request.Request(
+                f"https://api.globalping.io/v1/measurements/{mid}",
+                headers=gp_headers(is_post=False),
+                method="GET",
+            )
+            with urllib.request.urlopen(get_req, timeout=20) as r:
                 d = json.loads(r.read())
         except Exception:
             continue
@@ -198,7 +213,8 @@ def main():
             if len(parts) >= 9:
                 node_meta[parts[1]] = (int(parts[2]), parts[8])
 
-    print("===GLOBALPING===")
+    gp_auth = "token" if C.load_globalping_token() else "anon"
+    print(f"===GLOBALPING (auth={gp_auth})===")
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         futs = []
         for ip in args.ips:

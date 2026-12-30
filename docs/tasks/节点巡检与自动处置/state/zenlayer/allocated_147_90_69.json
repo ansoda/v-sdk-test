@@ -1,0 +1,20 @@
+{
+  "cidr": "147.90.69.0/24",
+  "cidr_id": "1851351988386928758",
+  "region_id": "europe-central-1",
+  "asn": 218661,
+  "asn_holder": "ACO-TECH-AS ACO TECH SERVICES LTD",
+  "bandwidth_cluster_id": "1690378003101658441",
+  "status": "announced_standby",
+  "updated_at": "2026-12-29 17:07:00 CST",
+  "policy": "Registry of all 147.90.69.* IPs allocated on Zenlayer ZEC. Clean voluntary protocol-switch IPs may be recycled via recycled_clean_ips; do NOT re-allocate TSPU-retired IPs in retired_ips.",
+  "allocated_count": 0,
+  "active_count": 0,
+  "retired_count": 0,
+  "remaining_count": 254,
+  "allocated_ips": [],
+  "active_ips": [],
+  "retired_ips": [],
+  "recycled_clean_ips": [],
+  "active_nodes": []
+}

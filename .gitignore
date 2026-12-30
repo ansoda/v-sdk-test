@@ -2,3 +2,13 @@
 /docs/ios/*.local.md
 !/docs/ios/iOS 测试 Mac 连接信息.local.md
 /docs/tasks/**/*.local.md
+
+# 本机与运行期临时产物（不纳入每小时自动同步）
+.DS_Store
+**/.DS_Store
+.idea/
+__pycache__/
+**/__pycache__/
+*.pyc
+/docs/tasks/节点巡检与自动处置/state/last_patrol_output.txt
+

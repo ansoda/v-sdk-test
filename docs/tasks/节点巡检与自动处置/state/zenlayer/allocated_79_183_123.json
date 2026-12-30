@@ -5,47 +5,96 @@
   "asn": 218616,
   "asn_holder": "HALISTON-AS HALISTON LIMITED",
   "bandwidth_cluster_id": "1690378003101658441",
-  "updated_at": "2026-12-28 16:57:28 CST",
+  "updated_at": "2026-12-29 21:02:39 CST",
   "policy": "Append-only registry of all 79.183.123.* IPs ever allocated on Zenlayer ZEC. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 15,
-  "active_count": 15,
-  "retired_count": 0,
-  "remaining_count": 239,
+  "allocated_count": 39,
+  "active_count": 30,
+  "retired_count": 9,
+  "remaining_count": 215,
   "allocated_ips": [
+    "79.183.123.18",
     "79.183.123.26",
     "79.183.123.48",
+    "79.183.123.49",
     "79.183.123.53",
+    "79.183.123.59",
+    "79.183.123.63",
     "79.183.123.70",
+    "79.183.123.80",
     "79.183.123.92",
+    "79.183.123.98",
     "79.183.123.102",
+    "79.183.123.112",
     "79.183.123.114",
+    "79.183.123.118",
+    "79.183.123.121",
+    "79.183.123.126",
     "79.183.123.128",
     "79.183.123.137",
+    "79.183.123.142",
     "79.183.123.152",
+    "79.183.123.153",
+    "79.183.123.154",
     "79.183.123.159",
+    "79.183.123.160",
+    "79.183.123.170",
+    "79.183.123.172",
+    "79.183.123.176",
     "79.183.123.181",
+    "79.183.123.192",
     "79.183.123.201",
     "79.183.123.203",
-    "79.183.123.225"
+    "79.183.123.212",
+    "79.183.123.225",
+    "79.183.123.233",
+    "79.183.123.234",
+    "79.183.123.248",
+    "79.183.123.250",
+    "79.183.123.252"
   ],
   "active_ips": [
+    "79.183.123.18",
     "79.183.123.26",
     "79.183.123.48",
+    "79.183.123.49",
     "79.183.123.53",
+    "79.183.123.59",
+    "79.183.123.63",
     "79.183.123.70",
+    "79.183.123.80",
     "79.183.123.92",
+    "79.183.123.98",
     "79.183.123.102",
     "79.183.123.114",
+    "79.183.123.121",
     "79.183.123.128",
     "79.183.123.137",
-    "79.183.123.152",
+    "79.183.123.142",
+    "79.183.123.153",
+    "79.183.123.154",
     "79.183.123.159",
+    "79.183.123.160",
+    "79.183.123.170",
+    "79.183.123.176",
     "79.183.123.181",
-    "79.183.123.201",
+    "79.183.123.192",
     "79.183.123.203",
-    "79.183.123.225"
+    "79.183.123.225",
+    "79.183.123.234",
+    "79.183.123.248",
+    "79.183.123.252"
   ],
-  "retired_ips": [],
+  "retired_ips": [
+    "79.183.123.112",
+    "79.183.123.118",
+    "79.183.123.126",
+    "79.183.123.152",
+    "79.183.123.172",
+    "79.183.123.201",
+    "79.183.123.212",
+    "79.183.123.233",
+    "79.183.123.250"
+  ],
   "active_nodes": [
     {
       "name": "sirius-20261227-2",
@@ -149,13 +198,13 @@
     {
       "name": "sirius-20261228-3",
       "instance_id": "1850104245475619113",
-      "ip": "79.183.123.152",
+      "ip": "79.183.123.49",
       "private_ip": "10.130.48.237",
       "port": 2083,
-      "mode": "vless_grpc_reality",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "sni": "www.mercedes-benz.com",
-      "style": "AB-C-gRPC-Reality-2083"
+      "mode": "vless_grpc",
+      "arm": "PROD-B2-gRPC-2083",
+      "sni": "-",
+      "style": "ZEN-FRA-B2-gRPC-2083"
     },
     {
       "name": "sirius-20261227-8",
@@ -182,13 +231,13 @@
     {
       "name": "sirius-20261228-5",
       "instance_id": "1850104245475619625",
-      "ip": "79.183.123.201",
+      "ip": "79.183.123.170",
       "private_ip": "10.130.48.245",
       "port": 2083,
-      "mode": "vless_reality_vision",
-      "arm": "AB-D-Vision-2083",
-      "sni": "www.mercedes-benz.com",
-      "style": "AB-D-Vision-2083"
+      "mode": "vless_grpc",
+      "arm": "PROD-B2-gRPC-2083",
+      "sni": "-",
+      "style": "ZEN-FRA-B2-gRPC-2083"
     },
     {
       "name": "sirius-20261227-10",
@@ -211,6 +260,221 @@
       "arm": "AB-A-gRPC-2083",
       "sni": "-",
       "style": "AB-A-gRPC-2083"
+    },
+    {
+      "name": "sirius-20261229-1",
+      "instance_id": "1851199075563875425",
+      "ip": "79.183.123.63",
+      "private_ip": "10.130.49.19",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.php.net"
+    },
+    {
+      "name": "sirius-20261229-2",
+      "instance_id": "1851199075563875681",
+      "ip": "79.183.123.252",
+      "private_ip": "10.130.49.18",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.mercedes-benz.com"
+    },
+    {
+      "name": "sirius-20261229-3",
+      "instance_id": "1851199075563875937",
+      "ip": "79.183.123.248",
+      "private_ip": "10.130.49.17",
+      "port": 2083,
+      "style": "AB-F-gRPC-TLS-2083",
+      "arm": "AB-F-gRPC-TLS-2083",
+      "mode": "vless_grpc_tls",
+      "sni": "www.mercedes-benz.com"
+    },
+    {
+      "name": "sirius-20261229-4",
+      "instance_id": "1851199075563876193",
+      "ip": "79.183.123.59",
+      "private_ip": "10.130.49.16",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-5",
+      "instance_id": "1851199075563876449",
+      "ip": "79.183.123.80",
+      "private_ip": "10.130.49.15",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-6",
+      "instance_id": "1851199075563876705",
+      "ip": "79.183.123.98",
+      "private_ip": "10.130.49.13",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-7",
+      "instance_id": "1851199075563876961",
+      "ip": "79.183.123.153",
+      "private_ip": "10.130.49.14",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.eventbrite.co.uk"
+    },
+    {
+      "name": "sirius-20261229-8",
+      "instance_id": "1851199075563877217",
+      "ip": "79.183.123.121",
+      "private_ip": "10.130.49.12",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-9",
+      "instance_id": "1851199075563877473",
+      "ip": "79.183.123.18",
+      "private_ip": "10.130.49.11",
+      "port": 2083,
+      "style": "AB-F-gRPC-TLS-2083",
+      "arm": "AB-F-gRPC-TLS-2083",
+      "mode": "vless_grpc_tls",
+      "sni": "www.volkswagen.com"
+    },
+    {
+      "name": "sirius-20261229-10",
+      "instance_id": "1851199075563877729",
+      "ip": "79.183.123.154",
+      "private_ip": "10.130.49.10",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-11",
+      "instance_id": "1851199075563877985",
+      "ip": "79.183.123.176",
+      "private_ip": "10.130.49.9",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-12",
+      "instance_id": "1851199075563878241",
+      "ip": "79.183.123.192",
+      "private_ip": "10.130.49.7",
+      "port": 2083,
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
+    },
+    {
+      "name": "sirius-20261229-13",
+      "instance_id": "1851199075563878497",
+      "ip": "79.183.123.234",
+      "private_ip": "10.130.49.6",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.mercedes-benz.com"
+    },
+    {
+      "name": "sirius-20261229-14",
+      "instance_id": "1851199075563878753",
+      "ip": "79.183.123.160",
+      "private_ip": "10.130.49.8",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.ucdavis.edu"
+    },
+    {
+      "name": "sirius-20261229-15",
+      "instance_id": "1851199075563879009",
+      "ip": "79.183.123.142",
+      "private_ip": "10.130.49.5",
+      "port": 2083,
+      "style": "AB-C-gRPC-Reality-2083",
+      "arm": "AB-C-gRPC-Reality-2083",
+      "mode": "vless_grpc_reality",
+      "sni": "www.sky.com"
+    }
+  ],
+  "recycled_clean_ips": [
+    {
+      "ip": "79.183.123.106",
+      "recycled_at": "2026-12-29 00:22:22 CST",
+      "reason": "voluntary_proto_switch_to_grpc_reality_2083",
+      "replaced_by": "79.183.123.153"
+    },
+    {
+      "ip": "79.183.123.35",
+      "recycled_at": "2026-12-29 00:22:22 CST",
+      "reason": "voluntary_proto_switch_to_grpc_reality_2083",
+      "replaced_by": "79.183.123.252"
+    },
+    {
+      "ip": "79.183.123.150",
+      "recycled_at": "2026-12-29 00:22:22 CST",
+      "reason": "voluntary_proto_switch_to_grpc_tls_2083",
+      "replaced_by": "79.183.123.18"
+    },
+    {
+      "ip": "79.183.123.7",
+      "recycled_at": "2026-12-29 04:56:09 CST",
+      "reason": "voluntary_proto_switch_to_ss2022_2083",
+      "replaced_by": "79.183.123.112"
+    },
+    {
+      "ip": "79.183.123.43",
+      "recycled_at": "2026-12-29 05:26:30 CST",
+      "reason": "voluntary_proto_switch_to_hy2_8444",
+      "replaced_by": "79.183.123.126"
+    },
+    {
+      "ip": "79.183.123.109",
+      "recycled_at": "2026-12-29 21:02:39 CST",
+      "reason": "voluntary_proto_switch_to_grpc_reality_2083",
+      "replaced_by": "79.183.123.63"
+    },
+    {
+      "ip": "79.183.123.42",
+      "recycled_at": "2026-12-29 21:02:39 CST",
+      "reason": "voluntary_proto_switch_to_grpc_reality_2083",
+      "replaced_by": "79.183.123.142"
+    },
+    {
+      "ip": "79.183.123.54",
+      "recycled_at": "2026-12-29 21:02:39 CST",
+      "reason": "voluntary_proto_switch_to_grpc_reality_2083",
+      "replaced_by": "79.183.123.160"
     }
   ]
 }

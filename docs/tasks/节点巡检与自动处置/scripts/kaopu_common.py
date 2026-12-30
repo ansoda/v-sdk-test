@@ -30,6 +30,10 @@ KAOPU_ENV_CANDIDATES = (
     os.path.join(LOCAL_CONFIG_DIR, "kaopu.env"),
     os.path.join(HOME_CONFIG_DIR, "kaopu.env"),
 )
+GLOBALPING_TOKEN_CANDIDATES = (
+    os.path.join(LOCAL_CONFIG_DIR, "globalping_token"),
+    os.path.join(HOME_CONFIG_DIR, "globalping_token"),
+)
 
 BASTION_HOST = os.environ.get("KAOPU_BASTION", "root@47.77.226.229")
 BI_DB_HOST = os.environ.get("KAOPU_BI_HOST", "172.31.29.125")
@@ -128,6 +132,19 @@ def load_bi_password():
     raise RuntimeError(
         f"BI MySQL password not configured: checked {', '.join(BI_PWD_CANDIDATES)}"
     )
+
+
+def load_globalping_token():
+    env_tok = os.environ.get("GLOBALPING_TOKEN", "").strip()
+    if env_tok:
+        return env_tok
+    for path in GLOBALPING_TOKEN_CANDIDATES:
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                val = f.read().strip()
+            if val:
+                return val
+    return ""
 
 
 def load_env_file(path):

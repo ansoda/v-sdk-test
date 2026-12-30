@@ -2,11 +2,11 @@
   "cidr": "45.149.27.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-28 00:12:49 CST",
+  "updated_at": "2026-12-30 11:01:09 CST",
   "policy": "Append-only registry of all 45.149.27.* IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 211,
+  "allocated_count": 212,
   "active_count": 10,
-  "retired_count": 201,
+  "retired_count": 202,
   "allocated_ips": [
     "45.149.27.4",
     "45.149.27.5",
@@ -216,6 +216,7 @@
     "45.149.27.247",
     "45.149.27.248",
     "45.149.27.249",
+    "45.149.27.251",
     "45.149.27.252",
     "45.149.27.253",
     "45.149.27.254"
@@ -370,21 +371,21 @@
       "rotation_label": "b72-45-b2"
     },
     {
-      "ip": "45.149.27.234",
-      "eip_id": "eip-xi001s1ijqoz",
+      "ip": "45.149.27.251",
+      "eip_id": "eip-xi001s1iozqs",
       "instance_id": "ecs-zt001s1gulwi",
       "instance_name": "game-vsw-1119-7",
       "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-28 00:12:49 CST",
+      "allocated_at": "2026-12-30 11:01:09 CST",
       "style": "45-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "45.149.27.253",
-      "rotation_label": "b80-45-b2"
+      "replaced_ip": "45.149.27.234",
+      "rotation_label": "b115-45-234-bh"
     }
   ],
   "retired_batches": [
@@ -973,6 +974,14 @@
       "reason": "RU single-IP TSPU block: 5m 7.7%/6.6%/4.5% across all 4 ISPs vs NON_RU 84.9%",
       "ips": [
         "45.149.27.253"
+      ]
+    },
+    {
+      "label": "b115-45-234-bh",
+      "retired_at": "2026-12-30 11:01:09 CST",
+      "reason": "TSPU_SINGLE_IP_BAN_RU_14PCT_NONRU_95PCT",
+      "ips": [
+        "45.149.27.234"
       ]
     }
   ]

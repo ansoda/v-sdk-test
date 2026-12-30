@@ -5,6 +5,7 @@ split by iOS/Android/MTS/top ASNs), classifies each node, and persists round sta
 """
 import json
 import os
+import statistics
 from collections import defaultdict
 
 import kaopu_common as C
@@ -22,6 +23,7 @@ def load_kaopu_60():
             "instance_name": a.get("instance_name", ""),
             "instance_id": a.get("instance_id", ""),
             "style": a.get("style", ""),
+            "role": a.get("role", "MAIN"),
             "allocated_at": a.get("allocated_at", ""),
         }
     return meta
@@ -170,6 +172,16 @@ def main():
             proto_key = f"Vision:{nd['port']}"
         elif nd["dmode"] == "vless_grpc":
             proto_key = f"gRPC:{nd['port']}"
+        elif nd["dmode"] == "vless_grpc_reality":
+            proto_key = f"gRPC+Reality:{nd['port']}"
+        elif nd["dmode"] == "vless_grpc_tls":
+            proto_key = f"gRPC+TLS:{nd['port']}"
+        elif nd["dmode"] == "shadowsocks":
+            proto_key = f"SS2022:{nd['port']}"
+        elif nd["dmode"] == "hysteria2":
+            proto_key = f"Hy2:{nd['port']}"
+        elif nd["dmode"] == "vless_httpupgrade_tls":
+            proto_key = f"HTTPUp+TLS:{nd['port']}"
         else:
             proto_key = f"WS:{nd['port']}"
 
@@ -194,6 +206,7 @@ def main():
 
         rec = {
             "ip": ip, "inst": m["instance_name"], "cidr": m["cidr"],
+            "region": m["region"], "role": m.get("role", "MAIN"),
             "proto": proto_key, "sni": nd["sni"], "conns": nd["conns"],
             "load": nd["load"], "age_h": round(age_h, 2),
             "all": r_all, "xm": r_xm, "ios": r_ios, "and": r_and,
@@ -249,8 +262,41 @@ def main():
     with open(HIST_PATH, "a", encoding="utf-8") as f:
         f.write(json.dumps(snap, ensure_ascii=False) + "\n")
 
+    # Silent-drain / survivor-bias guard: flag mature MAIN nodes whose connections AND 1h samples
+    # both drop below 20% of their peer cohort median (or 1h N == 0), catching scheduler drain / silent block.
+    SECONDARY_IPS = {"79.183.217.239", "109.64.216.219"}
+    all_live_recs = blackholes + weak_rotate + proto_upgrade + cold_start + healthy
+    cohort_recs = defaultdict(list)
+    for rec in all_live_recs:
+        if rec["age_h"] < 3.0 or rec["role"] == "SECONDARY" or rec["ip"] in SECONDARY_IPS:
+            continue
+        if rec["region"] == "fr-marseille-1":
+            ckey = f"fr-marseille-1:{rec['proto']}"
+        elif rec["cidr"] in ("109.64.216.0/24", "79.183.217.0/24"):
+            ckey = f"ger-frankfurt-1:109/79:{rec['proto']}"
+        else:
+            ckey = f"ger-frankfurt-1:45/130/135:{rec['proto']}"
+        cohort_recs[ckey].append(rec)
+
+    silent_drain = []
+    for ckey, crecs in cohort_recs.items():
+        if len(crecs) < 4:
+            for r in crecs:
+                if r["n"] == 0:
+                    silent_drain.append((ckey, 0.0, 0.0, 0.0, 0.0, r))
+            continue
+        med_c = statistics.median([r["conns"] for r in crecs])
+        med_n = statistics.median([r["n"] for r in crecs])
+        for r in crecs:
+            c_ratio = (r["conns"] / med_c) if med_c > 0 else 1.0
+            n_ratio = (r["n"] / med_n) if med_n > 0 else 1.0
+            zero_n = (r["n"] == 0 and med_n >= 200)
+            both_low = (med_c >= 500 and med_n >= 300 and c_ratio < 0.20 and n_ratio < 0.20)
+            if zero_n or both_low:
+                silent_drain.append((ckey, med_c, med_n, c_ratio, n_ratio, r))
+
     print(f"=== KAOPU FLEET MONITOR ROUND #{state['round']} @ {C.cst_now()} ===")
-    print(f"LIVE: {len(ips)-len(offline)}/{len(ips)} | TOTAL_CONNS: {total_conns:,} | BH: {len(blackholes)} | WEAK: {len(weak_rotate)} | PROTO_UPG: {len(proto_upgrade)} | COLD(<3h): {len(cold_start)} | HEALTHY: {len(healthy)}")
+    print(f"LIVE: {len(ips)-len(offline)}/{len(ips)} | TOTAL_CONNS: {total_conns:,} | BH: {len(blackholes)} | WEAK: {len(weak_rotate)} | PROTO_UPG: {len(proto_upgrade)} | COLD(<3h): {len(cold_start)} | SILENT_DRAIN: {len(silent_drain)} | HEALTHY: {len(healthy)}")
 
     print("\n--- 0. BY REGION (last 1h RU) ---")
     for k in sorted(reg_grp):
@@ -303,6 +349,11 @@ def main():
         print(f"\n--- 🔵 COLD-START NEW NODES (<3h, DO NOT FALSE-ROTATE: {len(cold_start)} nodes) ---")
         for x in sorted(cold_start, key=lambda r: r["age_h"]):
             print(f"  {x['ip']:<15} {x['proto']:<11} {x['inst']:<18} age={x['age_h']:4.2f}h Conns={x['conns']:>4} All={fmt_r(x['all'])} iOS={fmt_r(x['ios'])}({x['ios_n']:>3}) And={fmt_r(x['and'])}({x['and_n']:>4}) AndSh={x['and_sh']:4.1f}% N={x['n']}")
+
+    if silent_drain:
+        print(f"\n--- 🟣 SILENT DRAIN / SURVIVOR-BIAS WATCH (<20% peer median conns & 1h N, or N=0: {len(silent_drain)} nodes) ---")
+        for ckey, med_c, med_n, c_ratio, n_ratio, x in sorted(silent_drain, key=lambda t: t[4]):
+            print(f"  {x['ip']:<15} {x['inst']:<18} [{ckey}] Conns={x['conns']:>4}({c_ratio*100:4.1f}% of med {med_c:.0f}) 1hN={x['n']:>4}({n_ratio*100:4.1f}% of med {med_n:.0f}) All={fmt_r(x['all'])} Load={x['load']:.2f}")
 
     low_healthy = [x for x in healthy if x["all"] is not None and x["all"] < 80.0]
     if low_healthy:

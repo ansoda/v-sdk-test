@@ -31,8 +31,10 @@ def main():
     ap.add_argument("--reason", required=True)
     ap.add_argument("--ips", nargs="+", required=True)
     ap.add_argument("--target-cidr", default="", help="Optional destination /24 CIDR for cross-subnet migration")
+    ap.add_argument("--avoid-ips", default="", help="Optional comma-separated IPs to avoid allocating (e.g. stale RU protocol assignments)")
     ap.add_argument("--skip-pre", action="store_true")
     args = ap.parse_args()
+    avoid_ips = {x.strip() for x in args.avoid_ips.split(",") if x.strip()}
 
     client = C.KaopuClient()
 
@@ -147,13 +149,17 @@ EOF"""
         bwp = C.wait_until(f"BWP ready {old_ip}", wait_bwp_ready, timeout=240)
         if C.bwp_entry(bwp, old_eip) is not None:
             time.sleep(2)
-            for att in range(10):
+            for att in range(15):
                 try:
                     client.call("RemoveBandwidthPackageIp", {"BwpUUID": bwp_id, "EipUUID": old_eip})
                     break
                 except C.ApiError as ae:
-                    if ae.code == "IncorrectEipStatus" and att < 9:
+                    if ae.code == "IncorrectEipStatus" and att < 14:
                         time.sleep(4)
+                        continue
+                    if ae.code == "InvalidBwpIpFrequently" and att < 14:
+                        print(f"{tag} BWP remove cooldown ({ae.code}), sleeping 25s ({att+1}/15)...", flush=True)
+                        time.sleep(25)
                         continue
                     raise
             def removed():
@@ -241,7 +247,7 @@ EOF"""
                 "active_allocations": [],
                 "retired_batches": [],
             }
-        used = set(reg["allocated_ips"])
+        used = set(reg["allocated_ips"]) | avoid_ips
         avail = []
         for _av_try in range(4):
             avail_res = client.call(

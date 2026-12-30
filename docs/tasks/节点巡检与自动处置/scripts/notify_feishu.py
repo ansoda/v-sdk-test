@@ -40,9 +40,12 @@ SECRET_CANDIDATES = (
 STATE_FILE = os.path.join(TASK_DIR, "state", "feishu_dedupe_state.json")
 
 LEVEL_META = {
-    "P0": {"icon": "🔴", "tag": "P0 严重告警", "template": "red"},
-    "P1": {"icon": "🟠", "tag": "P1 重要告警", "template": "orange"},
-    "RESOLVED": {"icon": "🟢", "tag": "已恢复", "template": "green"},
+    "P0": {"icon": "🔴", "tag": "P0 严重告警", "template": "red", "tag_color": "red"},
+    "P1": {"icon": "🟠", "tag": "P1 重要告警", "template": "orange", "tag_color": "orange"},
+    "WARN": {"icon": "🟡", "tag": "需关注", "template": "yellow", "tag_color": "yellow"},
+    "RESOLVED": {"icon": "🟢", "tag": "已恢复", "template": "green", "tag_color": "green"},
+    "OK": {"icon": "🟢", "tag": "全网健康", "template": "green", "tag_color": "green"},
+    "INFO": {"icon": "📊", "tag": "整点播报", "template": "blue", "tag_color": "blue"},
 }
 
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$")
@@ -111,7 +114,7 @@ def make_feishu_table(headers, rows_cells, alignments=None, table_idx=1):
         "tag": "table",
         "element_id": f"tbl_{table_idx}",
         "page_size": max(1, min(len(rows), 10)),
-        "row_height": "low",
+        "row_height": "middle",
         "freeze_first_column": True,
         "header_style": {
             "text_align": "left",
@@ -180,7 +183,7 @@ def parse_body_to_v2_elements(body_text, table_start_idx=1, max_tables=5):
 
 
 def build_kv_column_sets(kv_pairs):
-    """Render KEY=VALUE pairs as 2-column grey KPI column_set rows."""
+    """Render KEY=VALUE (or KEY=Main;;Sub) pairs as 2-column grey KPI column_set rows."""
     if not kv_pairs:
         return []
     elements = []
@@ -188,6 +191,11 @@ def build_kv_column_sets(kv_pairs):
         chunk = kv_pairs[idx : idx + 2]
         cols = []
         for k, v in chunk:
+            if ";;" in v:
+                main_v, sub_v = [x.strip() for x in v.split(";;", 1)]
+                content = f"<font color='grey'>{k}</font>\n{main_v}\n<font color='grey'>{sub_v}</font>"
+            else:
+                content = f"<font color='grey'>{k}</font>\n**{v}**"
             cols.append(
                 {
                     "tag": "column",
@@ -195,7 +203,7 @@ def build_kv_column_sets(kv_pairs):
                     "weight": 1,
                     "vertical_align": "top",
                     "elements": [
-                        {"tag": "markdown", "content": f"**{k}**\n{v}"}
+                        {"tag": "markdown", "content": content}
                     ],
                 }
             )
@@ -240,14 +248,23 @@ def build_explicit_tables(table_specs, start_idx=1, max_tables=5):
     return elements, count
 
 
-def build_card_v2_payload(level, title, subtitle, kv_pairs, body, table_specs):
+def build_card_v2_payload(level, title, subtitle, kv_pairs, body, table_specs, header_tag="", no_level_prefix=False, footer=""):
     meta = LEVEL_META[level]
+    full_title = title if no_level_prefix else f"{meta['icon']} [{meta['tag']}] {title}"
     header = {
-        "title": {"tag": "plain_text", "content": f"{meta['icon']} [{meta['tag']}] {title}"},
+        "title": {"tag": "plain_text", "content": full_title},
         "template": meta["template"],
     }
     if subtitle:
         header["subtitle"] = {"tag": "plain_text", "content": subtitle}
+    if header_tag:
+        header["text_tag_list"] = [
+            {
+                "tag": "text_tag",
+                "text": {"tag": "plain_text", "content": header_tag},
+                "color": meta.get("tag_color", "neutral"),
+            }
+        ]
 
     elements = []
     kv_els = build_kv_column_sets(kv_pairs)
@@ -266,6 +283,10 @@ def build_card_v2_payload(level, title, subtitle, kv_pairs, body, table_specs):
     if body.strip():
         b_els, _ = parse_body_to_v2_elements(body, table_start_idx=tbl_used + 1, max_tables=max(0, 5 - tbl_used))
         elements.extend(b_els)
+
+    if footer:
+        elements.append({"tag": "hr"})
+        elements.append({"tag": "markdown", "content": f"<font color='grey'>{footer}</font>"})
 
     return {
         "msg_type": "interactive",
@@ -374,7 +395,10 @@ def main():
     ap.add_argument("--body", default="")
     ap.add_argument("--kv", action="append", default=[], help="Repeatable KEY=VALUE KPI badge")
     ap.add_argument("--table-json", default="", help="Optional JSON array of {title, headers, rows, alignments}")
-    ap.add_argument("--level", default="P1", choices=["P0", "P1", "RESOLVED"])
+    ap.add_argument("--level", default="P1", choices=["P0", "P1", "WARN", "RESOLVED", "OK", "INFO"])
+    ap.add_argument("--header-tag", default="", help="Optional Card 2.0 header pill tag")
+    ap.add_argument("--no-level-prefix", action="store_true", help="Do not prepend [LEVEL] prefix to Card 2.0 title")
+    ap.add_argument("--footer", default="", help="Optional grey footer note at bottom of Card 2.0")
     ap.add_argument("--format", default="card", choices=["card", "text"])
     ap.add_argument("--dedupe-key", default="")
     ap.add_argument("--cooldown-sec", type=int, default=1800)
@@ -390,7 +414,20 @@ def main():
         candidates = [("text", build_text_payload(args.level, args.title, args.subtitle, kv_pairs, args.body, table_specs))]
     else:
         candidates = [
-            ("card_v2", build_card_v2_payload(args.level, args.title, args.subtitle, kv_pairs, args.body, table_specs)),
+            (
+                "card_v2",
+                build_card_v2_payload(
+                    args.level,
+                    args.title,
+                    args.subtitle,
+                    kv_pairs,
+                    args.body,
+                    table_specs,
+                    header_tag=args.header_tag,
+                    no_level_prefix=args.no_level_prefix,
+                    footer=args.footer,
+                ),
+            ),
             ("card_v1", build_card_v1_payload(args.level, args.title, args.subtitle, kv_pairs, args.body, table_specs)),
             ("text", build_text_payload(args.level, args.title, args.subtitle, kv_pairs, args.body, table_specs)),
         ]

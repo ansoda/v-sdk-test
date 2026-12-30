@@ -1,0 +1,44 @@
+{
+  "217.216.231.0/24|AS218616": {
+    "cidr": "217.216.231.0/24",
+    "asn": "218616",
+    "cloud": "zenlayer",
+    "region": "法兰克福",
+    "status": "valid",
+    "roas": [
+      {
+        "origin": "218616",
+        "prefix": "217.216.231.0/24",
+        "validity": "valid",
+        "max_length": 24
+      },
+      {
+        "origin": "834",
+        "prefix": "217.216.224.0/20",
+        "validity": "invalid_asn",
+        "max_length": 24
+      }
+    ],
+    "checked_at": "2026-12-29 17:03:23 CST",
+    "notified_valid": true,
+    "notified_at": "2026-12-29 17:03:23 CST"
+  },
+  "147.90.69.0/24|AS218661": {
+    "cidr": "147.90.69.0/24",
+    "asn": "218661",
+    "cloud": "zenlayer",
+    "region": "法兰克福",
+    "status": "valid",
+    "roas": [
+      {
+        "origin": "218661",
+        "prefix": "147.90.69.0/24",
+        "validity": "valid",
+        "max_length": 24
+      }
+    ],
+    "checked_at": "2026-12-29 16:35:24 CST",
+    "notified_valid": true,
+    "notified_at": "2026-12-29 16:35:24 CST"
+  }
+}

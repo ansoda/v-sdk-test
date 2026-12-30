@@ -13,6 +13,7 @@ import concurrent.futures
 import json
 import math
 import os
+import statistics
 import subprocess
 import sys
 import time
@@ -153,14 +154,14 @@ def main():
 
     bi_body = f"""
 now_ts = int(time.time())
-nodes_r = q("SELECT id, server, port, delivery_mode, status, health, conns_num, COALESCE(physical_load,0), COALESCE(country_code,''), COALESCE(city_name,''), UNIX_TIMESTAMP()-last_beat_at FROM nodes WHERE ({pair_conds}) AND status=10 ORDER BY last_beat_at ASC")
+nodes_r = q("SELECT id, server, port, delivery_mode, status, health, conns_num, COALESCE(physical_load,0), COALESCE(country_code,''), COALESCE(city_name,''), UNIX_TIMESTAMP()-last_beat_at, UNIX_TIMESTAMP()-created_at FROM nodes WHERE ({pair_conds}) AND status=10 ORDER BY last_beat_at ASC")
 nodes = {{}}
 id_to_ip = {{}}
 for r in nodes_r:
     nid = int(r[0]); srv = r[1]
     if srv in nodes:
         id_to_ip.pop(nodes[srv]["id"], None)
-    nodes[srv] = {{"id": nid, "port": int(r[2]), "mode": r[3], "status": int(r[4]), "health": int(r[5]), "conns": int(r[6] or 0), "load": float(r[7] or 0), "cc": r[8], "city": r[9], "age": int(r[10] or 0)}}
+    nodes[srv] = {{"id": nid, "port": int(r[2]), "mode": r[3], "status": int(r[4]), "health": int(r[5]), "conns": int(r[6] or 0), "load": float(r[7] or 0), "cc": r[8], "city": r[9], "age": int(r[10] or 0), "uptime_s": int(r[11] or 0)}}
     id_to_ip[nid] = srv
 
 def q_asn(win):
@@ -195,7 +196,7 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
     live_cnt = len(nodes)
     h10_cnt = sum(1 for v in nodes.values() if v["health"] == 10)
     tot_conns = sum(v["conns"] for v in nodes.values())
-    print(f"=== ZENLAYER {n_total}-VM MONITOR (FRA 4C8G: 20x PROD + 10x 5-Arm A/B) @ {C.cst_now()} ===")
+    print(f"=== ZENLAYER {n_total}-VM MONITOR (FRA 4C8G: B2 + 4-Arm A/B) @ {C.cst_now()} ===")
     print(f"LIVE: {live_cnt}/{n_total} | HEALTHY(h=10): {h10_cnt}/{n_total} | TOTAL_CONNS: {tot_conns:,}")
 
     def fmt_win(label, t):
@@ -227,12 +228,29 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
               f"15m={fmt_r(rate(t15['n'],t15['f']))}(N={t15['n']:5d} iOS={fmt_r(rate(t15['ios_n'],t15['ios_f']))} And={fmt_r(rate(t15['and_n'],t15['and_f']))} ms={ms15:3.0f}) | "
               f"60m={fmt_r(rate(t60['n'],t60['f']))}(N={t60['n']:6d})")
 
-    # Flag any unhealthy or <80% node
+    # Flag any unhealthy, <80%, or silent-drain (survivor-bias) node
     alerts = []
+    silent_drain = []
+    arm_live_nodes = defaultdict(list)
+    for ip in ips:
+        nd = nodes.get(ip)
+        if nd and nd["health"] == 10:
+            arm = nodes_meta[ip].get("arm") or "PROD-B2-gRPC-2083"
+            arm_live_nodes[arm].append((ip, nd["conns"], by60[ip]["n"], by15[ip]["n"]))
+
+    arm_medians = {}
+    for arm, items in arm_live_nodes.items():
+        if len(items) >= 4:
+            arm_medians[arm] = (
+                statistics.median([x[1] for x in items]),
+                statistics.median([x[2] for x in items]),
+                statistics.median([x[3] for x in items]),
+            )
+
     for ip in ips:
         meta = nodes_meta[ip]
         nm = meta["name"]
-        arm = meta.get("arm", "-")
+        arm = meta.get("arm") or "PROD-B2-gRPC-2083"
         nd = nodes.get(ip)
         if not nd or nd["health"] != 10:
             alerts.append(f"  🔴 {ip:<15s} {nm:<18s} [{arm}] DOWN/UNHEALTHY ({nd})")
@@ -241,12 +259,31 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
         r60, r15 = rate(b60["n"], b60["f"]), rate(b15["n"], b15["f"])
         if (b60["n"] >= 30 and r60 < 80.0) or (b15["n"] >= 30 and r15 < 80.0):
             alerts.append(f"  🟡 {ip:<15s} {nm:<18s} [{arm}] 1h={r60:5.1f}%(N={b60['n']}) 15m={r15:5.1f}%(N={b15['n']}) conns={nd['conns']}")
+        if nd.get("uptime_s", 99999) < 10800:
+            continue
+        if arm in arm_medians:
+            med_c, med_n60, med_n15 = arm_medians[arm]
+            c_ratio = (nd["conns"] / med_c) if med_c > 0 else 1.0
+            n60_ratio = (b60["n"] / med_n60) if med_n60 > 0 else 1.0
+            if (b15["n"] == 0 and med_n15 >= 50) or (med_c >= 500 and med_n60 >= 300 and c_ratio < 0.20 and n60_ratio < 0.20):
+                silent_drain.append(
+                    f"  🟣 {ip:<15s} {nm:<18s} [{arm}] Conns={nd['conns']}({c_ratio*100:4.1f}% med {med_c:.0f}) 1hN={b60['n']}({n60_ratio*100:4.1f}% med {med_n60:.0f}) 15mN={b15['n']} 1h={fmt_r(r60)}"
+                )
+        elif b60["n"] == 0 or (nd["conns"] < 100 and b15["n"] == 0):
+            silent_drain.append(
+                f"  🟣 {ip:<15s} {nm:<18s} [{arm}] Conns={nd['conns']} 1hN={b60['n']} 15mN={b15['n']} (zero/near-zero traffic)"
+            )
+
     if alerts:
         print("--- ⚠️ ZENLAYER ALERTS (health!=10 or <80%) ---")
         for a in alerts:
             print(a)
     else:
         print(f"--- 🟢 ZENLAYER ALERTS: NONE (all {n_total} healthy & >=80%) ---")
+    if silent_drain:
+        print(f"--- 🟣 ZENLAYER SILENT DRAIN / SURVIVOR-BIAS WATCH ({len(silent_drain)}) ---")
+        for s in silent_drain:
+            print(s)
 
     # CPU / MEM / BW
     sys_rows = []
@@ -291,7 +328,7 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
     tr_map = {r[0]: int(r[1]) for r in data["tr_ip"]}
     t16 = time.monotonic()
     probe_args = [(ip, int(nodes_meta[ip].get("port", 2083))) for ip in ips]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=25) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=35) as ex:
         res16 = list(ex.map(probe_16kb_one, probe_args))
     ok16 = [(ip, v) for ip, v, err in res16 if v is not None]
     err16 = [(ip, err) for ip, v, err in res16 if v is None]
@@ -304,9 +341,9 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
         r_all = 100.0 * (lt16 + fin_lt16) / denom_all
         r_gt100 = 100.0 * gt100 / max(est, 1)
         est_rates.append(r_est); all_rates.append(r_all); gt100_rates.append(r_gt100)
-        if est >= 30 and ((r_all >= 25.0 and r_gt100 < 12.0) or (r_est >= 20.0 and mss128 / max(est, 1) >= 0.15)):
+        if est >= 30 and r_est >= 12.0 and ((r_all >= 25.0 and r_gt100 < 12.0) or (r_est >= 20.0 and mss128 / max(est, 1) >= 0.15)):
             crit16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
-        elif est >= 30 and r_all >= 15.0 and r_gt100 < 15.0:
+        elif est >= 30 and r_est >= 8.0 and r_all >= 15.0 and r_gt100 < 15.0:
             warn16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
     med_e = pct(est_rates, 50); med_a = pct(all_rates, 50); p90_a = pct(all_rates, 90); max_a = max(all_rates, default=0.0)
     med_g = pct(gt100_rates, 50)

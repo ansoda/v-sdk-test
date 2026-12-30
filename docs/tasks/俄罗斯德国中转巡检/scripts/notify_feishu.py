@@ -66,13 +66,18 @@ def atomic_write_json(path, data):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Send RU-DE-BI relay major-incident alert or recovery closure to Feishu.")
-    ap.add_argument("--title", required=True, help="Short incident title (without prefix)")
-    ap.add_argument("--body", required=True, help="Multi-line incident details")
-    ap.add_argument("--level", default="P0", choices=["P0", "P1", "RESOLVED"])
-    ap.add_argument("--dedupe-key", default="", help="Optional dedupe/closure key (e.g. game-de-5xx, ru-de-bw)")
-    ap.add_argument("--cooldown-sec", type=int, default=1800, help="Cooldown seconds for repeated alerts with same dedupe-key")
+    ap = argparse.ArgumentParser(description="Send RU-DE-BI relay alerts or rich status cards to Feishu.")
+    ap.add_argument("--title", default="", help="Short title (without prefix; required unless --card-json)")
+    ap.add_argument("--body", default="", help="Multi-line markdown/text details (required unless --card-json)")
+    ap.add_argument("--card-json", default="", help="Path to Feishu interactive card JSON file, or '-' for stdin")
+    ap.add_argument("--level", default="P0", choices=["P0", "P1", "RESOLVED", "STATUS"])
+    ap.add_argument("--dedupe-key", default="", help="Optional dedupe/closure key (e.g. game-de-5xx, hourly-status)")
+    ap.add_argument("--cooldown-sec", type=int, default=1800, help="Cooldown seconds for repeated sends with same dedupe-key")
+    ap.add_argument("--force", action="store_true", help="Bypass cooldown check (use only when explicitly requested)")
     args = ap.parse_args()
+
+    if not args.card_json and (not args.title or not args.body):
+        ap.error("Provide either --card-json or both --title and --body")
 
     webhook, src = resolve_webhook()
     secret = os.environ.get("FEISHU_SIGN_SECRET", "").strip()
@@ -93,22 +98,45 @@ def main():
                 dedupe_state = json.load(f)
         except Exception:
             dedupe_state = {}
-        if args.level != "RESOLVED":
+        if args.level != "RESOLVED" and not args.force:
             last = int(dedupe_state.get(args.dedupe_key, 0))
             if now - last < args.cooldown_sec:
                 print(f"FEISHU_SKIPPED_COOLDOWN ({now - last}s < {args.cooldown_sec}s)")
                 return
 
-    prefix = {
-        "P0": "【严重告警｜RU-DE-BI 中转链路】",
-        "P1": "【重要告警｜RU-DE-BI 中转链路】",
-        "RESOLVED": "【已恢复｜RU-DE-BI 中转链路】",
-    }[args.level]
-    text = f"{prefix}{args.title}\n{args.body}"
-    payload = {
-        "msg_type": "text",
-        "content": {"text": text},
-    }
+    if args.card_json:
+        if args.card_json == "-":
+            card = json.load(sys.stdin)
+        else:
+            with open(args.card_json, "r", encoding="utf-8") as f:
+                card = json.load(f)
+        payload = {
+            "msg_type": "interactive",
+            "card": card,
+        }
+        alert_title = args.title or card.get("header", {}).get("title", {}).get("content", args.level)
+    else:
+        style = {
+            "P0": ("red", "🚨 严重告警｜RU-DE-BI 中转链路"),
+            "P1": ("orange", "⚠️ 重要告警｜RU-DE-BI 中转链路"),
+            "RESOLVED": ("green", "✅ 已恢复｜RU-DE-BI 中转链路"),
+            "STATUS": ("green", "📊 状态播报｜RU-DE-BI 中转链路"),
+        }[args.level]
+        card = {
+            "config": {"wide_screen_mode": True, "enable_forward": True},
+            "header": {
+                "template": style[0],
+                "title": {"tag": "plain_text", "content": f"{style[1]} · {args.title}"},
+            },
+            "elements": [
+                {"tag": "markdown", "content": args.body},
+            ],
+        }
+        payload = {
+            "msg_type": "interactive",
+            "card": card,
+        }
+        alert_title = args.title
     if secret:
         ts = str(now)
         payload["timestamp"] = ts
@@ -131,10 +159,14 @@ def main():
         if args.level == "RESOLVED":
             dedupe_state.pop(args.dedupe_key, None)
         else:
+            if args.dedupe_key.startswith("hourly-status-"):
+                for k in list(dedupe_state.keys()):
+                    if k.startswith("hourly-status-") or k == "hourly-status":
+                        dedupe_state.pop(k, None)
             dedupe_state[args.dedupe_key] = now
         atomic_write_json(DEDUPE_STATE_FILE, dedupe_state)
 
-        if os.path.exists(PATROL_STATE_FILE):
+        if args.level != "STATUS" and os.path.exists(PATROL_STATE_FILE):
             try:
                 with open(PATROL_STATE_FILE, "r", encoding="utf-8") as f:
                     pstate = json.load(f)
@@ -144,7 +176,7 @@ def main():
                 else:
                     alerts[args.dedupe_key] = {
                         "level": args.level,
-                        "title": args.title,
+                        "title": alert_title,
                         "sent_epoch": now,
                         "sent_utc": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(now)),
                     }
