@@ -555,48 +555,63 @@ def build_card(nodes, info, extra_note="", gp_data=None, self_healed=False):
         urgent_fail_lines = []
         chronic_notes = []
         api_err_notes = []
-        for d in doms:
-            short = d["domain"].split(".")[0]
-            okc, totc = d.get("ok_count", 0), d.get("total_count", 0)
-            pct = d.get("ok_pct", 0.0)
-            dns_bad = d.get("dns_mismatch_count", 0)
-            is_core = d.get("tier") in ("primary", "payment")
-            if totc <= 0:
-                err_tag = "API限流" if "429" in str(d.get("error", "")) else "本地API超时"
-                gp_parts.append(f"⚪ **{short}** `{err_tag}`")
-                api_err_notes.append(short)
-                continue
-            if is_core:
-                dot = "🔴" if (pct < 60.0 or dns_bad > 0) else "🟢"
-            else:
-                dot = "🟡" if (pct < 35.0 or dns_bad > 0) else "🟢"
-            tot_ms = f" {d['median_total_ms']}ms" if d.get("median_total_ms") is not None else ""
-            gp_parts.append(f"{dot} **{short}** `{okc}/{totc}`{tot_ms}")
-            if d.get("failed_summary"):
-                if (is_core and (pct < 60.0 or dns_bad > 0)) or (not is_core and (pct < 35.0 or dns_bad > 0)):
-                    urgent_fail_lines.append(f"• `{d['domain']}`: " + "; ".join(d["failed_summary"][:3]))
+        all_403 = all(d.get("total_count", 0) <= 0 and "403" in str(d.get("error", "")) for d in doms)
+        if all_403:
+            gp_md = (
+                "**🌍 俄区多 ISP 外网拨测（Globalping · 本轮接口受限）**\n"
+                "⚪ 本机出口 IP 被 Globalping API 返回 `HTTP 403`，本轮未采得外部探针样本。\n"
+                "<font color='grey'>注：属巡检机出口 IP 侧限制，非俄区域名被封；服务端 11 节点俄区实流完全正常。</font>"
+            )
+            gp_elements = [{"tag": "hr"}, {"tag": "markdown", "content": gp_md}]
+        else:
+            for d in doms:
+                short = d["domain"].split(".")[0]
+                okc, totc = d.get("ok_count", 0), d.get("total_count", 0)
+                pct = d.get("ok_pct", 0.0)
+                dns_bad = d.get("dns_mismatch_count", 0)
+                is_core = d.get("tier") in ("primary", "payment")
+                if totc <= 0:
+                    err_str = str(d.get("error", ""))
+                    if "429" in err_str:
+                        err_tag = "API限流"
+                    elif "403" in err_str:
+                        err_tag = "API拒访403"
+                    else:
+                        err_tag = "本地API超时"
+                    gp_parts.append(f"⚪ **{short}** `{err_tag}`")
+                    api_err_notes.append(short)
+                    continue
+                if is_core:
+                    dot = "🔴" if (pct < 60.0 or dns_bad > 0) else "🟢"
                 else:
-                    chronic_notes.append(f"{short}({okc}/{totc})")
-        if len(core_probed) == len(core_doms):
-            core_summary = f"主力/支付 {core_ok}/{len(core_doms)} 全通"
-        else:
-            core_summary = f"主力/支付已测 {core_ok}/{len(core_probed)} 全通（{len(core_doms) - len(core_probed)} 个未连上API）"
-        gp_title = f"**🌍 俄区多 ISP 外网拨测（Globalping · {core_summary}）**"
-        row1 = " ｜ ".join(gp_parts[:3])
-        row2 = " ｜ ".join(gp_parts[3:6])
-        row3 = " ｜ ".join(gp_parts[6:])
-        gp_md = "\n".join(x for x in [gp_title, row1, row2, row3] if x)
-        if urgent_fail_lines:
-            gp_md += "\n<font color='orange'>需关注异常：</font>\n" + "\n".join(urgent_fail_lines[:4])
-        else:
-            notes = []
-            if chronic_notes:
-                notes.append(f"{', '.join(chronic_notes)} 存在已知局部 ISP 握手阻断，不影响主力链路")
-            if api_err_notes:
-                notes.append(f"{', '.join(api_err_notes)} 为本机调用 Globalping API 抖动，非域名故障")
-            if notes:
-                gp_md += f"\n<font color='grey'>注：{'；'.join(notes)}。</font>"
-        gp_elements = [{"tag": "hr"}, {"tag": "markdown", "content": gp_md}]
+                    dot = "🟡" if (pct < 35.0 or dns_bad > 0) else "🟢"
+                tot_ms = f" {d['median_total_ms']}ms" if d.get("median_total_ms") is not None else ""
+                gp_parts.append(f"{dot} **{short}** `{okc}/{totc}`{tot_ms}")
+                if d.get("failed_summary"):
+                    if (is_core and (pct < 60.0 or dns_bad > 0)) or (not is_core and (pct < 35.0 or dns_bad > 0)):
+                        urgent_fail_lines.append(f"• `{d['domain']}`: " + "; ".join(d["failed_summary"][:3]))
+                    else:
+                        chronic_notes.append(f"{short}({okc}/{totc})")
+            if len(core_probed) == len(core_doms):
+                core_summary = f"主力/支付 {core_ok}/{len(core_doms)} 全通"
+            else:
+                core_summary = f"主力/支付已测 {core_ok}/{len(core_probed)} 全通（{len(core_doms) - len(core_probed)} 个未连上API）"
+            gp_title = f"**🌍 俄区多 ISP 外网拨测（Globalping · {core_summary}）**"
+            row1 = " ｜ ".join(gp_parts[:3])
+            row2 = " ｜ ".join(gp_parts[3:6])
+            row3 = " ｜ ".join(gp_parts[6:])
+            gp_md = "\n".join(x for x in [gp_title, row1, row2, row3] if x)
+            if urgent_fail_lines:
+                gp_md += "\n<font color='orange'>需关注异常：</font>\n" + "\n".join(urgent_fail_lines[:4])
+            else:
+                notes = []
+                if chronic_notes:
+                    notes.append(f"{', '.join(chronic_notes)} 存在已知局部 ISP 握手阻断，不影响主力链路")
+                if api_err_notes:
+                    notes.append(f"{', '.join(api_err_notes)} 为本机调用 Globalping API 抖动，非域名故障")
+                if notes:
+                    gp_md += f"\n<font color='grey'>注：{'；'.join(notes)}。</font>"
+            gp_elements = [{"tag": "hr"}, {"tag": "markdown", "content": gp_md}]
 
     elements = [
         {

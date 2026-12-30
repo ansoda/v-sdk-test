@@ -2200,3 +2200,9 @@
 {"ts": "2026-12-31 05:56:05 CST", "round": 2200, "live": 123, "conns": 460206, "offline": 0, "blackholes": [], "weak": ["109.64.216.30", "79.183.217.50"], "cold": 0, "healthy": 121}
 {"ts": "2026-12-31 06:06:18 CST", "round": 2201, "live": 123, "conns": 408457, "offline": 0, "blackholes": [], "weak": ["109.64.216.30", "79.183.217.50"], "cold": 0, "healthy": 121}
 {"ts": "2026-12-31 06:16:05 CST", "round": 2202, "live": 123, "conns": 366605, "offline": 0, "blackholes": [], "weak": ["109.64.216.30", "79.183.217.50"], "cold": 0, "healthy": 121}
+{"ts": "2026-12-31 06:26:09 CST", "round": 2203, "live": 123, "conns": 370831, "offline": 0, "blackholes": [], "weak": [], "cold": 0, "healthy": 123}
+{"ts": "2026-12-31 06:36:06 CST", "round": 2204, "live": 123, "conns": 325212, "offline": 0, "blackholes": [], "weak": [], "cold": 0, "healthy": 123}
+{"ts": "2026-12-31 06:46:06 CST", "round": 2205, "live": 123, "conns": 286833, "offline": 0, "blackholes": ["79.183.217.71"], "weak": [], "cold": 0, "healthy": 122}
+{"ts": "2026-12-31 06:56:06 CST", "round": 2206, "live": 123, "conns": 259312, "offline": 0, "blackholes": [], "weak": [], "cold": 0, "healthy": 123}
+{"ts": "2026-12-31 07:06:09 CST", "round": 2207, "live": 123, "conns": 234835, "offline": 0, "blackholes": [], "weak": [], "cold": 0, "healthy": 123}
+{"ts": "2026-12-31 07:16:06 CST", "round": 2208, "live": 123, "conns": 278821, "offline": 0, "blackholes": [], "weak": [], "cold": 0, "healthy": 123}
