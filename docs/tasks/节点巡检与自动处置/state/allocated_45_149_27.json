@@ -2,11 +2,11 @@
   "cidr": "45.149.27.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-30 11:01:09 CST",
+  "updated_at": "2026-12-31 04:52:15 CST",
   "policy": "Append-only registry of all 45.149.27.* IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 212,
+  "allocated_count": 213,
   "active_count": 10,
-  "retired_count": 202,
+  "retired_count": 203,
   "allocated_ips": [
     "45.149.27.4",
     "45.149.27.5",
@@ -207,6 +207,7 @@
     "45.149.27.233",
     "45.149.27.234",
     "45.149.27.235",
+    "45.149.27.236",
     "45.149.27.237",
     "45.149.27.238",
     "45.149.27.240",
@@ -254,22 +255,6 @@
       "sni": "-",
       "replaced_ip": "45.149.27.140",
       "rotation_label": "b93-45-b2"
-    },
-    {
-      "ip": "45.149.27.81",
-      "eip_id": "eip-g6001s1i5geo",
-      "instance_id": "ecs-7d001s1hpopz",
-      "instance_name": "game-vsw-1129-16",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-16 16:55:34 CST",
-      "style": "45-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "45.149.27.6",
-      "rotation_label": "45-B2-gRPC-2083"
     },
     {
       "ip": "45.149.27.97",
@@ -369,6 +354,23 @@
       "sni": "-",
       "replaced_ip": "45.149.27.111",
       "rotation_label": "b72-45-b2"
+    },
+    {
+      "ip": "45.149.27.236",
+      "eip_id": "eip-xi001s1ir7fq",
+      "instance_id": "ecs-7d001s1hpopz",
+      "instance_name": "game-vsw-1129-16",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2026-12-31 04:52:15 CST",
+      "style": "45-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "45.149.27.81",
+      "rotation_label": "b123-45-81-bh"
     },
     {
       "ip": "45.149.27.251",
@@ -982,6 +984,14 @@
       "reason": "TSPU_SINGLE_IP_BAN_RU_14PCT_NONRU_95PCT",
       "ips": [
         "45.149.27.234"
+      ]
+    },
+    {
+      "label": "b123-45-81-bh",
+      "retired_at": "2026-12-31 04:52:15 CST",
+      "reason": "RU single-IP TSPU blackhole on 45.149.27.81:2083 (04:45 25.2% iOS 26.7% -> 04:50 0.0%, peers 91-96%, NON_RU 88.5%)",
+      "ips": [
+        "45.149.27.81"
       ]
     }
   ]
