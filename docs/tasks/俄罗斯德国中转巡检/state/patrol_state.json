@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "last_round": 1408,
-  "last_utc": "2026-12-30 16:15:38 UTC",
-  "last_epoch": 1798647338,
+  "last_round": 1412,
+  "last_utc": "2026-12-30 17:15:30 UTC",
+  "last_epoch": 1798650930,
   "kaopu_plan_b_start_utc": "2026-12-14 11:06:00 UTC",
   "kaopu_plan_b_start_epoch": 1797246360,
   "game_ru_zstd_18089": {
-    "snap_epoch": 1798647338,
-    "total_conns": 54141564,
-    "dial_errors": 1107615,
-    "half_close_timeouts": 3730163,
-    "overloaded_conns": 139173,
-    "wire_out_bytes": 1467997154852,
-    "wire_in_bytes": 2333496624228,
-    "raw_out_bytes": 3129691517841,
-    "raw_in_bytes": 4471873880756
+    "snap_epoch": 1798650930,
+    "total_conns": 54383165,
+    "dial_errors": 1125353,
+    "half_close_timeouts": 3762655,
+    "overloaded_conns": 139293,
+    "wire_out_bytes": 1472098307445,
+    "wire_in_bytes": 2340097054414,
+    "raw_out_bytes": 3138413401801,
+    "raw_in_bytes": 4484171467700
   },
   "kaopu_plan_b": {
     "mphmedia.pro": {
-      "total_conns": 4419826,
-      "dial_retries": 30250,
+      "total_conns": 4438382,
+      "dial_retries": 30263,
       "dial_errors": 264,
       "half_close_timeouts": 88772
     },
     "dramamore.click": {
-      "total_conns": 6919631,
-      "dial_retries": 53508,
+      "total_conns": 6939337,
+      "dial_retries": 53509,
       "dial_errors": 1219,
       "half_close_timeouts": 142853
     }
@@ -39,12 +39,5 @@
     "eastframe.click": 0,
     "fastspeed.click": 0
   },
-  "active_alerts": {
-    "ucloud-ru-de-line-degradation": {
-      "level": "P0",
-      "title": "game-ru → game-de 专线持续丢包导致主力连通率骤降",
-      "sent_epoch": 1798647455,
-      "sent_utc": "2026-12-30 16:17:35 UTC"
-    }
-  }
+  "active_alerts": {}
 }
