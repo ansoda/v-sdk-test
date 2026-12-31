@@ -61,16 +61,17 @@ SELECT
   CASE WHEN product_code = {{zcode!r}} THEN 'ZaslonVPN_iOS'
        WHEN product_code IN ({{in_other}}) THEN 'Other_iOS'
        ELSE 'Other_Non_iOS' END AS grp,
-  SUM(CASE WHEN stat_time >= NOW() - INTERVAL 15 MINUTE THEN 1 ELSE 0 END) AS n15,
-  ROUND(100.0 * SUM(CASE WHEN stat_time >= NOW() - INTERVAL 15 MINUTE AND latency > 0 THEN 1 ELSE 0 END)
-        / NULLIF(SUM(CASE WHEN stat_time >= NOW() - INTERVAL 15 MINUTE THEN 1 ELSE 0 END), 0), 2) AS ok15,
-  ROUND(AVG(CASE WHEN stat_time >= NOW() - INTERVAL 15 MINUTE AND latency > 0 THEN latency END), 1) AS ms15,
-  COUNT(*) AS n60,
-  ROUND(100.0 * SUM(CASE WHEN latency > 0 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2) AS ok60,
-  ROUND(AVG(CASE WHEN latency > 0 THEN latency END), 1) AS ms60
-FROM node_latency_stats
-WHERE country = 'RU'
-  AND stat_time >= NOW() - INTERVAL 60 MINUTE
+  SUM(CASE WHEN window_start >= UNIX_TIMESTAMP() - 900 THEN sample_count ELSE 0 END) AS n15,
+  ROUND(100.0 * SUM(CASE WHEN window_start >= UNIX_TIMESTAMP() - 900 THEN (sample_count - b4) ELSE 0 END)
+        / NULLIF(SUM(CASE WHEN window_start >= UNIX_TIMESTAMP() - 900 THEN sample_count ELSE 0 END), 0), 2) AS ok15,
+  ROUND(SUM(CASE WHEN window_start >= UNIX_TIMESTAMP() - 900 THEN sum_ms ELSE 0 END)
+        / NULLIF(SUM(CASE WHEN window_start >= UNIX_TIMESTAMP() - 900 THEN (sample_count - b4) ELSE 0 END), 0), 1) AS ms15,
+  SUM(sample_count) AS n60,
+  ROUND(100.0 * SUM(sample_count - b4) / NULLIF(SUM(sample_count), 0), 2) AS ok60,
+  ROUND(SUM(sum_ms) / NULLIF(SUM(sample_count - b4), 0), 1) AS ms60
+FROM node_client_asn_stats
+WHERE country_code = 'RU'
+  AND window_start >= UNIX_TIMESTAMP() - 3600
 GROUP BY grp;
 ''')
 
@@ -126,7 +127,7 @@ if os.path.exists(p_rpc):
                 continue
             bucket = z_rpc if zcode in ln else o_rpc
             bucket["total"] += 1
-            if '"LineConfig"' in ln and '"bytes_len":0' not in ln:
+            if '"LineConfig":{"len":0' not in ln and '"LineConfig"' in ln:
                 bucket["delivered"] += 1
             m = re.search(r'"line_config":\\{{[^}}]*?"version":(\\d+)', ln)
             v = m.group(1) if m else ""

@@ -52,7 +52,8 @@ def ssh_py_resilient(ip, script, timeout=45):
     for jump in attempts:
         cmd = ["ssh"] + base_opts
         if jump:
-            cmd += ["-J", jump]
+            pc = f"ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -W %h:%p {jump}"
+            cmd += ["-o", f"ProxyCommand={pc}"]
         cmd += [f"root@{ip}", "python3 -"]
         try:
             p = subprocess.run(cmd, input=script, capture_output=True, text=True, timeout=timeout)

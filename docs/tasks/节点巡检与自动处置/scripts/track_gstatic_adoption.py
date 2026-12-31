@@ -23,7 +23,12 @@ import kaopu_common as C
 from rollout_gstatic_local_http import list_all_fleet_vms
 
 HIST_PATH = os.path.join(os.path.dirname(SCRIPT_DIR), "state", "gstatic_adoption_history.json")
-JUMP_FALLBACK = "root@109.64.216.215"
+JUMP_FALLBACKS = (
+    "root@109.64.216.215",
+    "root@79.183.217.23",
+    "root@79.183.217.33",
+    "root@109.64.216.19",
+)
 
 
 def check_ascendup_versions(window_min):
@@ -47,9 +52,9 @@ if os.path.exists(p):
             if ln[:19] < since or "InitService" not in ln:
                 continue
             total += 1
-            if '"LineConfig"' in ln and '"bytes_len":0' not in ln:
+            if '"LineConfig":{{"len":0' not in ln and '"LineConfig"' in ln:
                 delivered += 1
-            m = re.search(r'"line_config":\\{[^}}]*?"version":(\\d+)', ln)
+            m = re.search(r'"line_config":\\{{[^}}]*?"version":(\\d+)', ln)
             v = m.group(1) if m else "none_or_0"
             vers[v] = vers.get(v, 0) + 1
 print(json.dumps({{"since": since, "total_rpc_sampled": total, "delivered_sampled": delivered, "versions": vers}}))
@@ -107,9 +112,14 @@ print(json.dumps({{"g80": g80, "g80_lh": g80_lh, "g80_dir": g80_dir, "cf80": cf8
         "-o", "UserKnownHostsFile=/dev/null",
         "-o", "ConnectTimeout=8",
     ]
-    attempts = [None] + ([JUMP_FALLBACK] if ip != "109.64.216.215" else [])
+    jump = JUMP_FALLBACKS[hash(ip) % len(JUMP_FALLBACKS)]
+    attempts = [None] + ([jump] if f"root@{ip}" != jump else [])
     for jump in attempts:
-        cmd = ["ssh"] + base_opts + (["-J", jump] if jump else []) + [f"root@{ip}", "python3 -"]
+        cmd = ["ssh"] + base_opts
+        if jump:
+            pc = f"ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -W %h:%p {jump}"
+            cmd += ["-o", f"ProxyCommand={pc}"]
+        cmd += [f"root@{ip}", "python3 -"]
         try:
             p = subprocess.run(cmd, input=remote_py, capture_output=True, text=True, timeout=22)
             if p.returncode == 0 and p.stdout.strip():
