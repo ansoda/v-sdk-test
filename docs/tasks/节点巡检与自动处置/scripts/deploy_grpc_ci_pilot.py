@@ -32,6 +32,14 @@ from zenlayer_swap_to_b2 import (
 )
 
 PROFILES = {
+    "b2_grpc_2083": {
+        "port": 2083,
+        "mode": "vless_grpc",
+        "arm": "PROD-B2-gRPC-2083",
+        "style": "ZEN-FRA-B2-gRPC-2083",
+        "fp": "-",
+        "ci": False,
+    },
     "grpc_reality_2083": {
         "port": 2083,
         "mode": "vless_grpc_reality",
@@ -171,7 +179,7 @@ def gen_selfsigned_cert(host):
 
 priv = pub = cert_pem = key_pem = ss_psk = ""
 vless_uuid = ""
-if PROFILE in ("grpc_reality_2083", "grpc_tls_2083", "httpupgrade_tls_2083", "httpupgrade_tls_mux_2083"):
+if PROFILE in ("b2_grpc_2083", "grpc_reality_2083", "grpc_tls_2083", "httpupgrade_tls_2083", "httpupgrade_tls_mux_2083"):
     existing_users = [u for u in (inb.get("users") or []) if isinstance(u, dict) and u.get("uuid")]
     if existing_users:
         for u in existing_users:
@@ -182,7 +190,11 @@ if PROFILE in ("grpc_reality_2083", "grpc_tls_2083", "httpupgrade_tls_2083", "ht
         import uuid as _u
         vless_uuid = str(_u.uuid4())
         inb["users"] = [{{"uuid": vless_uuid}}]
-if PROFILE == "grpc_reality_2083":
+if PROFILE == "b2_grpc_2083":
+    inb["type"] = "vless"
+    inb["tag"] = "vless-in"
+    inb["transport"] = {{"type": "grpc", "service_name": SVC}}
+elif PROFILE == "grpc_reality_2083":
     inb["type"] = "vless"
     inb["tag"] = "vless-in"
     priv, pub = gen_reality_pair()
@@ -302,7 +314,9 @@ for p in ("/etc/sirius/config.outbounds.tmpl.json", "/etc/sirius/config.outbound
             outb["uuid"] = vless_uuid
         for _k in ("flow", "custom_info_required", "tls", "transport", "method", "password", "server_ports", "hop_interval", "up_mbps", "down_mbps", "obfs", "multiplex"):
             outb.pop(_k, None)
-        if PROFILE == "grpc_reality_2083":
+        if PROFILE == "b2_grpc_2083":
+            outb["transport"] = {{"type": "grpc", "service_name": SVC}}
+        elif PROFILE == "grpc_reality_2083":
             outb["custom_info_required"] = True
             outb["transport"] = {{"type": "grpc", "service_name": SVC}}
             outb["tls"] = {{
@@ -468,6 +482,8 @@ def wait_bi_geoip_ru_multi(expected):
     """expected: list of (ip, port, profile_key)"""
     ips = [x[0] for x in expected]
     exp_port = {ip: str(port) for ip, port, _ in expected}
+    exp_mode = {ip: PROFILES[pk]["mode"] for ip, _, pk in expected}
+    exp_ci = {ip: ("true" if PROFILES[pk].get("ci", True) else "false") for ip, _, pk in expected}
     ip_list = ",".join(f"'{x}'" for x in ips)
 
     for attempt in range(24):
@@ -481,7 +497,7 @@ for r in rows:
             parts = ln.split("\t")
             if len(parts) >= 8 and parts[2] == "10" and parts[3] == "10":
                 ip = parts[0]
-                if ip in exp_port and parts[1] == exp_port[ip] and parts[5] == "true":
+                if ip in exp_port and parts[1] == exp_port[ip] and parts[4] == exp_mode[ip] and parts[5] == exp_ci[ip]:
                     ok_ips.add(ip)
         if len(ok_ips) == len(ips):
             print(f"BI_REGISTERED_OK: {len(ok_ips)}/{len(ips)}", flush=True)
@@ -634,7 +650,10 @@ def deploy_zenlayer(targets, recycle_old=True, dry_run=False):
 
     print("=== ZEN STEP 2: UNASSOCIATE OLD EIPS ===", flush=True)
     old_ids = [p["old_eip_id"] for p in plan]
-    zec.call("UnassociateEipAddress", {"eipIds": old_ids})
+    for i in range(0, len(old_ids), 10):
+        zec.call("UnassociateEipAddress", {"eipIds": old_ids[i:i + 10]})
+        if i + 10 < len(old_ids):
+            time.sleep(0.5)
     for _ in range(30):
         time.sleep(2)
         ds = zec.call("DescribeEips", {"eipIds": old_ids})["response"].get("dataSet", [])
@@ -739,7 +758,7 @@ def deploy_zenlayer(targets, recycle_old=True, dry_run=False):
     if udp_ips:
         print(probe_udp_porthop_from_de_neighbor(udp_ips), flush=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=len(plan)) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(plan))) as ex:
         futs = [ex.submit(gp_probe, ip, port) for ip, port in tcp_pairs] + [ex.submit(gp_ping_probe, ip) for ip in udp_ips]
         for fut in futs:
             print(" ", fut.result(), flush=True)
@@ -786,7 +805,7 @@ def deploy_kaopu(targets, batch_label="b103-grpc-ci-pilot", recycle_old=True, dr
             print(f"  {ip}: {fut.result()}", flush=True)
 
     print("=== KAOPU STEP 2: UPDATE PRE-SWAP METADATA IN REGISTRY ===", flush=True)
-    target_map = {ip: (PROFILES[pk], sni) for ip, pk, sni in targets}
+    target_map = {ip: (pk, PROFILES[pk], sni) for ip, pk, sni in targets}
     touched_files = []
     for fn in ("allocated_79_183_217.json", "allocated_109_64_216.json"):
         path = os.path.join(C.STATE_DIR, fn)
@@ -795,9 +814,9 @@ def deploy_kaopu(targets, batch_label="b103-grpc-ci-pilot", recycle_old=True, dr
         changed = False
         for a in reg["active_allocations"]:
             if a["ip"] in target_map:
-                prof, sni = target_map[a["ip"]]
+                pk, prof, sni = target_map[a["ip"]]
                 a["port"] = prof["port"]
-                a["style"] = prof["style"]
+                a["style"] = f"{a['ip'].split('.')[0]}-B2-gRPC-{prof['port']}" if pk == "b2_grpc_2083" else prof["style"]
                 a["fp"] = prof["fp"]
                 a["sni"] = sni
                 changed = True
@@ -814,10 +833,15 @@ def deploy_kaopu(targets, batch_label="b103-grpc-ci-pilot", recycle_old=True, dr
     if avoid_set:
         print(f"  [RU assignment guard] avoiding {len(avoid_set)} IPs with conflicting RU delivery_mode", flush=True)
     swap_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "swap_eip_keep_config.py")
+    swap_reason = (
+        "Switch AB pilot back to mainline B2 (vless_grpc:2083)"
+        if all(pk == "b2_grpc_2083" for _, pk, _ in targets)
+        else "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)"
+    )
     cmd = [
         sys.executable, swap_script,
         "--label", batch_label,
-        "--reason", "Deploy gRPC+custom_info_required pilot (Plan A REALITY + Plan B TLS)",
+        "--reason", swap_reason,
         "--skip-pre",
     ]
     if avoid_set:
@@ -901,7 +925,7 @@ def deploy_kaopu(targets, batch_label="b103-grpc-ci-pilot", recycle_old=True, dr
         print(probe_from_de_neighbor_ports(tcp_pairs), flush=True)
     if udp_ips:
         print(probe_udp_porthop_from_de_neighbor(udp_ips), flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(tcp_pairs) + len(udp_ips))) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, max(1, len(tcp_pairs) + len(udp_ips)))) as ex:
         futs = [ex.submit(gp_probe, ip, port) for ip, port in tcp_pairs] + [ex.submit(gp_ping_probe, ip) for ip in udp_ips]
         for fut in futs:
             print(" ", fut.result(), flush=True)

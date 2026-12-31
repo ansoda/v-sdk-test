@@ -194,14 +194,25 @@ def gp_probe(ip, port=2083):
         "locations": [{"country": "RU", "limit": 8}, {"country": "DE", "limit": 2}],
         "measurementOptions": {"protocol": "TCP", "port": port, "packets": 3},
     }).encode()
-    req = urllib.request.Request("https://api.globalping.io/v1/measurements", data=body, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=20) as r:
-        mid = json.loads(r.read().decode())["id"]
+    mid = None
+    for _att in range(4):
+        try:
+            req = urllib.request.Request("https://api.globalping.io/v1/measurements", data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=20) as r:
+                mid = json.loads(r.read().decode())["id"]
+            break
+        except Exception:
+            if _att == 3:
+                raise
+            time.sleep(2 * (_att + 1))
     for _ in range(15):
         time.sleep(2)
-        greq = urllib.request.Request(f"https://api.globalping.io/v1/measurements/{mid}", headers=headers)
-        with urllib.request.urlopen(greq, timeout=20) as r:
-            d = json.loads(r.read().decode())
+        try:
+            greq = urllib.request.Request(f"https://api.globalping.io/v1/measurements/{mid}", headers=headers)
+            with urllib.request.urlopen(greq, timeout=20) as r:
+                d = json.loads(r.read().decode())
+        except Exception:
+            continue
         if d.get("status") != "in-progress":
             ru_ok = ru_tot = de_ok = de_tot = 0
             fails = []

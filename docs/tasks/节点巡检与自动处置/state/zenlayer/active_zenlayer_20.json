@@ -4,7 +4,7 @@
   "city": "Frankfurt",
   "spec": "4C8G (z2a)",
   "protocol": "vless_grpc (60x FRA 4C8G: 56x PROD B2 + 2x AB-A + 2x AB-B)",
-  "updated_at": "2026-12-29 21:02:39 CST",
+  "updated_at": "2026-12-31 06:43:19 CST",
   "active_count": 60,
   "nodes": [
     {
@@ -340,35 +340,35 @@
     {
       "name": "sirius-20261229-1",
       "instance_id": "1851199075563875425",
-      "ip": "79.183.123.63",
+      "ip": "79.183.123.22",
       "private_ip": "10.130.49.19",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.php.net"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-2",
       "instance_id": "1851199075563875681",
-      "ip": "79.183.123.252",
+      "ip": "79.183.123.36",
       "private_ip": "10.130.49.18",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.mercedes-benz.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-3",
       "instance_id": "1851199075563875937",
-      "ip": "79.183.123.248",
+      "ip": "79.183.123.169",
       "private_ip": "10.130.49.17",
       "port": 2083,
-      "style": "AB-F-gRPC-TLS-2083",
-      "arm": "AB-F-gRPC-TLS-2083",
-      "mode": "vless_grpc_tls",
-      "sni": "www.mercedes-benz.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-4",
@@ -406,13 +406,13 @@
     {
       "name": "sirius-20261229-7",
       "instance_id": "1851199075563876961",
-      "ip": "79.183.123.153",
+      "ip": "79.183.123.214",
       "private_ip": "10.130.49.14",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.eventbrite.co.uk"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-8",
@@ -428,13 +428,13 @@
     {
       "name": "sirius-20261229-9",
       "instance_id": "1851199075563877473",
-      "ip": "79.183.123.18",
+      "ip": "79.183.123.95",
       "private_ip": "10.130.49.11",
       "port": 2083,
-      "style": "AB-F-gRPC-TLS-2083",
-      "arm": "AB-F-gRPC-TLS-2083",
-      "mode": "vless_grpc_tls",
-      "sni": "www.volkswagen.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-10",
@@ -472,68 +472,68 @@
     {
       "name": "sirius-20261229-13",
       "instance_id": "1851199075563878497",
-      "ip": "79.183.123.234",
+      "ip": "79.183.123.221",
       "private_ip": "10.130.49.6",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.mercedes-benz.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-14",
       "instance_id": "1851199075563878753",
-      "ip": "79.183.123.160",
+      "ip": "79.183.123.58",
       "private_ip": "10.130.49.8",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.ucdavis.edu"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-15",
       "instance_id": "1851199075563879009",
-      "ip": "79.183.123.142",
+      "ip": "79.183.123.231",
       "private_ip": "10.130.49.5",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.sky.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-16",
       "instance_id": "1851199075563879265",
-      "ip": "109.64.155.33",
+      "ip": "109.64.155.168",
       "private_ip": "10.130.49.4",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.mi.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-17",
       "instance_id": "1851199075563879521",
-      "ip": "109.64.155.245",
+      "ip": "109.64.155.232",
       "private_ip": "10.130.49.3",
       "port": 2083,
-      "style": "AB-F-gRPC-TLS-2083",
-      "arm": "AB-F-gRPC-TLS-2083",
-      "mode": "vless_grpc_tls",
-      "sni": "www.volkswagen.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-18",
       "instance_id": "1851199075563879777",
-      "ip": "109.64.155.237",
+      "ip": "109.64.155.35",
       "private_ip": "10.130.49.2",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.mercedes-benz.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-19",
@@ -549,13 +549,13 @@
     {
       "name": "sirius-20261229-20",
       "instance_id": "1851199075563880289",
-      "ip": "109.64.155.82",
+      "ip": "109.64.155.141",
       "private_ip": "10.130.49.0",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.georgetown.edu"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-21",
@@ -604,24 +604,24 @@
     {
       "name": "sirius-20261229-25",
       "instance_id": "1851199075563881569",
-      "ip": "109.64.155.139",
+      "ip": "109.64.155.11",
       "private_ip": "10.130.48.255",
       "port": 2083,
-      "style": "AB-F-gRPC-TLS-2083",
-      "arm": "AB-F-gRPC-TLS-2083",
-      "mode": "vless_grpc_tls",
-      "sni": "www.mercedes-benz.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-26",
       "instance_id": "1851199075563881825",
-      "ip": "109.64.155.145",
+      "ip": "109.64.155.183",
       "private_ip": "10.130.48.249",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.dhl.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-27",
@@ -637,35 +637,35 @@
     {
       "name": "sirius-20261229-28",
       "instance_id": "1851199075563882337",
-      "ip": "109.64.155.8",
+      "ip": "109.64.155.222",
       "private_ip": "10.130.48.248",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.dhl.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-29",
       "instance_id": "1851199075563882593",
-      "ip": "109.64.155.160",
+      "ip": "109.64.155.30",
       "private_ip": "10.130.48.254",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "www.dhl.com"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     },
     {
       "name": "sirius-20261229-30",
       "instance_id": "1851199075563882849",
-      "ip": "109.64.155.235",
+      "ip": "109.64.155.137",
       "private_ip": "10.130.48.251",
       "port": 2083,
-      "style": "AB-C-gRPC-Reality-2083",
-      "arm": "AB-C-gRPC-Reality-2083",
-      "mode": "vless_grpc_reality",
-      "sni": "apache.org"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "arm": "PROD-B2-gRPC-2083",
+      "mode": "vless_grpc",
+      "sni": "-"
     }
   ]
 }
