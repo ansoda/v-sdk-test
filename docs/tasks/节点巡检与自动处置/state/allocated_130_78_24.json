@@ -2,11 +2,11 @@
   "cidr": "130.78.24.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2026-12-31 18:13:18 CST",
+  "updated_at": "2027-01-01 06:19:53 CST",
   "policy": "Append-only registry of all 130.78.24.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 89,
+  "allocated_count": 90,
   "active_count": 10,
-  "retired_count": 79,
+  "retired_count": 80,
   "allocated_ips": [
     "130.78.24.4",
     "130.78.24.5",
@@ -91,6 +91,7 @@
     "130.78.24.216",
     "130.78.24.226",
     "130.78.24.227",
+    "130.78.24.231",
     "130.78.24.232",
     "130.78.24.233",
     "130.78.24.241",
@@ -234,21 +235,21 @@
       "rotation_label": "b122-130-104-bh"
     },
     {
-      "ip": "130.78.24.211",
-      "eip_id": "eip-xi001s1ii74i",
+      "ip": "130.78.24.231",
+      "eip_id": "eip-xi001s1itiq7",
       "instance_id": "ecs-7d001s1hpp17",
       "instance_name": "game-vsw-1129-19",
       "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-27 00:03:36 CST",
+      "allocated_at": "2027-01-01 06:19:53 CST",
       "style": "130-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "130.78.24.103",
-      "rotation_label": "b94-130-b2"
+      "replaced_ip": "130.78.24.211",
+      "rotation_label": "swap_130_78_24_211"
     },
     {
       "ip": "130.78.24.254",
@@ -705,6 +706,14 @@
       "reason": "RU single-IP blackhole (15m=9.8%, iOS=11.6%, 18:05=6.5%, external h2c=404)",
       "ips": [
         "130.78.24.232"
+      ]
+    },
+    {
+      "label": "swap_130_78_24_211",
+      "retired_at": "2027-01-01 06:19:53 CST",
+      "reason": "RU_TSPU_DROP_15m_33pct_iOS_31pct_GP_7of8",
+      "ips": [
+        "130.78.24.211"
       ]
     }
   ]
