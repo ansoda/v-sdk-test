@@ -129,24 +129,10 @@ def list_all_fleet_vms():
 
 def apply_on_host(ip, dry_run=False):
     script = f"""
-import json, os, shutil, subprocess, sys, time
+import json, os, shutil, stat, subprocess, sys, time
 
-CFG_PATH = "/etc/sirius/config.json"
-BAK_PATH = "/etc/sirius/config.json.bak-pre-gstatic"
 TARGET_RULE = {json.dumps(TARGET_RULE)}
 DRY_RUN = {dry_run!r}
-
-with open(CFG_PATH, "r", encoding="utf-8") as f:
-    cfg = json.load(f)
-
-outbounds = cfg.get("outbounds") or []
-has_lh = any(o.get("tag") == "sirius-local-http" for o in outbounds)
-if not has_lh:
-    print("ERR:NO_SIRIUS_LOCAL_HTTP_OUTBOUND")
-    sys.exit(2)
-
-route = cfg.setdefault("route", {{}})
-rules = route.setdefault("rules", [])
 
 def is_gstatic_rule(r):
     return (
@@ -156,199 +142,271 @@ def is_gstatic_rule(r):
         and r.get("network") == "tcp"
     )
 
-if any(is_gstatic_rule(r) for r in rules):
-    print("STATUS:ALREADY_PRESENT")
-    sys.exit(0)
+def apply_one(cfg_path, svc_name):
+    bak_path = cfg_path + ".bak-pre-gstatic"
+    st = os.stat(cfg_path)
+    with open(cfg_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
 
-insert_idx = None
-for i, r in enumerate(rules):
-    if r.get("outbound") == "sirius-local-http":
-        insert_idx = i + 1
-first_guard = next((i for i, r in enumerate(rules) if r.get("ip_is_private") or "conn_type" in r), len(rules))
-if insert_idx is None or insert_idx > first_guard:
-    insert_idx = first_guard
+    outbounds = cfg.get("outbounds") or []
+    if not any(o.get("tag") == "sirius-local-http" for o in outbounds):
+        return f"ERR:NO_SIRIUS_LOCAL_HTTP_OUTBOUND({{svc_name}})", 2
 
-if DRY_RUN:
-    print(f"STATUS:DRY_RUN_WOULD_INSERT_AT={{insert_idx}}")
-    sys.exit(0)
+    route = cfg.setdefault("route", {{}})
+    rules = route.setdefault("rules", [])
+    if any(is_gstatic_rule(r) for r in rules):
+        return f"ALREADY_PRESENT({{svc_name}})", 0
 
-if not os.path.exists(BAK_PATH):
-    shutil.copy2(CFG_PATH, BAK_PATH)
+    insert_idx = None
+    for i, r in enumerate(rules):
+        if r.get("outbound") == "sirius-local-http":
+            insert_idx = i + 1
+    first_guard = next((i for i, r in enumerate(rules) if r.get("ip_is_private") or "conn_type" in r), len(rules))
+    if insert_idx is None or insert_idx > first_guard:
+        insert_idx = first_guard
 
-rules.insert(insert_idx, TARGET_RULE)
-tmp_path = CFG_PATH + ".tmp-gstatic"
-with open(tmp_path, "w", encoding="utf-8") as f:
-    json.dump(cfg, f, indent=2, ensure_ascii=False)
-    f.write("\\n")
+    if DRY_RUN:
+        return f"DRY_RUN_WOULD_INSERT_AT={{insert_idx}}({{svc_name}})", 0
 
-chk = subprocess.run(["sirius", "check", "-c", tmp_path], capture_output=True, text=True)
-if chk.returncode != 0:
-    os.remove(tmp_path)
-    print("ERR:CHECK_FAILED:" + (chk.stderr or chk.stdout).strip()[:300])
-    sys.exit(3)
+    if not os.path.exists(bak_path):
+        shutil.copy2(cfg_path, bak_path)
+        os.chown(bak_path, st.st_uid, st.st_gid)
 
-os.replace(tmp_path, CFG_PATH)
-os.chmod(CFG_PATH, 0o600)
+    rules.insert(insert_idx, TARGET_RULE)
+    tmp_path = cfg_path + ".tmp-gstatic"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+        f.write("\\n")
 
-rst = subprocess.run(["systemctl", "restart", "sirius"], capture_output=True, text=True)
-if rst.returncode != 0:
-    shutil.copy2(BAK_PATH, CFG_PATH)
-    subprocess.run(["systemctl", "restart", "sirius"], capture_output=True, text=True)
-    print("ERR:RESTART_FAILED_ROLLED_BACK:" + (rst.stderr or rst.stdout).strip()[:200])
-    sys.exit(4)
+    chk = subprocess.run(["sirius", "check", "-c", tmp_path], capture_output=True, text=True)
+    if chk.returncode != 0:
+        os.remove(tmp_path)
+        return f"ERR:CHECK_FAILED({{svc_name}}):" + (chk.stderr or chk.stdout).strip()[:250], 3
 
-for _ in range(15):
-    act = subprocess.run(["systemctl", "is-active", "sirius"], capture_output=True, text=True).stdout.strip()
-    if act == "active":
-        break
-    time.sleep(1)
-else:
-    shutil.copy2(BAK_PATH, CFG_PATH)
-    subprocess.run(["systemctl", "restart", "sirius"], capture_output=True, text=True)
-    print("ERR:INACTIVE_AFTER_RESTART_ROLLED_BACK")
-    sys.exit(5)
+    os.chown(tmp_path, st.st_uid, st.st_gid)
+    os.chmod(tmp_path, stat.S_IMODE(st.st_mode))
+    os.replace(tmp_path, cfg_path)
 
-ports = [ib.get("listen_port") for ib in (cfg.get("inbounds") or []) if ib.get("listen_port")]
-ss_out = subprocess.run(["ss", "-tlnp"], capture_output=True, text=True).stdout
-listening = [p for p in ports if f":{{p}} " in ss_out]
-if not listening:
-    time.sleep(2)
+    rst = subprocess.run(["systemctl", "restart", svc_name], capture_output=True, text=True)
+    if rst.returncode != 0:
+        shutil.copy2(bak_path, cfg_path)
+        os.chown(cfg_path, st.st_uid, st.st_gid)
+        os.chmod(cfg_path, stat.S_IMODE(st.st_mode))
+        subprocess.run(["systemctl", "restart", svc_name], capture_output=True, text=True)
+        return f"ERR:RESTART_FAILED_ROLLED_BACK({{svc_name}}):" + (rst.stderr or rst.stdout).strip()[:200], 4
+
+    for _ in range(15):
+        act = subprocess.run(["systemctl", "is-active", svc_name], capture_output=True, text=True).stdout.strip()
+        if act == "active":
+            break
+        time.sleep(1)
+    else:
+        shutil.copy2(bak_path, cfg_path)
+        os.chown(cfg_path, st.st_uid, st.st_gid)
+        os.chmod(cfg_path, stat.S_IMODE(st.st_mode))
+        subprocess.run(["systemctl", "restart", svc_name], capture_output=True, text=True)
+        return f"ERR:INACTIVE_AFTER_RESTART_ROLLED_BACK({{svc_name}})", 5
+
+    ports = [ib.get("listen_port") for ib in (cfg.get("inbounds") or []) if ib.get("listen_port")]
     ss_out = subprocess.run(["ss", "-tlnp"], capture_output=True, text=True).stdout
     listening = [p for p in ports if f":{{p}} " in ss_out]
-print(f"STATUS:APPLIED_OK insert_idx={{insert_idx}} active=yes listening_ports={{listening}}")
+    if not listening:
+        time.sleep(2)
+        ss_out = subprocess.run(["ss", "-tlnp"], capture_output=True, text=True).stdout
+        listening = [p for p in ports if f":{{p}} " in ss_out]
+    return f"APPLIED_OK({{svc_name}},idx={{insert_idx}},ports={{listening}})", 0
+
+targets = [("/etc/sirius/config.json", "sirius")]
+if os.path.exists("/etc/sirius2/config.json"):
+    if subprocess.run(["systemctl", "is-active", "sirius2"], capture_output=True, text=True).stdout.strip() == "active":
+        targets.append(("/etc/sirius2/config.json", "sirius2"))
+
+results = []
+for cfg_p, svc in targets:
+    msg, rc = apply_one(cfg_p, svc)
+    results.append(msg)
+    if rc != 0:
+        print(" ".join(results))
+        sys.exit(rc)
+
+if DRY_RUN:
+    print("STATUS:" + " | ".join(results))
+elif all(r.startswith("ALREADY_PRESENT") for r in results):
+    print("STATUS:ALREADY_PRESENT " + " | ".join(results))
+else:
+    print("STATUS:APPLIED_OK " + " | ".join(results))
 """
-    return ssh_py_resilient(ip, script, timeout=45).strip()
+    return ssh_py_resilient(ip, script, timeout=60).strip()
 
 
 def rollback_on_host(ip):
     script = """
-import json, os, subprocess, sys, time
+import json, os, stat, subprocess, sys, time
 
-CFG_PATH = "/etc/sirius/config.json"
-with open(CFG_PATH, "r", encoding="utf-8") as f:
-    cfg = json.load(f)
+def rollback_one(cfg_path, svc_name):
+    st = os.stat(cfg_path)
+    with open(cfg_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
 
-rules = (cfg.get("route") or {}).get("rules") or []
-new_rules = [
-    r for r in rules
-    if not (
-        r.get("outbound") == "sirius-local-http"
-        and r.get("domain") == ["www.gstatic.com"]
-        and r.get("port") == [80]
-        and r.get("network") == "tcp"
-    )
-]
-if len(new_rules) == len(rules):
-    print("STATUS:NOT_PRESENT")
-    sys.exit(0)
+    rules = (cfg.get("route") or {}).get("rules") or []
+    new_rules = [
+        r for r in rules
+        if not (
+            r.get("outbound") == "sirius-local-http"
+            and r.get("domain") == ["www.gstatic.com"]
+            and r.get("port") == [80]
+            and r.get("network") == "tcp"
+        )
+    ]
+    if len(new_rules) == len(rules):
+        return f"NOT_PRESENT({svc_name})", 0
 
-cfg["route"]["rules"] = new_rules
-tmp_path = CFG_PATH + ".tmp-rollback"
-with open(tmp_path, "w", encoding="utf-8") as f:
-    json.dump(cfg, f, indent=2, ensure_ascii=False)
-    f.write("\\n")
+    cfg["route"]["rules"] = new_rules
+    tmp_path = cfg_path + ".tmp-rollback"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+        f.write("\\n")
 
-chk = subprocess.run(["sirius", "check", "-c", tmp_path], capture_output=True, text=True)
-if chk.returncode != 0:
-    os.remove(tmp_path)
-    print("ERR:CHECK_FAILED:" + (chk.stderr or chk.stdout).strip()[:300])
-    sys.exit(3)
+    chk = subprocess.run(["sirius", "check", "-c", tmp_path], capture_output=True, text=True)
+    if chk.returncode != 0:
+        os.remove(tmp_path)
+        return f"ERR:CHECK_FAILED({svc_name}):" + (chk.stderr or chk.stdout).strip()[:250], 3
 
-os.replace(tmp_path, CFG_PATH)
-os.chmod(CFG_PATH, 0o600)
-subprocess.run(["systemctl", "restart", "sirius"], check=True)
-for _ in range(15):
-    if subprocess.run(["systemctl", "is-active", "sirius"], capture_output=True, text=True).stdout.strip() == "active":
-        break
-    time.sleep(1)
-print("STATUS:ROLLED_BACK_OK")
+    os.chown(tmp_path, st.st_uid, st.st_gid)
+    os.chmod(tmp_path, stat.S_IMODE(st.st_mode))
+    os.replace(tmp_path, cfg_path)
+    subprocess.run(["systemctl", "restart", svc_name], check=True)
+    for _ in range(15):
+        if subprocess.run(["systemctl", "is-active", svc_name], capture_output=True, text=True).stdout.strip() == "active":
+            break
+        time.sleep(1)
+    return f"ROLLED_BACK_OK({svc_name})", 0
+
+targets = [("/etc/sirius/config.json", "sirius")]
+if os.path.exists("/etc/sirius2/config.json"):
+    if subprocess.run(["systemctl", "is-active", "sirius2"], capture_output=True, text=True).stdout.strip() == "active":
+        targets.append(("/etc/sirius2/config.json", "sirius2"))
+
+results = []
+for cfg_p, svc in targets:
+    msg, rc = rollback_one(cfg_p, svc)
+    results.append(msg)
+    if rc != 0:
+        print(" ".join(results))
+        sys.exit(rc)
+print("STATUS:ROLLED_BACK_OK " + " | ".join(results))
 """
-    return ssh_py_resilient(ip, script, timeout=45).strip()
+    return ssh_py_resilient(ip, script, timeout=60).strip()
 
 
 def verify_e2e_on_host(ip):
-    """Run local E2E proxy verification against 127.0.0.1:<inbound_port> without exposing secrets.
+    """Run local E2E proxy verification against each active sirius/sirius2 plain-gRPC inbound without exposing secrets.
     Returns (ok: bool, summary: str). For non-plain-gRPC control nodes (Vision/WS), skips proxy test cleanly."""
     script = """
 import json, os, subprocess, sys, tempfile, time
 
-cfg = json.load(open("/etc/sirius/config.json"))
-vless_ib = next(
-    (
-        ib for ib in (cfg.get("inbounds") or [])
-        if ib.get("type") == "vless"
-        and (ib.get("transport") or {}).get("type") == "grpc"
-        and not (ib.get("tls") or {}).get("enabled")
-    ),
-    None,
-)
-if not vless_ib:
-    print("E2E_SKIP:NON_PLAIN_GRPC_CONTROL")
-    sys.exit(0)
+def verify_one(cfg_path, svc_name, local_port):
+    cfg = json.load(open(cfg_path))
+    vless_ib = next(
+        (
+            ib for ib in (cfg.get("inbounds") or [])
+            if ib.get("type") == "vless"
+            and (ib.get("transport") or {}).get("type") == "grpc"
+            and not (ib.get("tls") or {}).get("enabled")
+        ),
+        None,
+    )
+    if not vless_ib:
+        return True, f"{svc_name}:SKIP_NON_PLAIN_GRPC"
 
-user = (vless_ib.get("users") or [{}])[0]
-client_cfg = {
-    "log": {"level": "error"},
-    "inbounds": [
-        {"type": "http", "tag": "http-in", "listen": "127.0.0.1", "listen_port": 19876}
-    ],
-    "outbounds": [
-        {
-            "type": "vless",
-            "tag": "proxy",
-            "server": "127.0.0.1",
-            "server_port": vless_ib["listen_port"],
-            "uuid": user["uuid"],
-            "transport": {
-                "type": "grpc",
-                "service_name": vless_ib["transport"]["service_name"],
-            },
-        }
-    ],
-    "route": {"final": "proxy"},
-}
+    listen_addr = (vless_ib.get("listen") or "").strip()
+    target_server = "127.0.0.1" if listen_addr in ("", "::", "0.0.0.0") else listen_addr
+    user = (vless_ib.get("users") or [{}])[0]
+    client_cfg = {
+        "log": {"level": "error"},
+        "inbounds": [
+            {"type": "http", "tag": "http-in", "listen": "127.0.0.1", "listen_port": local_port}
+        ],
+        "outbounds": [
+            {
+                "type": "vless",
+                "tag": "proxy",
+                "server": target_server,
+                "server_port": vless_ib["listen_port"],
+                "uuid": user["uuid"],
+                "transport": {
+                    "type": "grpc",
+                    "service_name": vless_ib["transport"]["service_name"],
+                },
+            }
+        ],
+        "route": {"final": "proxy"},
+    }
 
-fd, path = tempfile.mkstemp(prefix="gstatic_verify_", suffix=".json")
-os.close(fd)
-with open(path, "w") as f:
-    json.dump(client_cfg, f)
+    fd, path = tempfile.mkstemp(prefix="gstatic_verify_", suffix=".json")
+    os.close(fd)
+    with open(path, "w") as f:
+        json.dump(client_cfg, f)
 
-proc = subprocess.Popen(["sirius", "run", "-c", path], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-try:
-    time.sleep(1.5)
-    if proc.poll() is not None:
-        print("E2E_FAIL:CLIENT_EXITED:" + (proc.stderr.read() or "")[:200])
-        sys.exit(0)
-
-    cases = [
-        ("gstatic_http_204", ["curl", "-sS", "-m", "8", "-x", "http://127.0.0.1:19876", "-D", "-", "-o", "/dev/null", "http://www.gstatic.com/generate_204"]),
-        ("gstatic_https_443", ["curl", "-sS", "-m", "10", "-x", "http://127.0.0.1:19876", "-D", "-", "-o", "/dev/null", "https://www.gstatic.com/generate_204"]),
-        ("cf_http_204", ["curl", "-sS", "-m", "8", "-x", "http://127.0.0.1:19876", "-D", "-", "-o", "/dev/null", "http://cp.cloudflare.com/generate_204"]),
-    ]
-    all_ok = True
-    parts = []
-    for name, cmd in cases:
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        lines = [ln.strip() for ln in p.stdout.splitlines() if ln.strip()]
-        status_line = next((ln for ln in reversed(lines) if ln.startswith("HTTP/")), "NO_HTTP")
-        probe_hdr = any(ln.lower().startswith("x-sirius-probe:") for ln in lines)
-        code_ok = (" 204" in status_line or " 200" in status_line)
-        if name in ("gstatic_http_204", "cf_http_204") and not (code_ok and probe_hdr):
-            all_ok = False
-        if name == "gstatic_https_443" and not (code_ok and not probe_hdr):
-            all_ok = False
-        parts.append(f"{name}={status_line}(probe={int(probe_hdr)})")
-    print(("E2E_OK:" if all_ok else "E2E_FAIL:") + " | ".join(parts))
-finally:
-    proc.terminate()
+    proc = subprocess.Popen(["sirius", "run", "-c", path], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     try:
-        proc.wait(timeout=3)
-    except Exception:
-        proc.kill()
-    if os.path.exists(path):
-        os.remove(path)
+        time.sleep(1.5)
+        if proc.poll() is not None:
+            return False, f"{svc_name}:CLIENT_EXITED:" + (proc.stderr.read() or "")[:150]
+
+        proxy_url = f"http://127.0.0.1:{local_port}"
+        cases = [
+            ("gstatic_http_204", ["curl", "-sS", "-m", "8", "-x", proxy_url, "-D", "-", "-o", "/dev/null", "http://www.gstatic.com/generate_204"]),
+            ("gstatic_https_443", ["curl", "-sS", "-m", "10", "-x", proxy_url, "-D", "-", "-o", "/dev/null", "https://www.gstatic.com/generate_204"]),
+            ("cf_http_204", ["curl", "-sS", "-m", "8", "-x", proxy_url, "-D", "-", "-o", "/dev/null", "http://cp.cloudflare.com/generate_204"]),
+        ]
+        all_ok = True
+        parts = []
+        for name, cmd in cases:
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            lines = [ln.strip() for ln in p.stdout.splitlines() if ln.strip()]
+            status_line = next((ln for ln in reversed(lines) if ln.startswith("HTTP/")), "NO_HTTP")
+            probe_hdr = any(ln.lower().startswith("x-sirius-probe:") for ln in lines)
+            code_ok = (" 204" in status_line or " 200" in status_line)
+            if name in ("gstatic_http_204", "cf_http_204") and not (code_ok and probe_hdr):
+                all_ok = False
+            if name == "gstatic_https_443" and not (code_ok and not probe_hdr):
+                all_ok = False
+            parts.append(f"{name}={status_line}(probe={int(probe_hdr)})")
+        return all_ok, f"{svc_name}({target_server}):" + " | ".join(parts)
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except Exception:
+            proc.kill()
+        if os.path.exists(path):
+            os.remove(path)
+
+targets = [("/etc/sirius/config.json", "sirius", 19876)]
+if os.path.exists("/etc/sirius2/config.json"):
+    if subprocess.run(["systemctl", "is-active", "sirius2"], capture_output=True, text=True).stdout.strip() == "active":
+        targets.append(("/etc/sirius2/config.json", "sirius2", 19877))
+
+overall_ok = True
+all_skipped = True
+outs = []
+for cfg_p, svc, lp in targets:
+    ok, msg = verify_one(cfg_p, svc, lp)
+    outs.append(msg)
+    if not ok:
+        overall_ok = False
+    if "SKIP_NON_PLAIN_GRPC" not in msg:
+        all_skipped = False
+
+if all_skipped:
+    print("E2E_SKIP:" + " ; ".join(outs))
+elif overall_ok:
+    print("E2E_OK:" + " ; ".join(outs))
+else:
+    print("E2E_FAIL:" + " ; ".join(outs))
 """
-    out = ssh_py_resilient(ip, script, timeout=60).strip()
+    out = ssh_py_resilient(ip, script, timeout=75).strip()
     ok = out.startswith("E2E_OK:") or out.startswith("E2E_SKIP:")
     return ok, out
 

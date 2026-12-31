@@ -132,6 +132,7 @@ print(json.dumps({{"g80": g80, "g80_lh": g80_lh, "g80_dir": g80_dir, "cf80": cf8
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--window-min", type=int, default=5, help="Lookback window in minutes (default 5)")
+    ap.add_argument("--include-zenlayer", action="store_true", help="Also SSH Zenlayer 80 VMs (silent on INFO router logs)")
     args = ap.parse_args()
 
     now_cst = C.cst_now()
@@ -140,7 +141,7 @@ def main():
 
     rpc = check_ascendup_versions(args.window_min)
     vms = list_all_fleet_vms()
-    ips = [v["ip"] for v in vms]
+    ips = [v["ip"] for v in vms if args.include_zenlayer or v.get("cloud") != "zenlayer"]
 
     probed = ssh_err = srv_with_g80 = 0
     g80 = g80_lh = g80_dir = cf80 = 0
