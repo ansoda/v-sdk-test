@@ -39,11 +39,15 @@ from zenlayer_swap_to_b2 import (
 )
 
 JUMP_HOST = "79.183.123.26"
-PLAN_PATH = os.path.join(ZEN_STATE_DIR, "provision_plan_20261229.json")
-CIDR_SPECS = [
-    ("79.183.123.0/24", "1850584338278919816", "allocated_79_183_123.json", 15),
-    ("109.64.155.0/24", "1850584338278920072", "allocated_109_64_155.json", 15),
+BASE_CIDRS = [
+    ("79.183.123.0/24", "1850584338278919816", "allocated_79_183_123.json"),
+    ("109.64.155.0/24", "1850584338278920072", "allocated_109_64_155.json"),
 ]
+
+
+def plan_path_for(prefix):
+    tag = prefix.strip("-").replace("sirius-", "") or "batch"
+    return os.path.join(ZEN_STATE_DIR, f"provision_plan_{tag}.json")
 
 
 def ssh_py(ip, script, jump=None, timeout=35):
@@ -104,16 +108,17 @@ def select_dispersed_eips(pool, allocated_ips, active_ips, bi_hist_ips, count):
 
 def get_bi_historical_ips():
     out = C.run_bastion_bi_script(
-        "for r in q(\"SELECT DISTINCT server FROM nodes WHERE server LIKE '79.183.123.%' OR server LIKE '109.64.155.%'\"): print(r[0])",
+        "for r in q(\"SELECT DISTINCT server FROM nodes WHERE server LIKE '79.183.123.%' OR server LIKE '109.64.155.%' UNION SELECT DISTINCT server FROM node_delivery_assignments WHERE server LIKE '79.183.123.%' OR server LIKE '109.64.155.%'\"): print(r[0])",
         timeout=30,
     )
     return {ln.strip() for ln in out.splitlines() if ln.strip()}
 
 
-def build_or_load_plan(prefix, refresh=False):
-    if os.path.exists(PLAN_PATH) and not refresh:
-        with open(PLAN_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
+def build_or_load_plan(prefix, expected_count=0, refresh=False):
+    plan_path = plan_path_for(prefix)
+    if os.path.exists(plan_path) and not refresh:
+        with open(plan_path, "r", encoding="utf-8") as f:
+            return json.load(f), plan_path
 
     zec = ZecClient()
     insts = []
@@ -128,8 +133,10 @@ def build_or_load_plan(prefix, refresh=False):
 
     matched = [i for i in insts if (i.get("instanceName") or "").startswith(prefix)]
     matched.sort(key=lambda x: int(x["instanceName"].split("-")[-1]) if x["instanceName"].split("-")[-1].isdigit() else 999)
-    if len(matched) != 30:
-        raise RuntimeError(f"Expected 30 instances matching {prefix}, found {len(matched)}")
+    if expected_count and len(matched) != expected_count:
+        raise RuntimeError(f"Expected {expected_count} instances matching {prefix}, found {len(matched)}")
+    if not matched:
+        raise RuntimeError(f"No instances matching {prefix}")
     for i in matched:
         if i.get("status") != "RUNNING":
             raise RuntimeError(f"Instance {i['instanceName']} status={i.get('status')} != RUNNING")
@@ -137,9 +144,18 @@ def build_or_load_plan(prefix, refresh=False):
             raise RuntimeError(f"Instance {i['instanceName']} already has public IPs: {i.get('publicIpAddresses')}")
 
     bi_hist = get_bi_historical_ips()
+    n_total = len(matched)
+    c1 = n_total // 2
+    c2 = n_total - c1
+    cidr_specs = [
+        (*BASE_CIDRS[0], c1),
+        (*BASE_CIDRS[1], c2),
+    ]
     plan_items = []
     idx = 0
-    for cidr, cidr_id, reg_file, cnt in CIDR_SPECS:
+    for cidr, cidr_id, reg_file, cnt in cidr_specs:
+        if cnt <= 0:
+            continue
         reg_path = os.path.join(ZEN_STATE_DIR, reg_file)
         with open(reg_path, "r", encoding="utf-8") as f:
             reg = json.load(f)
@@ -168,8 +184,8 @@ def build_or_load_plan(prefix, refresh=False):
         "count": len(plan_items),
         "items": plan_items,
     }
-    C.atomic_write_json(PLAN_PATH, plan)
-    return plan
+    C.atomic_write_json(plan_path, plan)
+    return plan, plan_path
 
 
 def prep_b2_via_vpc(lan_ip):
@@ -370,7 +386,7 @@ for r in ru_rows:
     return final
 
 
-def execute_batch(plan, selected_items):
+def execute_batch(plan, selected_items, plan_path):
     zec = ZecClient()
 
     # Step 1: Pre-configure B2 & stop sirius via VPC jump BEFORE EIP bind
@@ -384,7 +400,7 @@ def execute_batch(plan, selected_items):
                 res = fut.result()
                 it["stage"] = "prepped"
                 print(f"  {it['name']} ({it['lan_ip']}): {res}", flush=True)
-        C.atomic_write_json(PLAN_PATH, plan)
+        C.atomic_write_json(plan_path, plan)
 
     # Step 2: Associate fresh EIPs via ZEC API
     to_bind = [it for it in selected_items if it.get("stage") in ("prepped",)]
@@ -413,7 +429,7 @@ def execute_batch(plan, selected_items):
 
         for it in to_bind:
             it["stage"] = "bound"
-        C.atomic_write_json(PLAN_PATH, plan)
+        C.atomic_write_json(plan_path, plan)
 
     # Step 3: Atomically update registries
     print(f"=== STEP 3: UPDATE REGISTRIES ({len(selected_items)} VMs) ===", flush=True)
@@ -429,14 +445,14 @@ def execute_batch(plan, selected_items):
             res = fut.result()
             it["stage"] = "started"
             print(f"  HOST_OK {it['name']} ({it['target_ip']}): {res}", flush=True)
-    C.atomic_write_json(PLAN_PATH, plan)
+    C.atomic_write_json(plan_path, plan)
 
     print(f"=== STEP 5A: DE NEIGHBOR TCP:2083 ({len(ips)} VMs) ===", flush=True)
     print(probe_from_de_neighbor(ips), flush=True)
 
     print(f"=== STEP 5B: GLOBALPING RU=8 DE=2 ({len(ips)} VMs) ===", flush=True)
     gp_fail = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(ips))) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(ips))) as ex:
         for res in ex.map(gp_probe, ips):
             print(" ", res, flush=True)
             if "RU=8/8" not in res or "DE=2/2" not in res:
@@ -449,20 +465,21 @@ def execute_batch(plan, selected_items):
 
     for it in selected_items:
         it["stage"] = "done"
-    C.atomic_write_json(PLAN_PATH, plan)
+    C.atomic_write_json(plan_path, plan)
     print(f"=== BATCH COMPLETE ({len(selected_items)} VMs) ===", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prefix", default="sirius-20261229-")
+    ap.add_argument("--count", type=int, default=0, help="Optional expected VM count check")
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--refresh-plan", action="store_true")
     ap.add_argument("--canary", action="store_true", help="Provision only the 1st instance (index 1)")
-    ap.add_argument("--rest", action="store_true", help="Provision remaining instances (index 2..30)")
+    ap.add_argument("--rest", action="store_true", help="Provision remaining instances (index 2..N)")
     args = ap.parse_args()
 
-    plan = build_or_load_plan(args.prefix, refresh=args.refresh_plan)
+    plan, plan_path = build_or_load_plan(args.prefix, expected_count=args.count, refresh=args.refresh_plan)
     print(f"=== PROVISION PLAN ({plan['count']} VMs, created={plan['created_at']}) ===", flush=True)
     for it in plan["items"]:
         print(f"  [{it['index']:02d}] {it['name']:18s} lan={it['lan_ip']:14s} -> {it['target_ip']:15s} ({it['cidr']}) stage={it['stage']}", flush=True)
@@ -470,16 +487,16 @@ def main():
     if args.plan_only:
         return
     if args.canary:
-        execute_batch(plan, [plan["items"][0]])
+        execute_batch(plan, [plan["items"][0]], plan_path)
     elif args.rest:
         rest = [it for it in plan["items"][1:] if it.get("stage") != "done"]
         if not rest:
             print("All remaining items already done.")
             return
-        execute_batch(plan, rest)
+        execute_batch(plan, rest, plan_path)
     else:
         pending = [it for it in plan["items"] if it.get("stage") != "done"]
-        execute_batch(plan, pending)
+        execute_batch(plan, pending, plan_path)
 
 
 if __name__ == "__main__":
