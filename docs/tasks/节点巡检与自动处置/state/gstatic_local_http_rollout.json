@@ -1,0 +1,50 @@
+{
+  "applied": {
+    "45.149.27.56": {
+      "ts": "2026-12-31 09:30:04 CST",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    },
+    "130.78.24.130": {
+      "ts": "2026-12-31 09:30:16 CST",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    },
+    "45.149.27.8": {
+      "ts": "2027-01-01 02:02:37 CST",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]",
+      "e2e": "E2E_OK:gstatic_http_204=HTTP/1.1 204 No Content(probe=1) | gstatic_https_443=HTTP/2 204(probe=0) | cf_http_204=HTTP/1.1 204 No Content(probe=1)"
+    },
+    "45.149.27.97": {
+      "ts": "2027-01-01 02:13:06 CST",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]",
+      "e2e": "E2E_OK:gstatic_http_204=HTTP/1.1 204 No Content(probe=1) | gstatic_https_443=HTTP/2 204(probe=0) | cf_http_204=HTTP/1.1 204 No Content(probe=1)"
+    }
+  },
+  "history": [
+    {
+      "ts": "2026-12-31 09:30:04 CST",
+      "ip": "45.149.27.56",
+      "action": "apply",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    },
+    {
+      "ts": "2026-12-31 09:30:16 CST",
+      "ip": "130.78.24.130",
+      "action": "apply",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    },
+    {
+      "ts": "2027-01-01 02:02:37 CST",
+      "ip": "45.149.27.8",
+      "action": "apply",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    },
+    {
+      "ts": "2027-01-01 02:13:06 CST",
+      "ip": "45.149.27.97",
+      "action": "apply",
+      "res": "STATUS:APPLIED_OK insert_idx=3 active=yes listening_ports=[2083]"
+    }
+  ],
+  "circuit_broken": false,
+  "circuit_reason": ""
+}

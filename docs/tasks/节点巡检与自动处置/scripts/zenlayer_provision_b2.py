@@ -202,6 +202,23 @@ if "dns" in cfg:
     cfg["dns"]["final"] = "cloudflare"
 if "route" in cfg:
     cfg["route"]["default_domain_resolver"] = "cloudflare"
+    rules = cfg["route"].setdefault("rules", [])
+    gstatic_rule = {{
+        "domain": ["www.gstatic.com"],
+        "port": [80],
+        "network": "tcp",
+        "outbound": "sirius-local-http",
+    }}
+    if not any(
+        r.get("outbound") == "sirius-local-http"
+        and r.get("domain") == ["www.gstatic.com"]
+        and r.get("port") == [80]
+        and r.get("network") == "tcp"
+        for r in rules
+    ):
+        ins = next((i + 1 for i, r in enumerate(rules) if r.get("outbound") == "sirius-local-http"), 0)
+        first_guard = next((i for i, r in enumerate(rules) if r.get("ip_is_private") or "conn_type" in r), len(rules))
+        rules.insert(min(ins, first_guard), gstatic_rule)
 
 inb = cfg["inbounds"][0]
 inb["tag"] = "vless-in"
