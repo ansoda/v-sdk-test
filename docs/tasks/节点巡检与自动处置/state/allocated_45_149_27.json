@@ -2,11 +2,11 @@
   "cidr": "45.149.27.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2027-01-01 17:12:16 CST",
+  "updated_at": "2027-01-02 03:23:22 CST",
   "policy": "Append-only registry of all 45.149.27.* IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 214,
+  "allocated_count": 216,
   "active_count": 10,
-  "retired_count": 204,
+  "retired_count": 206,
   "allocated_ips": [
     "45.149.27.4",
     "45.149.27.5",
@@ -88,6 +88,7 @@
     "45.149.27.86",
     "45.149.27.87",
     "45.149.27.88",
+    "45.149.27.89",
     "45.149.27.91",
     "45.149.27.92",
     "45.149.27.93",
@@ -194,6 +195,7 @@
     "45.149.27.216",
     "45.149.27.217",
     "45.149.27.218",
+    "45.149.27.219",
     "45.149.27.220",
     "45.149.27.221",
     "45.149.27.222",
@@ -258,21 +260,21 @@
       "rotation_label": "b93-45-b2"
     },
     {
-      "ip": "45.149.27.83",
-      "eip_id": "eip-xi001s1ivubf",
-      "instance_id": "ecs-zt001s1gkf9q",
-      "instance_name": "game-vsw-1119-18",
+      "ip": "45.149.27.89",
+      "eip_id": "eip-xi001s1iwmb4",
+      "instance_id": "ecs-zt001s1gkf9p",
+      "instance_name": "game-vsw-1119-16",
       "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2027-01-01 17:12:16 CST",
+      "allocated_at": "2027-01-02 03:23:22 CST",
       "style": "45-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "45.149.27.97",
-      "rotation_label": "kaopu-fra-45-97-drop"
+      "replaced_ip": "45.149.27.206",
+      "rotation_label": "swap_45_206_20270102"
     },
     {
       "ip": "45.149.27.115",
@@ -341,20 +343,21 @@
       "rotation_label": "b79-45-b2"
     },
     {
-      "ip": "45.149.27.206",
-      "eip_id": "eip-no001s1i9b3o",
-      "instance_id": "ecs-zt001s1gkf9p",
-      "instance_name": "game-vsw-1119-16",
+      "ip": "45.149.27.219",
+      "eip_id": "eip-xi001s1iwm68",
+      "instance_id": "ecs-zt001s1gkf9q",
+      "instance_name": "game-vsw-1119-18",
+      "region_code": "ger-frankfurt-1",
       "bind_level": "MAIN",
       "bandwidth_package_id": "bwp-zt001s1gkfqe",
       "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-20 17:23:19 CST",
+      "allocated_at": "2027-01-02 03:20:33 CST",
       "style": "45-B2-gRPC-2083",
       "port": 2083,
       "fp": "-",
       "sni": "-",
-      "replaced_ip": "45.149.27.111",
-      "rotation_label": "b72-45-b2"
+      "replaced_ip": "45.149.27.83",
+      "rotation_label": "swap_45_83_20270102"
     },
     {
       "ip": "45.149.27.236",
@@ -1001,6 +1004,22 @@
       "reason": "2 consecutive rounds 15m<80% (66.0%/70.8%, iOS 73.9%/71.3%, RU30m 69.9%, DE probe fail, intermittent IP packet loss / SSH banner timeout)",
       "ips": [
         "45.149.27.97"
+      ]
+    },
+    {
+      "label": "swap_45_83_20270102",
+      "retired_at": "2027-01-02 03:20:33 CST",
+      "reason": "2 consecutive patrol rounds (#2472-#2473) genuine RU drop (15m 73.2%, iOS 78.9%, host/egress/NON_RU healthy)",
+      "ips": [
+        "45.149.27.83"
+      ]
+    },
+    {
+      "label": "swap_45_206_20270102",
+      "retired_at": "2027-01-02 03:23:22 CST",
+      "reason": "2 consecutive patrol rounds (#2472-#2473) genuine RU drop (15m 76.2%, RT 62.1%, MF 57.1%, conns 2934->2086, host/egress/NON_RU healthy)",
+      "ips": [
+        "45.149.27.206"
       ]
     }
   ]
