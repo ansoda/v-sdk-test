@@ -4,7 +4,7 @@
   "city": "Frankfurt",
   "spec": "4C8G (z2a)",
   "protocol": "vless_grpc (80x FRA 4C8G: 76x PROD B2 + 2x AB-A + 2x AB-B)",
-  "updated_at": "2027-01-01 09:08:53 CST",
+  "updated_at": "2027-01-01 11:48:18 CST",
   "active_count": 80,
   "nodes": [
     {
@@ -142,7 +142,7 @@
     {
       "name": "sirius-20261227-13",
       "instance_id": "1850065156491714884",
-      "ip": "109.64.155.52",
+      "ip": "109.64.155.179",
       "private_ip": "10.130.48.231",
       "port": 2083,
       "style": "ZEN-FRA-B2-gRPC-2083",
