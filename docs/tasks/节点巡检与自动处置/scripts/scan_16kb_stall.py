@@ -323,6 +323,7 @@ def classify_eip(r, fra_med_kb):
     Returns (status, low_kb, verdict):
       - CRIT_16K          -> TSPU_16KB_LIKELY (increments crit_streak)
       - WARN_16K          -> WATCH_16KB_EARLY / WATCH_BORDERLINE / WATCH_LOW_KB_SHORT_FLOW
+      - WARN_0B_NOISE     -> NON_TSPU_0B_HANDSHAKE_NOISE (clears crit_streak, never auto-swaps)
       - WARN_CLIENT_CONC  -> NON_TSPU_CLIENT_CONC (clears crit_streak, never auto-swaps)
       - WARN_CONGESTION   -> NON_TSPU_CONGESTION  (clears crit_streak, never auto-swaps)
       - OK                -> NORMAL_USER_TRAFFIC
@@ -339,6 +340,11 @@ def classify_eip(r, fra_med_kb):
     gt100k_pct = r["gt100k_pct"]
     kb_c = r["kb_per_c"]
     new_c = r["new_c"]
+    h0 = r["hist"][0]
+    ba0_share = 100.0 * h0 / max(r["lt16k"], 1)
+    nz_lt16_pct = 100.0 * (max(r["lt16k"] - h0, 0) + r["fin_stl_lt16k"]) / max(tot_sock, 1)
+    r["ba0_share"] = ba0_share
+    r["nz_lt16_pct"] = nz_lt16_pct
 
     low_kb_thresh = min(100.0, fra_med_kb * 0.50) if (fra_med_kb and fra_med_kb > 0) else 100.0
     low_kb = bool(new_c >= 5000 and kb_c is not None and kb_c < low_kb_thresh)
@@ -377,11 +383,25 @@ def classify_eip(r, fra_med_kb):
     r["has_byte_cliff"] = has_byte_cliff
     r["has_tspu_fp"] = has_tspu_fp
 
+    # Guard 4: External 0-byte handshake-drop noise (e.g., Iran ISP 0B drops where bytes_acked==0
+    # dominates >=70% of <16KB stalls, server sent 4-8KB without any 12-22KB wall, FIN cliff absent,
+    # and per-conn KB remains healthy). Distinct from real Russia TSPU ~16KB mid-stream cutoff.
+    is_0b_noise = (
+        ba0_share >= 70.0
+        and bs16_pct < 1.5
+        and not fin_cliff
+        and not low_kb
+        and nz_lt16_pct < 8.0
+    )
+    r["is_0b_noise"] = is_0b_noise
+
     raw_crit_vol = tot_sock >= 150 and (
         peak_lt16 >= 25.0
         or (peak_lt16 >= 15.0 and (has_tspu_fp or peak_cliff >= 70.0))
     )
     if raw_crit_vol:
+        if is_0b_noise:
+            return "WARN_0B_NOISE", low_kb, "NON_TSPU_0B_HANDSHAKE_NOISE"
         if not peer_dispersed:
             return "WARN_CLIENT_CONC", low_kb, "NON_TSPU_CLIENT_CONC"
         if not has_byte_cliff:
@@ -393,6 +413,8 @@ def classify_eip(r, fra_med_kb):
         return "WARN_16K", low_kb, "WATCH_BORDERLINE"
 
     if tot_sock >= 100 and (peak_lt16 >= 12.0 or (bs16_pct >= 2.5 and lt16_pct >= 6.0)):
+        if is_0b_noise:
+            return "WARN_0B_NOISE", low_kb, "NON_TSPU_0B_HANDSHAKE_NOISE"
         if not peer_dispersed:
             return "WARN_CLIENT_CONC", low_kb, "NON_TSPU_CLIENT_CONC"
         if peak_lt16 >= 12.0 and not has_byte_cliff:
@@ -573,7 +595,8 @@ def main():
         c_warn = sum(1 for r in rr if r["status"] == "WARN_16K")
         c_crit = sum(1 for r in rr if r["status"] == "CRIT_16K")
         c_conf = sum(1 for r in rr if r["status"] == "CRIT_16K" and r["crit_streak"] >= 2)
-        c_non_tspu = sum(1 for r in rr if r["status"] in ("WARN_CLIENT_CONC", "WARN_CONGESTION"))
+        c_non_tspu = sum(1 for r in rr if r["status"] in ("WARN_CLIENT_CONC", "WARN_CONGESTION", "WARN_0B_NOISE"))
+        c_0b = sum(1 for r in rr if r["status"] == "WARN_0B_NOISE")
         kb_str = (
             f"KB/c med={median_val(kb_vals):5.1f} min={min(kb_vals):5.1f}"
             if kb_vals
@@ -583,7 +606,7 @@ def main():
             f"  {reg:<16s} eips={len(rr):2d} | <16k(est/all) med={median_val(lt16_vals):4.2f}%/{median_val(all16_vals):4.2f}% "
             f"p90={pct_val(all16_vals,90):4.2f}% max={max(all16_vals):5.2f}% | "
             f">100k med={median_val(gt100_vals):4.1f}% | {kb_str} | "
-            f"CRIT={c_crit}(conf>=2:{c_conf}) WARN={c_warn} NON_TSPU={c_non_tspu}"
+            f"CRIT={c_crit}(conf>=2:{c_conf}) WARN={c_warn} NON_TSPU={c_non_tspu}(0B:{c_0b})"
         )
 
     def fmt_row(r):
@@ -594,7 +617,7 @@ def main():
         return (
             f"  {r['ip']:<15s}:{r['port']:<4d} {r['region']:<15s} {r['cidr']:<15s} "
             f"ESTAB={r['estab']:5d} <16k(est/all)={r['lt16k_pct']:4.1f}%/{r['all_lt16k_pct']:4.1f}% "
-            f"cliff={r['all_lt16k_of_stl']:4.1f}% fin<16k={r['fin_stl_lt16k']:4d}({r['fin_stl_lt16k_pct']:4.1f}%) "
+            f"0B={r.get('ba0_share',0.0):4.0f}% cliff={r['all_lt16k_of_stl']:4.1f}% fin<16k={r['fin_stl_lt16k']:4d}({r['fin_stl_lt16k_pct']:4.1f}%) "
             f"bs16={r['bs16_pct']:4.1f}% MSS128={r['mss128_pct']:4.1f}% >100k={r['gt100k_pct']:4.1f}% "
             f"u24={r['uniq_lt16k_p24']:3d}(t1={r['top1_p24_pct']:2.0f}%) KB/c={kb_s} "
             f"strk={r['crit_streak']}/{r['warn_streak']} [{flag}]"
@@ -609,7 +632,7 @@ def main():
     else:
         print("--- 🟢 16KB TRUNCATION ALERT / WATCH: NONE (0 EIPs) ---")
 
-    non_tspu = [r for r in rows if r["status"] in ("WARN_CLIENT_CONC", "WARN_CONGESTION")]
+    non_tspu = [r for r in rows if r["status"] in ("WARN_CLIENT_CONC", "WARN_CONGESTION", "WARN_0B_NOISE")]
     if non_tspu:
         non_tspu.sort(key=lambda r: -max(r["lt16k_pct"], r["all_lt16k_pct"]))
         print(f"--- 🛡️ NON-TSPU FILTERED ANOMALY ({len(non_tspu)} EIPs; NOT counted as TSPU) ---")

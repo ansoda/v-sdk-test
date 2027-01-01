@@ -36,7 +36,7 @@ re_rto = re.compile(r"rto:(\d+)")
 re_lr = re.compile(r"lastrcv:(\d+)")
 re_mss = re.compile(r"mss:(\d+)")
 
-est = stl = lt16 = bs16 = mss128 = gt100 = fin_tot = fin_lt16 = 0
+est = stl = lt16 = bs16 = mss128 = gt100 = fin_tot = fin_lt16 = ba0 = 0
 i = 0
 n = len(lines)
 while i < n:
@@ -59,14 +59,16 @@ while i < n:
         if ba >= 102400: gt100 += 1
         if stalled:
             stl += 1
-            if ba < 16384: lt16 += 1
+            if ba < 16384:
+                lt16 += 1
+                if ba == 0: ba0 += 1
             if 12288 <= bs <= 22528 and ba < 16384: bs16 += 1
             if mss <= 128: mss128 += 1
     elif st in ("FIN-WAIT-1", "LAST-ACK"):
         fin_tot += 1
         if stalled and ba < 16384:
             fin_lt16 += 1
-print(f"{est}\t{stl}\t{lt16}\t{bs16}\t{mss128}\t{gt100}\t{fin_tot}\t{fin_lt16}")
+print(f"{est}\t{stl}\t{lt16}\t{bs16}\t{mss128}\t{gt100}\t{fin_tot}\t{fin_lt16}\t{ba0}")
 """
 
 
@@ -333,22 +335,34 @@ print(json.dumps({{"now": now_ts, "nodes": nodes, "s60": q_asn(3600), "s15": q_a
     ok16 = [(ip, v) for ip, v, err in res16 if v is not None]
     err16 = [(ip, err) for ip, v, err in res16 if v is None]
     est_rates, all_rates, gt100_rates = [], [], []
-    crit16, warn16 = [], []
+    crit16, warn16, noise0b = [], [], []
     for ip, v in ok16:
-        est, stl, lt16, bs16, mss128, gt100, fin_tot, fin_lt16 = v
+        est, stl, lt16, bs16, mss128, gt100, fin_tot, fin_lt16 = v[:8]
+        ba0 = v[8] if len(v) > 8 else 0
         denom_all = max(est + fin_tot, 1)
         r_est = 100.0 * lt16 / max(est, 1)
         r_all = 100.0 * (lt16 + fin_lt16) / denom_all
         r_gt100 = 100.0 * gt100 / max(est, 1)
+        ba0_share = 100.0 * ba0 / max(lt16, 1)
+        bs16_pct = 100.0 * bs16 / max(est, 1)
+        fin_lt16_pct = 100.0 * fin_lt16 / denom_all
+        nz_lt16_pct = 100.0 * (max(lt16 - ba0, 0) + fin_lt16) / denom_all
+        is_0b_noise = (ba0_share >= 70.0 and bs16_pct < 1.5 and fin_lt16_pct < 10.0 and nz_lt16_pct < 8.0)
         est_rates.append(r_est); all_rates.append(r_all); gt100_rates.append(r_gt100)
         if est >= 30 and r_est >= 12.0 and ((r_all >= 25.0 and r_gt100 < 12.0) or (r_est >= 20.0 and mss128 / max(est, 1) >= 0.15)):
-            crit16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
+            if is_0b_noise:
+                noise0b.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, ba0_share))
+            else:
+                crit16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
         elif est >= 30 and r_est >= 8.0 and r_all >= 15.0 and r_gt100 < 15.0:
-            warn16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
+            if is_0b_noise:
+                noise0b.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, ba0_share))
+            else:
+                warn16.append((ip, nodes_meta[ip].get("arm", "-"), est, r_est, r_all, r_gt100))
     med_e = pct(est_rates, 50); med_a = pct(all_rates, 50); p90_a = pct(all_rates, 90); max_a = max(all_rates, default=0.0)
     med_g = pct(gt100_rates, 50)
     print(f"  16KB SCAN (probed={len(ok16)}/{n_total}, {time.monotonic()-t16:.1f}s) | <16k(est/all) med={med_e:.2f}%/{med_a:.2f}% p90={p90_a:.2f}% max={max_a:.2f}% | "
-          f">100k med={med_g:.1f}% | CRIT={len(crit16)} WARN={len(warn16)}" + (f" SSH_ERR={len(err16)}" if err16 else ""))
+          f">100k med={med_g:.1f}% | CRIT={len(crit16)} WARN={len(warn16)} 0B_NOISE={len(noise0b)}" + (f" SSH_ERR={len(err16)}" if err16 else ""))
     for ip, arm, est, re_, ra, rg in crit16 + warn16:
         print(f"    ⚠️ 16KB {ip} [{arm}]: ESTAB={est} <16k(est/all)={re_:.1f}%/{ra:.1f}% >100k={rg:.1f}%")
 

@@ -49,6 +49,7 @@ def parse_patrol(text: str):
         "kp_fra_ru": None,
         "kp_mrs_ru": None,
         "kp_all_ru": None,
+        "kp_all_ios": None,
         "kp_cpu_avg": None,
         "kp_cpu_max": None,
         "kp_cpu_ge70": 0,
@@ -72,15 +73,18 @@ def parse_patrol(text: str):
         "kp_fra_16k_crit": 0,
         "kp_fra_16k_conf": 0,
         "kp_fra_16k_warn": 0,
+        "kp_fra_0b": 0,
         "kp_mrs_16k_crit": 0,
         "kp_mrs_16k_conf": 0,
         "kp_mrs_16k_warn": 0,
+        "kp_mrs_0b": 0,
         "scan_2c4g_shown": 0,
         "zen_live": 0,
         "zen_total": 30,
         "zen_healthy": 0,
         "zen_conns": 0,
         "zen_ru_1h": None,
+        "zen_ios_1h": None,
         "zen_ru_15m": None,
         "zen_cpu_avg": None,
         "zen_cpu_p90": None,
@@ -95,6 +99,7 @@ def parse_patrol(text: str):
         "zen_24h_tb": 0.0,
         "zen_16k_crit": 0,
         "zen_16k_warn": 0,
+        "zen_0b": 0,
         "zen_arms": {},
         "zen_alerts_none": True,
         "zen_crit_cnt": 0,
@@ -146,9 +151,11 @@ def parse_patrol(text: str):
     m = rx(r"ger-frankfurt-1\s+cnt=\d+\s+All=\s*([\d.]+)%", text)
     if m:
         data["kp_fra_ru"] = float(m.group(1))
-    m = rx(r"gRPC:2083\s+cnt=\d+\s+All=\s*([\d.]+)%", text)
+    m = rx(r"gRPC:2083\s+cnt=\d+\s+All=\s*([\d.]+)%(?:.*?iOS=\s*([\d.]+)%)?", text)
     if m:
         data["kp_all_ru"] = float(m.group(1))
+        if m.group(2):
+            data["kp_all_ios"] = float(m.group(2))
 
     m = rx(r"45/130/135 active=\d+ live=\d+, shown\(<82% or N=0\):\s*(\d+)", text)
     if m:
@@ -202,16 +209,20 @@ def parse_patrol(text: str):
     if m:
         data["kp_24h_tb"] = float(m.group(1))
 
-    m = rx(r"fr-marseille-1\s+eips=\d+.*CRIT=(\d+)\(conf>=2:(\d+)\)\s*WARN=(\d+)", text)
+    m = rx(r"fr-marseille-1\s+eips=\d+.*CRIT=(\d+)\(conf>=2:(\d+)\)\s*WARN=(\d+)(?:.*?\(0B:(\d+)\))?", text)
     if m:
         data["kp_mrs_16k_crit"] = int(m.group(1))
         data["kp_mrs_16k_conf"] = int(m.group(2))
         data["kp_mrs_16k_warn"] = int(m.group(3))
-    m = rx(r"ger-frankfurt-1\s+eips=\d+.*CRIT=(\d+)\(conf>=2:(\d+)\)\s*WARN=(\d+)", text)
+        if m.group(4):
+            data["kp_mrs_0b"] = int(m.group(4))
+    m = rx(r"ger-frankfurt-1\s+eips=\d+.*CRIT=(\d+)\(conf>=2:(\d+)\)\s*WARN=(\d+)(?:.*?\(0B:(\d+)\))?", text)
     if m:
         data["kp_fra_16k_crit"] = int(m.group(1))
         data["kp_fra_16k_conf"] = int(m.group(2))
         data["kp_fra_16k_warn"] = int(m.group(3))
+        if m.group(4):
+            data["kp_fra_0b"] = int(m.group(4))
 
     zen_sec = text.split("=== ZENLAYER_20 ===")[-1] if "=== ZENLAYER_20 ===" in text else ""
     if zen_sec:
@@ -221,9 +232,11 @@ def parse_patrol(text: str):
             data["zen_total"] = int(m.group(2))
             data["zen_healthy"] = int(m.group(3))
             data["zen_conns"] = int(m.group(4).replace(",", ""))
-        m = rx(r"ALL_RU_1H\s+All=\s*([\d.]+)%", zen_sec)
+        m = rx(r"ALL_RU_1H\s+All=\s*([\d.]+)%(?:.*?iOS=\s*([\d.]+)%)?", zen_sec)
         if m:
             data["zen_ru_1h"] = float(m.group(1))
+            if m.group(2):
+                data["zen_ios_1h"] = float(m.group(2))
         m = rx(r"ALL_RU_15M\s+All=\s*([\d.]+)%", zen_sec)
         if m:
             data["zen_ru_15m"] = float(m.group(1))
@@ -249,10 +262,12 @@ def parse_patrol(text: str):
         m = rx(r"TRAFFIC 24h \(\d+ IPs\):\s*Total=([\d.]+) TB", zen_sec)
         if m:
             data["zen_24h_tb"] = float(m.group(1))
-        m = rx(r"16KB SCAN.*CRIT=(\d+)\s+WARN=(\d+)", zen_sec)
+        m = rx(r"16KB SCAN.*CRIT=(\d+)\s+WARN=(\d+)(?:\s+0B_NOISE=(\d+))?", zen_sec)
         if m:
             data["zen_16k_crit"] = int(m.group(1))
             data["zen_16k_warn"] = int(m.group(2))
+            if m.group(3):
+                data["zen_0b"] = int(m.group(3))
         data["zen_alerts_none"] = "ZENLAYER ALERTS: NONE" in zen_sec
         data["zen_crit_cnt"] = len(re.findall(r"^\s*🔴\s+", zen_sec, re.MULTILINE))
         data["zen_warn_cnt"] = len(re.findall(r"^\s*🟡\s+", zen_sec, re.MULTILINE))
@@ -333,6 +348,7 @@ def main():
     total_crit_16k = d["kp_fra_16k_crit"] + d["kp_mrs_16k_crit"] + d["zen_16k_crit"]
     total_conf_16k = d["kp_fra_16k_conf"] + d["kp_mrs_16k_conf"]
     total_warn_16k = d["kp_fra_16k_warn"] + d["kp_mrs_16k_warn"] + d["zen_16k_warn"]
+    total_0b_noise = d["kp_fra_0b"] + d["kp_mrs_0b"] + d["zen_0b"]
     total_cpu_ge80 = d["kp_cpu_ge80"] + d["zen_cpu_ge80"]
     total_cpu_ge70 = d["kp_cpu_ge70"] + d["zen_cpu_ge70"]
     total_mem_ge75 = d["kp_mem_ge75"] + d["zen_mem_ge75"]
@@ -432,14 +448,15 @@ def main():
 
     # KPI 4 tiles (2x2)
     online_color = "green" if offline_cnt <= pct5_max else ("orange" if offline_cnt <= pct10_max else "red")
-    kp_ru_s = f"{d['kp_all_ru']:.1f}%" if d["kp_all_ru"] is not None else "—"
-    zen_ru_s = f"{d['zen_ru_1h']:.1f}%" if d["zen_ru_1h"] is not None else "—"
+    kp_ru_s = f"{d['kp_all_ru']:.1f}%" + (f"(iOS {d['kp_all_ios']:.1f}%)" if d["kp_all_ios"] is not None else "") if d["kp_all_ru"] is not None else "—"
+    zen_ru_s = f"{d['zen_ru_1h']:.1f}%" + (f"(iOS {d['zen_ios_1h']:.1f}%)" if d["zen_ios_1h"] is not None else "") if d["zen_ru_1h"] is not None else "—"
     drain_note = f" · 摘流:{total_silent_drain}" if total_silent_drain > pct10_max else ""
+    noise_note = f" · 0B噪波:{total_0b_noise}" if total_0b_noise > 0 else ""
     kv_list = [
         f"全网在线 & 1h 连通率=<font color='{online_color}'>**{total_live} / {total_eips}**</font>;;靠谱云 {kp_ru_s} · Zenlayer {zen_ru_s}",
         f"实时出口 & 活跃连接=**{total_tx:.2f} Gbps**;;并发 {fmt_wan(total_conns)} 连接",
         f"业务流量（1h / 24h）=**{total_1h_tb:.2f} TB** / 1h;;近 24h 累计 {total_24h_tb:.2f} TB",
-        f"风险 & 容量水位={risk_main};;16KB {total_crit_16k}/{total_warn_16k}{drain_note} · CPU≥70%:{total_cpu_ge70} · MEM≥75%:{total_mem_ge75}",
+        f"风险 & 容量水位={risk_main};;16KB {total_crit_16k}/{total_warn_16k}{noise_note}{drain_note} · CPU≥70%:{total_cpu_ge70} · MEM≥75%:{total_mem_ge75}",
     ]
 
     # Clean 6-column table (align cluster pills with the same <=5% Green / >5% Yellow / >10% Red policy)
