@@ -2,11 +2,11 @@
   "cidr": "130.78.24.0/24",
   "region_code": "ger-frankfurt-1",
   "bandwidth_package_id": "bwp-zt001s1gkfqe",
-  "updated_at": "2027-01-01 06:19:53 CST",
+  "updated_at": "2027-01-01 18:20:25 CST",
   "policy": "Append-only registry of all 130.78.24.0/24 IPs ever allocated on Kaopu Cloud. Do NOT re-allocate any IP listed in allocated_ips.",
-  "allocated_count": 90,
+  "allocated_count": 91,
   "active_count": 10,
-  "retired_count": 80,
+  "retired_count": 81,
   "allocated_ips": [
     "130.78.24.4",
     "130.78.24.5",
@@ -82,6 +82,7 @@
     "130.78.24.198",
     "130.78.24.199",
     "130.78.24.200",
+    "130.78.24.205",
     "130.78.24.206",
     "130.78.24.207",
     "130.78.24.208",
@@ -184,23 +185,6 @@
       "rotation_label": "b124-232"
     },
     {
-      "ip": "130.78.24.130",
-      "eip_id": "eip-oi001s1ieun6",
-      "instance_id": "ecs-7d001s1hpopy",
-      "instance_name": "game-vsw-1129-15",
-      "region_code": "ger-frankfurt-1",
-      "bind_level": "MAIN",
-      "bandwidth_package_id": "bwp-zt001s1gkfqe",
-      "bandwidth_mbps": 3000,
-      "allocated_at": "2026-12-24 11:32:00 CST",
-      "style": "130-B2-gRPC-2083",
-      "port": 2083,
-      "fp": "-",
-      "sni": "-",
-      "replaced_ip": "130.78.24.210",
-      "rotation_label": "b89-130-b2"
-    },
-    {
       "ip": "130.78.24.157",
       "eip_id": "eip-xi001s1infsd",
       "instance_id": "ecs-zt001s1guosx",
@@ -233,6 +217,23 @@
       "sni": "-",
       "replaced_ip": "130.78.24.104",
       "rotation_label": "b122-130-104-bh"
+    },
+    {
+      "ip": "130.78.24.205",
+      "eip_id": "eip-xi001s1ivuuh",
+      "instance_id": "ecs-7d001s1hpopy",
+      "instance_name": "game-vsw-1129-15",
+      "region_code": "ger-frankfurt-1",
+      "bind_level": "MAIN",
+      "bandwidth_package_id": "bwp-zt001s1gkfqe",
+      "bandwidth_mbps": 3000,
+      "allocated_at": "2027-01-01 18:20:25 CST",
+      "style": "130-B2-gRPC-2083",
+      "port": 2083,
+      "fp": "-",
+      "sni": "-",
+      "replaced_ip": "130.78.24.130",
+      "rotation_label": "kaopu-fra-130-130-drop"
     },
     {
       "ip": "130.78.24.231",
@@ -714,6 +715,14 @@
       "reason": "RU_TSPU_DROP_15m_33pct_iOS_31pct_GP_7of8",
       "ips": [
         "130.78.24.211"
+      ]
+    },
+    {
+      "label": "kaopu-fra-130-130-drop",
+      "retired_at": "2027-01-01 18:20:25 CST",
+      "reason": "2 consecutive rounds 15m=68.5% (6 buckets<80%, iOS 74.6%, RU30m 69.8%, conns draining, host clean)",
+      "ips": [
+        "130.78.24.130"
       ]
     }
   ]
