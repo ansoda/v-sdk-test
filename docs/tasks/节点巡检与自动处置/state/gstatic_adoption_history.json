@@ -1,21 +1,5 @@
 [
   {
-    "ts": "2027-01-01 02:50:37 CST",
-    "window_min": 5,
-    "probed": 201,
-    "total_vms": 201,
-    "srv_with_g80": 121,
-    "g80": 121272,
-    "g80_localhttp": 7935,
-    "g80_direct": 113337,
-    "cf80": 1602367,
-    "gstatic_share_pct": 7.04,
-    "rpc_sampled_total": 380,
-    "rpc_v2027010101": 126,
-    "rpc_v2026101701": 238,
-    "rpc_new_ver_pct": 33.16
-  },
-  {
     "ts": "2027-01-01 02:58:12 CST",
     "window_min": 5,
     "probed": 201,
@@ -798,5 +782,21 @@
     "rpc_v2027010101": 68,
     "rpc_v2026101701": 30,
     "rpc_new_ver_pct": 67.33
+  },
+  {
+    "ts": "2027-01-01 22:33:21 CST",
+    "window_min": 5,
+    "probed": 121,
+    "total_vms": 121,
+    "srv_with_g80": 121,
+    "g80": 1125784,
+    "g80_localhttp": 1125784,
+    "g80_direct": 0,
+    "cf80": 228054,
+    "gstatic_share_pct": 83.16,
+    "rpc_sampled_total": 281,
+    "rpc_v2027010101": 243,
+    "rpc_v2026101701": 32,
+    "rpc_new_ver_pct": 86.48
   }
 ]
