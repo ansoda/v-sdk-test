@@ -4,7 +4,7 @@
   "city": "Frankfurt",
   "spec": "4C8G (z2a)",
   "protocol": "vless_grpc (80x FRA 4C8G: 76x PROD B2 + 2x AB-A + 2x AB-B)",
-  "updated_at": "2027-01-01 11:48:18 CST",
+  "updated_at": "2027-01-02 05:45:18 CST",
   "active_count": 80,
   "nodes": [
     {
@@ -49,7 +49,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261227-5",
@@ -82,7 +86,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261227-8",
@@ -137,7 +145,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261227-13",
@@ -148,7 +160,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261227-14",
@@ -258,7 +274,11 @@
       "mode": "vless_grpc",
       "arm": "PROD-B2-gRPC-2083",
       "sni": "-",
-      "style": "ZEN-FRA-B2-gRPC-2083"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261228-4",
@@ -269,7 +289,11 @@
       "mode": "vless_grpc",
       "arm": "PROD-B2-gRPC-2083",
       "sni": "-",
-      "style": "ZEN-FRA-B2-gRPC-2083"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261228-5",
@@ -313,7 +337,11 @@
       "mode": "vless_grpc",
       "arm": "PROD-B2-gRPC-2083",
       "sni": "-",
-      "style": "ZEN-FRA-B2-gRPC-2083"
+      "style": "ZEN-FRA-B2-gRPC-2083",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261228-9",
@@ -434,7 +462,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261229-10",
@@ -511,7 +543,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261229-17",
@@ -522,7 +558,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261229-18",
@@ -599,7 +639,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261229-25",
@@ -643,7 +687,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20261229-29",
@@ -665,7 +713,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-1",
@@ -676,7 +728,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-2",
@@ -709,7 +765,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-5",
@@ -720,7 +780,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-6",
@@ -753,7 +817,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-9",
@@ -775,7 +843,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-11",
@@ -852,7 +924,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     },
     {
       "name": "sirius-20270101-18",
@@ -885,7 +961,11 @@
       "style": "ZEN-FRA-B2-gRPC-2083",
       "arm": "PROD-B2-gRPC-2083",
       "mode": "vless_grpc",
-      "sni": "-"
+      "sni": "-",
+      "ss2022_port": 9229,
+      "ss2022_method": "2022-blake3-aes-256-gcm",
+      "ss2022_ci": true,
+      "ss2022_scope": "IR_NON_RU"
     }
   ]
 }
