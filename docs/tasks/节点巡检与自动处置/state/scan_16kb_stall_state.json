@@ -1,6 +1,8 @@
 {
-  "round": 1021,
+  "round": 1027,
   "crit_streak": {},
-  "warn_streak": {},
-  "updated_at": "2027-01-02 11:16:39 CST"
+  "warn_streak": {
+    "79.183.217.50": 1
+  },
+  "updated_at": "2027-01-02 12:16:36 CST"
 }
